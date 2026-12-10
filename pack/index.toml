@@ -382,11 +382,6 @@ hash = "382eb7a01c3768fd339f0f1cdb44d47cf95f4338d681dd841dd78fde8f7127b3"
 metafile = true
 
 [[files]]
-file = "mods/first-person-model.pw.toml"
-hash = "2d8917a1091bb904cf6fa932a775c6412e7888c9e68cc70cd1f51f8c3636773e"
-metafile = true
-
-[[files]]
 file = "mods/forge-config-api-port.pw.toml"
 hash = "238b3ceb4214a682480ce00eefae5d34efa299ff6ff667e4b2f2ed503c6e76ee"
 metafile = true

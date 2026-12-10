@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/xaero/minimap/default_radar_categories_client.json"
+hash = "72922acc1b9f81b911838b8e41489d53a176d362eddbb515c338a9b882a41002"
+
+[[files]]
 file = "config/paxi/resourcepack_load_order.json"
 hash = "bb0a52679896f4897a69d5300bd14d7412671ef5c403d208cbeeb063e4697a87"
 
@@ -327,6 +331,16 @@ hash = "95286601fd0a77431b6521de52cef98396e466b7f88513e58f8c3588a0e2ca41"
 metafile = true
 
 [[files]]
+file = "mods/sound-physics-remastered.pw.toml"
+hash = "cc16dbddbf9761f0cdb168137fbeb732e85d6211f0b2ac5fcb80b241802454aa"
+metafile = true
+
+[[files]]
+file = "mods/punchy.pw.toml"
+hash = "a37815f0715699fb650718f164a7b7da13089e52ae2195dea01d8531f51bdd4b"
+metafile = true
+
+[[files]]
 file = "mods/eating-animation.pw.toml"
 hash = "9099b858e94f6f81db890c7d46f85601dee71ba33fb7ae19773b8da2ce8c3834"
 metafile = true
@@ -374,11 +388,6 @@ metafile = true
 [[files]]
 file = "mods/ferrite-core.pw.toml"
 hash = "382eb7a01c3768fd339f0f1cdb44d47cf95f4338d681dd841dd78fde8f7127b3"
-metafile = true
-
-[[files]]
-file = "mods/first-person-model.pw.toml"
-hash = "2d8917a1091bb904cf6fa932a775c6412e7888c9e68cc70cd1f51f8c3636773e"
 metafile = true
 
 [[files]]
@@ -567,8 +576,8 @@ hash = "2b8ac8de79c5561e98265a274dd19081f0de540b1cb5cd3c2151f31a9402ee13"
 metafile = true
 
 [[files]]
-file = "mods/plasmo-voice.pw.toml"
-hash = "34b15ab8bcab9083396881db0c144ca763cf69cce59bacfa58bea5c1f5963a0a"
+file = "mods/simple-voice-chat.pw.toml"
+hash = "23cc8ac8b7b19bf3274ca927ed4c6735e8169c2207e1fd5cb62fea7bc76cf198"
 metafile = true
 
 [[files]]

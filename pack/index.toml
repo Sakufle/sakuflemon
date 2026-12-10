@@ -576,8 +576,8 @@ hash = "2b8ac8de79c5561e98265a274dd19081f0de540b1cb5cd3c2151f31a9402ee13"
 metafile = true
 
 [[files]]
-file = "mods/plasmo-voice.pw.toml"
-hash = "34b15ab8bcab9083396881db0c144ca763cf69cce59bacfa58bea5c1f5963a0a"
+file = "mods/simple-voice-chat.pw.toml"
+hash = "23cc8ac8b7b19bf3274ca927ed4c6735e8169c2207e1fd5cb62fea7bc76cf198"
 metafile = true
 
 [[files]]

@@ -327,6 +327,11 @@ hash = "95286601fd0a77431b6521de52cef98396e466b7f88513e58f8c3588a0e2ca41"
 metafile = true
 
 [[files]]
+file = "mods/sound-physics-remastered.pw.toml"
+hash = "cc16dbddbf9761f0cdb168137fbeb732e85d6211f0b2ac5fcb80b241802454aa"
+metafile = true
+
+[[files]]
 file = "mods/punchy.pw.toml"
 hash = "a37815f0715699fb650718f164a7b7da13089e52ae2195dea01d8531f51bdd4b"
 metafile = true

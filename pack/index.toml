@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/xaero/minimap/default_radar_categories_client.json"
-hash = "66d25e60a84d3f67508f90eea21a656d49b51863af629c1274b64278ef0373f1"
+hash = "72922acc1b9f81b911838b8e41489d53a176d362eddbb515c338a9b882a41002"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"

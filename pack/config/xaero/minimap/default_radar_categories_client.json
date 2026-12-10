@@ -121,7 +121,9 @@
             "renderOrder": 4.5,
             "color": 11.0,
             "heightLimit": 40.0,
-            "dotSize": 3.0
+            "dotSize": 3.0,
+            "icons": 2.0,
+            "renderOverMinimapFrame": 2.0
           },
           "subCategories": []
         },

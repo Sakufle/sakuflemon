@@ -1,0 +1,1 @@
+tellraw @a[tag=sakuflemon.ile_hote] ["",{"text":" • ","color":"gray"},{"selector":"@s","color":"white"},{"text":" : ","color":"gray"},{"score":{"name":"@s","objective":"sakuflemon.ile_nb"},"color":"gold"},{"text":" île(s) possédée(s), sur l'île n°","color":"gray"},{"score":{"name":"@s","objective":"sakuflemon.ile_ici"},"color":"white"}]

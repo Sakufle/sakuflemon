@@ -1,64 +1,64 @@
-execute if score @s sakuflemon.ile matches 1 if entity @s[x=176,y=60,z=288,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 2 if entity @s[x=64,y=60,z=288,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 3 if entity @s[x=-48,y=60,z=288,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 4 if entity @s[x=-160,y=60,z=288,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 5 if entity @s[x=-272,y=60,z=288,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 6 if entity @s[x=-384,y=60,z=-48,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 7 if entity @s[x=-384,y=60,z=-160,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 8 if entity @s[x=-384,y=60,z=176,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 9 if entity @s[x=-384,y=60,z=64,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 10 if entity @s[x=-384,y=60,z=-272,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 11 if entity @s[x=288,y=60,z=-160,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 12 if entity @s[x=288,y=60,z=-48,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 13 if entity @s[x=288,y=60,z=64,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 14 if entity @s[x=288,y=60,z=176,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 15 if entity @s[x=288,y=60,z=-272,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 16 if entity @s[x=-384,y=60,z=288,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 17 if entity @s[x=288,y=60,z=288,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 18 if entity @s[x=-272,y=60,z=-384,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 19 if entity @s[x=-160,y=60,z=-384,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 20 if entity @s[x=-48,y=60,z=-384,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 21 if entity @s[x=64,y=60,z=-384,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 22 if entity @s[x=176,y=60,z=-384,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 23 if entity @s[x=-384,y=60,z=-384,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 24 if entity @s[x=288,y=60,z=-384,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 25 if entity @s[x=176,y=60,z=400,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 26 if entity @s[x=64,y=60,z=400,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 27 if entity @s[x=-48,y=60,z=400,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 28 if entity @s[x=-160,y=60,z=400,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 29 if entity @s[x=-272,y=60,z=400,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 30 if entity @s[x=-496,y=60,z=-48,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 31 if entity @s[x=-496,y=60,z=-160,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 32 if entity @s[x=-496,y=60,z=176,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 33 if entity @s[x=-496,y=60,z=64,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 34 if entity @s[x=-496,y=60,z=-272,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 35 if entity @s[x=-384,y=60,z=400,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 36 if entity @s[x=-496,y=60,z=288,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 37 if entity @s[x=400,y=60,z=-160,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 38 if entity @s[x=400,y=60,z=-48,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 39 if entity @s[x=400,y=60,z=64,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 40 if entity @s[x=400,y=60,z=176,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 41 if entity @s[x=400,y=60,z=-272,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 42 if entity @s[x=288,y=60,z=400,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 43 if entity @s[x=400,y=60,z=288,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 44 if entity @s[x=-496,y=60,z=-384,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 45 if entity @s[x=-272,y=60,z=-496,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 46 if entity @s[x=-160,y=60,z=-496,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 47 if entity @s[x=-48,y=60,z=-496,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 48 if entity @s[x=64,y=60,z=-496,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 49 if entity @s[x=176,y=60,z=-496,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 50 if entity @s[x=400,y=60,z=-384,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 51 if entity @s[x=-384,y=60,z=-496,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 52 if entity @s[x=288,y=60,z=-496,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 53 if entity @s[x=-496,y=60,z=400,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 54 if entity @s[x=400,y=60,z=400,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 55 if entity @s[x=176,y=60,z=512,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 56 if entity @s[x=64,y=60,z=512,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 57 if entity @s[x=-48,y=60,z=512,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 58 if entity @s[x=-160,y=60,z=512,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 59 if entity @s[x=-272,y=60,z=512,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 60 if entity @s[x=-608,y=60,z=-48,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 61 if entity @s[x=-608,y=60,z=-160,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 62 if entity @s[x=-608,y=60,z=176,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 63 if entity @s[x=-608,y=60,z=64,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
-execute if score @s sakuflemon.ile matches 64 if entity @s[x=-608,y=60,z=-272,dx=95,dy=110,dz=95] run return run tag @s add sakuflemon.sur_mon_ile
+execute if entity @s[tag=sakuflemon.ile.1,x=176,y=60,z=288,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 1
+execute if entity @s[tag=sakuflemon.ile.2,x=64,y=60,z=288,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 2
+execute if entity @s[tag=sakuflemon.ile.3,x=-48,y=60,z=288,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 3
+execute if entity @s[tag=sakuflemon.ile.4,x=-160,y=60,z=288,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 4
+execute if entity @s[tag=sakuflemon.ile.5,x=-272,y=60,z=288,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 5
+execute if entity @s[tag=sakuflemon.ile.6,x=-384,y=60,z=-48,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 6
+execute if entity @s[tag=sakuflemon.ile.7,x=-384,y=60,z=-160,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 7
+execute if entity @s[tag=sakuflemon.ile.8,x=-384,y=60,z=176,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 8
+execute if entity @s[tag=sakuflemon.ile.9,x=-384,y=60,z=64,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 9
+execute if entity @s[tag=sakuflemon.ile.10,x=-384,y=60,z=-272,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 10
+execute if entity @s[tag=sakuflemon.ile.11,x=288,y=60,z=-160,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 11
+execute if entity @s[tag=sakuflemon.ile.12,x=288,y=60,z=-48,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 12
+execute if entity @s[tag=sakuflemon.ile.13,x=288,y=60,z=64,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 13
+execute if entity @s[tag=sakuflemon.ile.14,x=288,y=60,z=176,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 14
+execute if entity @s[tag=sakuflemon.ile.15,x=288,y=60,z=-272,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 15
+execute if entity @s[tag=sakuflemon.ile.16,x=-384,y=60,z=288,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 16
+execute if entity @s[tag=sakuflemon.ile.17,x=288,y=60,z=288,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 17
+execute if entity @s[tag=sakuflemon.ile.18,x=-272,y=60,z=-384,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 18
+execute if entity @s[tag=sakuflemon.ile.19,x=-160,y=60,z=-384,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 19
+execute if entity @s[tag=sakuflemon.ile.20,x=-48,y=60,z=-384,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 20
+execute if entity @s[tag=sakuflemon.ile.21,x=64,y=60,z=-384,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 21
+execute if entity @s[tag=sakuflemon.ile.22,x=176,y=60,z=-384,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 22
+execute if entity @s[tag=sakuflemon.ile.23,x=-384,y=60,z=-384,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 23
+execute if entity @s[tag=sakuflemon.ile.24,x=288,y=60,z=-384,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 24
+execute if entity @s[tag=sakuflemon.ile.25,x=176,y=60,z=400,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 25
+execute if entity @s[tag=sakuflemon.ile.26,x=64,y=60,z=400,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 26
+execute if entity @s[tag=sakuflemon.ile.27,x=-48,y=60,z=400,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 27
+execute if entity @s[tag=sakuflemon.ile.28,x=-160,y=60,z=400,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 28
+execute if entity @s[tag=sakuflemon.ile.29,x=-272,y=60,z=400,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 29
+execute if entity @s[tag=sakuflemon.ile.30,x=-496,y=60,z=-48,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 30
+execute if entity @s[tag=sakuflemon.ile.31,x=-496,y=60,z=-160,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 31
+execute if entity @s[tag=sakuflemon.ile.32,x=-496,y=60,z=176,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 32
+execute if entity @s[tag=sakuflemon.ile.33,x=-496,y=60,z=64,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 33
+execute if entity @s[tag=sakuflemon.ile.34,x=-496,y=60,z=-272,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 34
+execute if entity @s[tag=sakuflemon.ile.35,x=-384,y=60,z=400,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 35
+execute if entity @s[tag=sakuflemon.ile.36,x=-496,y=60,z=288,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 36
+execute if entity @s[tag=sakuflemon.ile.37,x=400,y=60,z=-160,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 37
+execute if entity @s[tag=sakuflemon.ile.38,x=400,y=60,z=-48,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 38
+execute if entity @s[tag=sakuflemon.ile.39,x=400,y=60,z=64,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 39
+execute if entity @s[tag=sakuflemon.ile.40,x=400,y=60,z=176,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 40
+execute if entity @s[tag=sakuflemon.ile.41,x=400,y=60,z=-272,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 41
+execute if entity @s[tag=sakuflemon.ile.42,x=288,y=60,z=400,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 42
+execute if entity @s[tag=sakuflemon.ile.43,x=400,y=60,z=288,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 43
+execute if entity @s[tag=sakuflemon.ile.44,x=-496,y=60,z=-384,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 44
+execute if entity @s[tag=sakuflemon.ile.45,x=-272,y=60,z=-496,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 45
+execute if entity @s[tag=sakuflemon.ile.46,x=-160,y=60,z=-496,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 46
+execute if entity @s[tag=sakuflemon.ile.47,x=-48,y=60,z=-496,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 47
+execute if entity @s[tag=sakuflemon.ile.48,x=64,y=60,z=-496,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 48
+execute if entity @s[tag=sakuflemon.ile.49,x=176,y=60,z=-496,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 49
+execute if entity @s[tag=sakuflemon.ile.50,x=400,y=60,z=-384,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 50
+execute if entity @s[tag=sakuflemon.ile.51,x=-384,y=60,z=-496,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 51
+execute if entity @s[tag=sakuflemon.ile.52,x=288,y=60,z=-496,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 52
+execute if entity @s[tag=sakuflemon.ile.53,x=-496,y=60,z=400,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 53
+execute if entity @s[tag=sakuflemon.ile.54,x=400,y=60,z=400,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 54
+execute if entity @s[tag=sakuflemon.ile.55,x=176,y=60,z=512,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 55
+execute if entity @s[tag=sakuflemon.ile.56,x=64,y=60,z=512,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 56
+execute if entity @s[tag=sakuflemon.ile.57,x=-48,y=60,z=512,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 57
+execute if entity @s[tag=sakuflemon.ile.58,x=-160,y=60,z=512,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 58
+execute if entity @s[tag=sakuflemon.ile.59,x=-272,y=60,z=512,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 59
+execute if entity @s[tag=sakuflemon.ile.60,x=-608,y=60,z=-48,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 60
+execute if entity @s[tag=sakuflemon.ile.61,x=-608,y=60,z=-160,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 61
+execute if entity @s[tag=sakuflemon.ile.62,x=-608,y=60,z=176,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 62
+execute if entity @s[tag=sakuflemon.ile.63,x=-608,y=60,z=64,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 63
+execute if entity @s[tag=sakuflemon.ile.64,x=-608,y=60,z=-272,dx=95,dy=110,dz=95] run return run scoreboard players set @s sakuflemon.ile_ici 64

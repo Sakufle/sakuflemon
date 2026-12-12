@@ -1,0 +1,1 @@
+$tellraw @a[tag=sakuflemon.ile_hote] ["",{"text":" ✖ ","color":"red"},{"selector":"@s","color":"white","clickEvent":{"action":"run_command","value":"/trigger sakuflemon.ile_expulser set $(id)"},"hoverEvent":{"action":"show_text","contents":"Expulser"}}]

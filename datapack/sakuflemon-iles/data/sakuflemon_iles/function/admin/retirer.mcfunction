@@ -1,4 +1,4 @@
-# /execute as <joueur> run function sakuflemon_iles:admin/retirer : le joueur perd son ile (l'emplacement reste occupe)
-scoreboard players reset @s sakuflemon.ile
-scoreboard players reset @s sakuflemon.ile_taille
-tellraw @s {"text":"Ton île t'a été retirée par un admin.","color":"red"}
+# /execute as <joueur> run function sakuflemon_iles:admin/retirer {n:5}
+$execute unless entity @s[tag=sakuflemon.ile.$(n)] run return 0
+$scoreboard players remove #m$(n) sakuflemon.iles 1
+$function sakuflemon_iles:joueur/perdre {n:$(n)}

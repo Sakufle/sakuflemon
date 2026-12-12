@@ -19,6 +19,8 @@ FONT = {
 '5':["11111","10000","11110","00001","11110"],'6':["01110","10000","11110","10001","01110"],
 '7':["11111","00001","00010","00100","00100"],'8':["01110","10001","01110","10001","01110"],
 '9':["01110","10001","01111","00001","01110"],'4':["10010","10010","11111","00010","00010"],
+'Q':["01110","10001","10101","10010","01101"],'X':["10001","01010","00100","01010","10001"],
+'K':["10001","10010","11100","10010","10001"],'W':["10001","10001","10101","11011","10001"],
 ' ':["00000"]*5,
 }
 WHITE=(245,245,250,255); YELLOW=(255,220,110,255); SHADOW=(8,12,26,255)
@@ -43,37 +45,47 @@ def clean(im, x0,y0,x1,y1):
         for x in range(x0,x1):
             if im.getpixel((x,y)) in (WHITE,YELLOW,SHADOW): im.putpixel((x,y),bg)
 
-def build(src):
+IMAGES = {
+    'iles': ('\ue109', "ILES CELESTES", {(7,17):("PETITE","15000"),(97,17):("MOYENNE","60000"),
+              (7,53):("GRANDE","200000"),(97,53):("MES ILES","Y ALLER")}, "MENU"),
+    'iles_gestion': ('\ue10a', "GERER MON ILE", {(7,17):("INVITER","UN AMI"),(97,17):("OUVRIR","OU FERMER"),
+              (7,53):("EXPULSER","UN MEMBRE"),(97,53):("QUITTER","CETTE ILE")}, "RETOUR"),
+}
+
+def build(src, titre, cards, pill):
     im=Image.open(src).convert('RGBA')
     # echange carte orange (haut droite) et verte (bas gauche)
     a=im.crop((97,17,171,53)); b=im.crop((7,53,81,89))
     im.paste(b,(97,17)); im.paste(a,(7,53))
-    # titre
     bar=im.getpixel((20,4)); dark=im.getpixel((9,6))
     for y in range(5,12):
         for x in range(4,100): im.putpixel((x,y),bar)
-    text(im,9,6,"ILES CELESTES",dark,shadow=False)
-    cards={(7,17):("PETITE","15000",),(97,17):("MOYENNE","60000"),(7,53):("GRANDE","200000"),(97,53):("MON ILE","Y ALLER")}
+    text(im,9,6,titre,dark,shadow=False)
     for (cx,cy),(t,b) in cards.items():
         clean(im,cx+18,cy+5,cx+72,cy+14)
         clean(im,cx+2,cy+23,cx+72,cy+32)
         text(im,cx+21,cy+7,t,WHITE)
         text(im,cx+4,cy+25,b,YELLOW)
+    clean(im,26,94,62,103)
+    text(im,28,96,pill,WHITE)
     return im
 
 if __name__=='__main__':
-    rpzip, out_zip, apercu = sys.argv[1:4]
+    rpzip, out_zip, apercu_dir = sys.argv[1:4]
     zin=zipfile.ZipFile(rpzip)
-    im=build(io.BytesIO(zin.read('assets/sakuflemon/textures/font/gui/teleportation.png')))
-    im.resize((im.width*4,im.height*4),Image.NEAREST).save(apercu)
-    buf=io.BytesIO(); im.save(buf,'PNG')
+    src=zin.read('assets/sakuflemon/textures/font/gui/teleportation.png')
     font=json.loads(zin.read('assets/sakuflemon/font/gui.json'))
-    font['providers']=[p for p in font['providers'] if p.get('chars')!=['']]
-    font['providers'].append({"type":"bitmap","file":"sakuflemon:font/gui/iles.png","ascent":13,"height":204,"chars":[""]})
+    nouveaux={}
+    for nom,(ch,titre,cards,pill) in IMAGES.items():
+        im=build(io.BytesIO(src),titre,cards,pill)
+        im.resize((im.width*4,im.height*4),Image.NEAREST).save(f'{apercu_dir}/menu-{nom}.png')
+        buf=io.BytesIO(); im.save(buf,'PNG'); nouveaux[f'assets/sakuflemon/textures/font/gui/{nom}.png']=buf.getvalue()
+        font['providers']=[p for p in font['providers'] if p.get('chars')!=[ch]]
+        font['providers'].append({"type":"bitmap","file":f"sakuflemon:font/gui/{nom}.png","ascent":13,"height":204,"chars":[ch]})
     zout=zipfile.ZipFile(out_zip,'w',zipfile.ZIP_DEFLATED)
     for it in zin.infolist():
-        if it.filename in ('assets/sakuflemon/font/gui.json','assets/sakuflemon/textures/font/gui/iles.png'): continue
+        if it.filename=='assets/sakuflemon/font/gui.json' or it.filename in nouveaux: continue
         zout.writestr(it, zin.read(it.filename))
     zout.writestr('assets/sakuflemon/font/gui.json', json.dumps(font, ensure_ascii=True))
-    zout.writestr('assets/sakuflemon/textures/font/gui/iles.png', buf.getvalue())
+    for k,v in nouveaux.items(): zout.writestr(k,v)
     zout.close()

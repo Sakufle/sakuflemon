@@ -26,11 +26,12 @@
       "name": "<aqua><b>Petite île",
       "lore": [
         "<gray>Une île flottante de <white>~18 blocs</white> de large",
-        "<gray>autour d'Incarnam, rien qu'à toi.",
+        "<gray>autour d'Incarnam.",
         "<gray>Tu y es en <green>Survie</green> : construis librement",
         "<gray>dans toute sa zone (96×96).",
         "",
-        "<gray>Une seule île par joueur.",
+        "<gray>Jusqu'à 5 îles par joueur,",
+        "<gray>8 membres par île.",
         "<gray>Prix : <gold>15 000 CobbleDollars",
         "<yellow>▶ Clic pour acheter"
       ],
@@ -43,7 +44,7 @@
         "fermer": {
           "type": "CLOSE_GUI"
         },
-        "creer": {
+        "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
             "execute as %player% run function sakuflemon_iles:acheter/petite"
@@ -88,11 +89,12 @@
       "name": "<aqua><b>Petite île",
       "lore": [
         "<gray>Une île flottante de <white>~18 blocs</white> de large",
-        "<gray>autour d'Incarnam, rien qu'à toi.",
+        "<gray>autour d'Incarnam.",
         "<gray>Tu y es en <green>Survie</green> : construis librement",
         "<gray>dans toute sa zone (96×96).",
         "",
-        "<gray>Une seule île par joueur.",
+        "<gray>Jusqu'à 5 îles par joueur,",
+        "<gray>8 membres par île.",
         "<gray>Prix : <gold>15 000 CobbleDollars",
         "<yellow>▶ Clic pour acheter"
       ],
@@ -105,7 +107,7 @@
         "fermer": {
           "type": "CLOSE_GUI"
         },
-        "creer": {
+        "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
             "execute as %player% run function sakuflemon_iles:acheter/petite"
@@ -143,11 +145,12 @@
       "name": "<green><b>Moyenne île",
       "lore": [
         "<gray>Une île flottante de <white>~32 blocs</white> de large",
-        "<gray>autour d'Incarnam, rien qu'à toi.",
+        "<gray>autour d'Incarnam.",
         "<gray>Tu y es en <green>Survie</green> : construis librement",
         "<gray>dans toute sa zone (96×96).",
         "",
-        "<gray>Une seule île par joueur.",
+        "<gray>Jusqu'à 5 îles par joueur,",
+        "<gray>8 membres par île.",
         "<gray>Prix : <gold>60 000 CobbleDollars",
         "<yellow>▶ Clic pour acheter"
       ],
@@ -160,7 +163,7 @@
         "fermer": {
           "type": "CLOSE_GUI"
         },
-        "creer": {
+        "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
             "execute as %player% run function sakuflemon_iles:acheter/moyenne"
@@ -205,11 +208,12 @@
       "name": "<green><b>Moyenne île",
       "lore": [
         "<gray>Une île flottante de <white>~32 blocs</white> de large",
-        "<gray>autour d'Incarnam, rien qu'à toi.",
+        "<gray>autour d'Incarnam.",
         "<gray>Tu y es en <green>Survie</green> : construis librement",
         "<gray>dans toute sa zone (96×96).",
         "",
-        "<gray>Une seule île par joueur.",
+        "<gray>Jusqu'à 5 îles par joueur,",
+        "<gray>8 membres par île.",
         "<gray>Prix : <gold>60 000 CobbleDollars",
         "<yellow>▶ Clic pour acheter"
       ],
@@ -222,7 +226,7 @@
         "fermer": {
           "type": "CLOSE_GUI"
         },
-        "creer": {
+        "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
             "execute as %player% run function sakuflemon_iles:acheter/moyenne"
@@ -260,11 +264,12 @@
       "name": "<gold><b>Grande île",
       "lore": [
         "<gray>Une île flottante de <white>~52 blocs</white> de large",
-        "<gray>autour d'Incarnam, rien qu'à toi.",
+        "<gray>autour d'Incarnam.",
         "<gray>Tu y es en <green>Survie</green> : construis librement",
         "<gray>dans toute sa zone (96×96).",
         "",
-        "<gray>Une seule île par joueur.",
+        "<gray>Jusqu'à 5 îles par joueur,",
+        "<gray>8 membres par île.",
         "<gray>Prix : <gold>200 000 CobbleDollars",
         "<yellow>▶ Clic pour acheter"
       ],
@@ -277,7 +282,7 @@
         "fermer": {
           "type": "CLOSE_GUI"
         },
-        "creer": {
+        "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
             "execute as %player% run function sakuflemon_iles:acheter/grande"
@@ -322,11 +327,12 @@
       "name": "<gold><b>Grande île",
       "lore": [
         "<gray>Une île flottante de <white>~52 blocs</white> de large",
-        "<gray>autour d'Incarnam, rien qu'à toi.",
+        "<gray>autour d'Incarnam.",
         "<gray>Tu y es en <green>Survie</green> : construis librement",
         "<gray>dans toute sa zone (96×96).",
         "",
-        "<gray>Une seule île par joueur.",
+        "<gray>Jusqu'à 5 îles par joueur,",
+        "<gray>8 membres par île.",
         "<gray>Prix : <gold>200 000 CobbleDollars",
         "<yellow>▶ Clic pour acheter"
       ],
@@ -339,7 +345,7 @@
         "fermer": {
           "type": "CLOSE_GUI"
         },
-        "creer": {
+        "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
             "execute as %player% run function sakuflemon_iles:acheter/grande"
@@ -369,28 +375,29 @@
         }
       }
     },
-    "mon_ile": {
+    "mes_iles": {
       "item": "minecraft:ender_pearl",
       "slots": [
         23
       ],
-      "name": "<blue><b>Mon île",
+      "name": "<blue><b>Mes îles",
       "lore": [
-        "<gray>Te téléporte au centre de ton île."
+        "<gray>Liste de tes îles (et celles où tu",
+        "<gray>es membre) : clique pour y aller."
       ],
       "click_actions": {
         "fermer": {
           "type": "CLOSE_GUI"
         },
-        "tp": {
+        "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:aller"
+            "execute as %player% run function sakuflemon_iles:menu/mes_iles"
           ]
         }
       }
     },
-    "mon_ile_zone": {
+    "mes_iles_zone": {
       "item": "minecraft:structure_void",
       "custom_model_data": 7020,
       "slots": [
@@ -402,18 +409,19 @@
         34,
         35
       ],
-      "name": "<blue><b>Mon île",
+      "name": "<blue><b>Mes îles",
       "lore": [
-        "<gray>Te téléporte au centre de ton île."
+        "<gray>Liste de tes îles (et celles où tu",
+        "<gray>es membre) : clique pour y aller."
       ],
       "click_actions": {
         "fermer": {
           "type": "CLOSE_GUI"
         },
-        "tp": {
+        "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:aller"
+            "execute as %player% run function sakuflemon_iles:menu/mes_iles"
           ]
         }
       }
@@ -452,6 +460,28 @@
         }
       }
     },
+    "ouvertes": {
+      "item": "minecraft:oak_door",
+      "slots": [
+        41
+      ],
+      "name": "<green><b>Îles ouvertes",
+      "lore": [
+        "<gray>Les îles que leur propriétaire",
+        "<gray>a ouvertes à tous : rejoins-en une !"
+      ],
+      "click_actions": {
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "run": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:menu/ouvertes"
+          ]
+        }
+      }
+    },
     "info": {
       "item": "minecraft:book",
       "slots": [
@@ -463,10 +493,58 @@
         "<gray>libre autour d'Incarnam, sans jamais",
         "<gray>toucher Skyloft ni une autre île.",
         "",
-        "<gray>Sur ta zone : <green>Survie</green>.",
+        "<gray>Sur une île dont tu es membre : <green>Survie</green>.",
         "<gray>Ailleurs à Incarnam : Aventure.",
-        "<gray>Si tu tombes, retour sur la place."
+        "<gray>Partage ton île : <white>Gérer</white> → Inviter,",
+        "<gray>ou ouvre-la à tous."
       ]
+    },
+    "gerer": {
+      "item": "minecraft:writable_book",
+      "slots": [
+        43
+      ],
+      "name": "<aqua><b>Gérer mon île",
+      "lore": [
+        "<gray>Inviter, expulser, ouvrir ou quitter.",
+        "<gray>Agit sur l'île où tu te trouves."
+      ],
+      "click_actions": {
+        "ouvrir": {
+          "type": "OPEN_GUI",
+          "id": "iles_gestion"
+        }
+      }
+    },
+    "admin": {
+      "item": "minecraft:command_block",
+      "slots": [
+        44
+      ],
+      "name": "<red><b>Admin : gestion des îles",
+      "lore": [
+        "<gray>Liste, TP, membres, céder,",
+        "<gray>bloquer, libérer, supprimer."
+      ],
+      "view_requirements": {
+        "requirements": {
+          "perm": {
+            "type": "PERMISSION",
+            "permission": "sakuflemon.iles.admin"
+          }
+        }
+      },
+      "click_actions": {
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "run": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:admin/panneau"
+          ]
+        }
+      }
     }
   }
 }

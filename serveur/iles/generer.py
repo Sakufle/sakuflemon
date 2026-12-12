@@ -9,7 +9,8 @@ DP = os.path.join(REPO, 'datapack/sakuflemon-iles')
 NS = 'sakuflemon_iles'
 DIM = 'sakuflemon:grand_incarnam'
 TOP = 110                 # altitude de l'herbe au centre de chaque ile
-CELL, ZONE = 112, 96      # pas de la grille / zone constructible du proprietaire
+CELL, ZONE = 112, 110     # pas de la grille / zone constructible du proprietaire (110 : annexes comprises)
+ZONE_SLOTS = 96           # NE PAS CHANGER : sert a calculer la liste (et donc les numeros) des emplacements
 ZY0, ZY1 = 60, 170        # hauteur de la zone constructible
 SKYLOFT = (-253, -196, 237, 258)   # emprise de Skyloft (x1,z1,x2,z2)
 MARGE = 24
@@ -134,7 +135,7 @@ def slots():
     for i in range(-8, 9):
         for j in range(-8, 9):
             cx, cz = i * CELL, j * CELL
-            ax1, az1, ax2, az2 = cx - ZONE // 2, cz - ZONE // 2, cx + ZONE // 2 - 1, cz + ZONE // 2 - 1
+            ax1, az1, ax2, az2 = cx - ZONE_SLOTS // 2, cz - ZONE_SLOTS // 2, cx + ZONE_SLOTS // 2 - 1, cz + ZONE_SLOTS // 2 - 1
             if ax2 >= x1 - MARGE and ax1 <= x2 + MARGE and az2 >= z1 - MARGE and az1 <= z2 + MARGE: continue
             dx = max(x1 - cx, 0, cx - x2); dz = max(z1 - cz, 0, cz - z2)
             out.append((math.hypot(dx, dz), math.atan2(cz - cz0, cx - cx0), cx, cz))
@@ -145,7 +146,9 @@ def slots():
 def w(rel, txt):
     p = os.path.join(DP, 'data', NS, 'function', rel + '.mcfunction')
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    with open(p, 'w', encoding='utf-8') as f: f.write(txt.strip() + '\n')
+    # une ligne macro ($) sans $(...) est refusee par Minecraft
+    txt = '\n'.join(l[1:] if l.startswith('$') and '$(' not in l else l for l in txt.strip().split('\n'))
+    with open(p, 'w', encoding='utf-8') as f: f.write(txt + '\n')
 def wj(rel, obj):
     p = os.path.join(DP, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8') as f: json.dump(obj, f, ensure_ascii=False, indent=2)
@@ -227,7 +230,7 @@ SB = 'sakuflemon.iles'
 NOMS = {tid: nom for tid, nom, *_ in TIERS}
 liste = []
 for n, (cx, cz) in enumerate(S, 1):
-    e = {'n': n, 'x1': cx - ZONE // 2, 'z1': cz - ZONE // 2, 'x2': cx + ZONE // 2 - 1, 'z2': cz + ZONE // 2 - 1,
+    e = {'n': n, 'cx': cx, 'cz': cz, 'x1': cx - ZONE // 2, 'z1': cz - ZONE // 2, 'x2': cx + ZONE // 2 - 1, 'z2': cz + ZONE // 2 - 1,
          'tx': f'{cx}.5', 'tz': f'{cz}.5'}
     for tid, vs in variantes.items():
         e[f't{tid}'] = []
@@ -243,7 +246,7 @@ def snbt(o):
     return str(o)
 def msg(t, c='gray'): return '["",{"text":"✦ ","color":"aqua"},{"text":"' + t + '","color":"' + c + '"}]'
 def err(t): return '{"text":"' + t + '","color":"red"}'
-TRIGGERS = ['aller', 'inviter', 'accepter', 'expulser', 'rejoindre']
+TRIGGERS = ['aller', 'inviter', 'accepter', 'expulser', 'rejoindre', 'visiter', 'voter', 'biome']
 
 # Donnees par joueur : tags sakuflemon.ile.N (membre, proprietaire compris) et sakuflemon.proprio.N,
 # score sakuflemon.ile_nb (iles possedees), sakuflemon.ile_ici (ile ou il se trouve), sakuflemon.ig_N (version de l'ile N).
@@ -255,6 +258,10 @@ scoreboard objectives add sakuflemon.ile_nb dummy
 scoreboard objectives add sakuflemon.ile_ici dummy
 scoreboard objectives add sakuflemon.ile_gere dummy
 scoreboard objectives add sakuflemon.ile_invit dummy
+scoreboard objectives add sakuflemon.ile_avant dummy
+scoreboard objectives add sakuflemon.ile_visite dummy
+scoreboard objectives add sakuflemon.ile_vote dummy
+scoreboard objectives add sakuflemon.ile_slot dummy
 ''' + '\n'.join(f'scoreboard objectives add sakuflemon.ile_{t} trigger' for t in TRIGGERS) + '\n'
   + '\n'.join(f'scoreboard objectives add sakuflemon.ig_{n} dummy\n'
               f'execute unless score #g sakuflemon.ig_{n} matches -2147483648.. run scoreboard players set #g sakuflemon.ig_{n} 0' for n in NS_) + f'''
@@ -276,6 +283,15 @@ scoreboard players set @a sakuflemon.ile_ici 0
 execute as @a[tag=sakuflemon.a_une_ile] at @s if dimension {DIM} run function {P('zone/tester')}
 tag @a[scores={{sakuflemon.ile_ici=1..}}] add sakuflemon.sur_mon_ile
 execute as @a[gamemode=adventure,tag=sakuflemon.sur_mon_ile] run gamemode survival @s
+# titre a l'arrivee sur une ile (nom choisi par le proprietaire)
+execute as @a[scores={{sakuflemon.ile_ici=1..}}] unless score @s sakuflemon.ile_ici = @s sakuflemon.ile_avant run function {P('nom/annonce')}
+execute as @a run scoreboard players operation @s sakuflemon.ile_avant = @s sakuflemon.ile_ici
+# visiteurs (spectateur) : restent dans la zone de l'ile visitee
+execute as @a[tag=sakuflemon.visiteur] at @s run function {P('visite/garder')}
+# generateurs de minerai : un bloc toutes les 30 s
+scoreboard players add #gen {SB} 1
+execute if score #gen {SB} matches 600.. as @e[type=minecraft:marker,tag=sakuflemon.generateur] at @s run function {P('bonus/generer_bloc')}
+execute if score #gen {SB} matches 600.. run scoreboard players set #gen {SB} 0
 # toutes les 5 s : retire les joueurs des iles supprimees par un admin
 scoreboard players add #horloge {SB} 1
 execute if score #horloge {SB} matches 100.. as @a[tag=sakuflemon.a_une_ile] run function {P('joueur/verifier')}
@@ -406,6 +422,8 @@ function {P('generer/choisir_m')} with storage sakuflemon:iles p
 function {P('generer/poser_m')} with storage sakuflemon:iles p.c
 function {P('generer/arrivee_m')} with storage sakuflemon:iles p.c
 function {P('generer/nettoyer_m')} with storage sakuflemon:iles s
+data modify storage sakuflemon:iles s.b set value "minecraft:meadow"
+function {P('biome/remplir_m')} with storage sakuflemon:iles s
 data modify storage sakuflemon:iles s.etat set value 1
 function {P('generer/marquer_m')} with storage sakuflemon:iles s
 function {P('generer/donnees_m')} with storage sakuflemon:iles s
@@ -443,6 +461,7 @@ function {P('slots/lire')}
 $execute store result storage sakuflemon:iles a.t int 1 run scoreboard players get #t$(n) {SB}
 $execute store result storage sakuflemon:iles a.v int 1 run scoreboard players get #v$(n) {SB}
 $scoreboard players operation #rot {SB} = #r$(n) {SB}
+$execute if score #p$(n) {SB} matches 1 run return run function {P('arrivee_perso/aller')} {{n:$(n)}}
 function {P('aller_m')} with storage sakuflemon:iles a
 function {P('aller_f')} with storage sakuflemon:iles d
 ''')
@@ -453,15 +472,16 @@ w('menu/mes_iles', f'''
 execute unless entity @s[tag=sakuflemon.a_une_ile] run return run tellraw @s {err("Tu n'as pas encore d'île. Achète-en une dans /iles !")}
 tellraw @s {msg("Tes îles (clique pour y aller) :","aqua")}
 ''' + '\n'.join(
-    f'execute if entity @s[tag=sakuflemon.ile.{n}] run tellraw @s ["",{{"text":" ▶ Île n°{n}","color":"yellow","clickEvent":{{"action":"run_command","value":"/trigger sakuflemon.ile_aller set {n}"}},"hoverEvent":{{"action":"show_text","contents":"Y aller"}}}},{{"text":" (","color":"dark_gray"}},{{"score":{{"name":"#m{n}","objective":"{SB}"}},"color":"gray"}},{{"text":" membres)","color":"dark_gray"}}]\n'
+    f'execute if entity @s[tag=sakuflemon.ile.{n}] run tellraw @s ["",{{"text":" ▶ Île n°{n}","color":"yellow","clickEvent":{{"action":"run_command","value":"/trigger sakuflemon.ile_aller set {n}"}},"hoverEvent":{{"action":"show_text","contents":"Y aller"}}}},{{"text":" (","color":"dark_gray"}},{{"score":{{"name":"#m{n}","objective":"{SB}"}},"color":"gray"}},{{"text":" membres) ","color":"dark_gray"}},{{"nbt":"noms.i{n}","storage":"sakuflemon:iles","interpret":true}}]\n'
     f'execute if entity @s[tag=sakuflemon.proprio.{n}] run tellraw @s {{"text":"   ★ tu en es le propriétaire","color":"gold"}}'
     for n in NS_))
 w('menu/ouvertes', f'''
 tellraw @s {msg("Îles ouvertes à tous (clique pour rejoindre) :","aqua")}
 scoreboard players set #vu {SB} 0
 ''' + '\n'.join(
-    f'execute if score #o{n} {SB} matches 1 if score #s{n} {SB} matches 1 store success score #vu {SB} run tellraw @s ["",{{"text":" ▶ Île n°{n}","color":"green","clickEvent":{{"action":"run_command","value":"/trigger sakuflemon.ile_rejoindre set {n}"}},"hoverEvent":{{"action":"show_text","contents":"Rejoindre cette île"}}}},{{"text":" (","color":"dark_gray"}},{{"score":{{"name":"#m{n}","objective":"{SB}"}},"color":"gray"}},{{"text":"/{MAX_MEMBRES} membres)","color":"dark_gray"}}]'
+    f'execute if score #o{n} {SB} matches 1 if score #s{n} {SB} matches 1 store success score #vu {SB} run tellraw @s ["",{{"text":" ▶ Île n°{n}","color":"green","clickEvent":{{"action":"run_command","value":"/trigger sakuflemon.ile_rejoindre set {n}"}},"hoverEvent":{{"action":"show_text","contents":"Rejoindre cette île"}}}},{{"text":" (","color":"dark_gray"}},{{"score":{{"name":"#m{n}","objective":"{SB}"}},"color":"gray"}},{{"text":"/{MAX_MEMBRES} membres) ","color":"dark_gray"}},{{"nbt":"noms.i{n}","storage":"sakuflemon:iles","interpret":true}},{{"text":" [Visiter]","color":"aqua","clickEvent":{{"action":"run_command","value":"/trigger sakuflemon.ile_visiter set {n}"}}}},{{"text":" [Voter ♥]","color":"light_purple","clickEvent":{{"action":"run_command","value":"/trigger sakuflemon.ile_voter set {n}"}}}}]'
     for n in NS_) + f'''
+tellraw @s ["",{{"text":" ★ Classement de la semaine","color":"gold","clickEvent":{{"action":"run_command","value":"/trigger sakuflemon.ile_voter set -1"}}}}]
 execute if score #vu {SB} matches 0 run tellraw @s {{"text":" Aucune île ouverte pour le moment.","color":"gray"}}
 ''')
 
@@ -605,7 +625,7 @@ tellraw @s {{"text":"══════ Îles d'Incarnam (admin) ═════
     for n in NS_) + f'''
 scoreboard players set #libres {SB} 0
 ''' + '\n'.join(f'execute unless score #s{n} {SB} matches 1.. run scoreboard players add #libres {SB} 1' for n in NS_) + f'''
-tellraw @s ["",{{"text":"Emplacements libres : ","color":"gray"}},{{"score":{{"name":"#libres","objective":"{SB}"}},"color":"white"}},{{"text":"/{len(S)}  ","color":"gray"}},{{"text":"[Bloquer un emplacement]","color":"gold","clickEvent":{{"action":"suggest_command","value":"/function {P("admin/bloquer")} {{n:}}"}}}},{{"text":" "}},{{"text":"[Joueurs]","color":"green","clickEvent":{{"action":"run_command","value":"/function {P("admin/joueurs")}"}}}}]
+tellraw @s ["",{{"text":"Emplacements libres : ","color":"gray"}},{{"score":{{"name":"#libres","objective":"{SB}"}},"color":"white"}},{{"text":"/{len(S)}  ","color":"gray"}},{{"text":"[Bloquer un emplacement]","color":"gold","clickEvent":{{"action":"suggest_command","value":"/function {P("admin/bloquer")} {{n:}}"}}}},{{"text":" "}},{{"text":"[Joueurs]","color":"green","clickEvent":{{"action":"run_command","value":"/function {P("admin/joueurs")}"}}}},{{"text":" "}},{{"text":"[Clôturer la semaine de votes]","color":"light_purple","clickEvent":{{"action":"suggest_command","value":"/function {P("admin/cloturer_semaine")}"}}}}]
 ''')
 w('admin/membres', f'''
 $tellraw @s ["",{{"text":"Île n°$(n) — membres en ligne : ","color":"aqua"}},{{"selector":"@a[tag=sakuflemon.ile.$(n)]","color":"white"}},{{"text":" | propriétaire : ","color":"gray"}},{{"selector":"@a[tag=sakuflemon.proprio.$(n)]","color":"gold"}}]
@@ -693,7 +713,296 @@ $scoreboard players reset #s$(n) {SB}
 $scoreboard players reset #m$(n) {SB}
 $scoreboard players reset #o$(n) {SB}
 $scoreboard players reset #t$(n) {SB}
+$scoreboard players reset #p$(n) {SB}
+$scoreboard players reset #a$(n) {SB}
+$scoreboard players reset #gen$(n) {SB}
+$scoreboard players reset #votes$(n) {SB}
+$data remove storage sakuflemon:iles noms.i$(n)
+$execute as @e[type=minecraft:marker,tag=sakuflemon.generateur] if score @s sakuflemon.ile_slot matches $(n) run kill @s
 ''')
+
+
+# ================================================================ fonctions en plus
+def proprio_ici(action, suite):
+    """@s doit etre proprietaire de l'ile ou il se trouve ; puis appelle suite (macro n)"""
+    w(action, f"""
+execute unless function {P('gestion/verifier')} run return 0
+function {P(action + '_m')} with storage sakuflemon:iles q
+""")
+    w(action + '_m', f"""
+$execute unless entity @s[tag=sakuflemon.proprio.$(n)] run return run tellraw @s {err("Seul le propriétaire peut faire ça.")}
+""" + suite)
+
+# ---- point d'arrivee perso
+proprio_ici('arrivee_perso/definir', f"""
+$execute store result score #px$(n) {SB} run data get entity @s Pos[0]
+$execute store result score #py$(n) {SB} run data get entity @s Pos[1]
+$execute store result score #pz$(n) {SB} run data get entity @s Pos[2]
+$scoreboard players set #p$(n) {SB} 1
+tellraw @s {msg("Point d'arrivée de l'île enregistré ici.","green")}
+""")
+w('arrivee_perso/aller', f"""
+$execute store result storage sakuflemon:iles ap.x int 1 run scoreboard players get #px$(n) {SB}
+$execute store result storage sakuflemon:iles ap.y int 1 run scoreboard players get #py$(n) {SB}
+$execute store result storage sakuflemon:iles ap.z int 1 run scoreboard players get #pz$(n) {SB}
+function {P('arrivee_perso/tp')} with storage sakuflemon:iles ap
+""")
+w('arrivee_perso/tp', f'$execute in {DIM} run tp @s $(x).5 $(y) $(z).5')
+
+# ---- nom de l'ile (objet renomme a l'enclume tenu en main)
+proprio_ici('nom/nommer', f"""
+execute unless data entity @s SelectedItem.components."minecraft:custom_name" run return run tellraw @s {err("Tiens en main un objet renommé à l'enclume (son nom deviendra celui de l'île).")}
+$data modify storage sakuflemon:iles noms.i$(n) set from entity @s SelectedItem.components."minecraft:custom_name"
+$tellraw @s ["",{{"text":"✦ Ton île s'appelle maintenant ","color":"aqua"}},{{"nbt":"noms.i$(n)","storage":"sakuflemon:iles","interpret":true,"color":"gold"}}]
+""")
+w('nom/annonce', f"""
+execute store result storage sakuflemon:iles an.n int 1 run scoreboard players get @s sakuflemon.ile_ici
+function {P('nom/annonce_m')} with storage sakuflemon:iles an
+""")
+w('nom/annonce_m', f"""
+$execute if data storage sakuflemon:iles noms.i$(n) run return run title @s actionbar ["",{{"text":"✦ ","color":"aqua"}},{{"nbt":"noms.i$(n)","storage":"sakuflemon:iles","interpret":true,"color":"gold"}},{{"text":" ✦","color":"aqua"}}]
+$title @s actionbar {{"text":"✦ Île n°$(n) ✦","color":"aqua"}}
+""")
+
+# ---- visite en spectateur (iles ouvertes)
+w('trigger/visiter', lire_trigger('visiter') + f'function {P("visite/debut")} with storage sakuflemon:iles q')
+w('visite/debut', f"""
+$execute unless score #o$(n) {SB} matches 1 unless entity @s[tag=sakuflemon.builder] run return run tellraw @s {err("Cette île n'est pas ouverte aux visites.")}
+$execute unless score #s$(n) {SB} matches 1 run return run tellraw @s {err("Cette île n'existe plus.")}
+tag @s add sakuflemon.visiteur
+$scoreboard players set @s sakuflemon.ile_visite $(n)
+gamemode spectator @s
+$scoreboard players set #n {SB} $(n)
+function {P('slots/lire')}
+$execute store result storage sakuflemon:iles a.t int 1 run scoreboard players get #t$(n) {SB}
+$execute store result storage sakuflemon:iles a.v int 1 run scoreboard players get #v$(n) {SB}
+$scoreboard players operation #rot {SB} = #r$(n) {SB}
+$execute if score #p$(n) {SB} matches 1 run function {P('arrivee_perso/aller')} {{n:$(n)}}
+$execute unless score #p$(n) {SB} matches 1 run function {P('aller_m')} with storage sakuflemon:iles a
+$execute unless score #p$(n) {SB} matches 1 run function {P('aller_f')} with storage sakuflemon:iles d
+$tellraw @s ["",{{"text":"✦ Visite de l'île n°$(n) ","color":"aqua"}},{{"nbt":"noms.i$(n)","storage":"sakuflemon:iles","interpret":true,"color":"gold"}},{{"text":" (spectateur) ","color":"gray"}},{{"text":"[Terminer la visite]","color":"red","clickEvent":{{"action":"run_command","value":"/trigger sakuflemon.ile_visiter set -1"}}}}]
+""")
+w('trigger/visiter', f"""
+execute if score @s sakuflemon.ile_visiter matches ..-1 run scoreboard players set @s sakuflemon.ile_visiter 0
+execute if score @s sakuflemon.ile_visiter matches 0 if entity @s[tag=sakuflemon.visiteur] run return run function {P('visite/fin')}
+execute if score @s sakuflemon.ile_visiter matches 0 run return 0
+execute if entity @s[tag=sakuflemon.visiteur] run function {P('visite/fin')}
+""" + lire_trigger('visiter') + f'function {P("visite/debut")} with storage sakuflemon:iles q')
+w('visite/fin', f"""
+tag @s remove sakuflemon.visiteur
+scoreboard players reset @s sakuflemon.ile_visite
+gamemode adventure @s
+function sakuflemon:aller/grand_incarnam
+tellraw @s {msg("Visite terminée.")}
+""")
+w('visite/garder', f"""
+# hors de la zone de l'ile visitee (ou hors dimension) -> retour au centre de l'ile
+execute unless dimension {DIM} run return run function {P('visite/fin')}
+""" + '\n'.join(
+    f'execute if score @s sakuflemon.ile_visite matches {e["n"]} unless entity @s[x={e["x1"]},y={ZY0 - 10},z={e["z1"]},dx={ZONE - 1},dy={ZY1 - ZY0 + 20},dz={ZONE - 1}] in {DIM} run tp @s {e["tx"]} {TOP + 3} {e["tz"]}'
+    for e in liste))
+
+# ---- biome au choix (gratuit, proprietaire)
+BIOMES = [('Prairie', 'minecraft:meadow', 'green'), ('Cerisiers', 'minecraft:cherry_grove', 'light_purple'),
+          ('Neige', 'minecraft:snowy_plains', 'white'), ('Désert', 'minecraft:desert', 'yellow'),
+          ('Jungle', 'minecraft:jungle', 'dark_green'), ('Forêt', 'minecraft:forest', 'dark_green'),
+          ('Savane', 'minecraft:savanna', 'gold'), ('Marais', 'minecraft:swamp', 'dark_aqua')]
+proprio_ici('biome/menu', f"""
+tellraw @s {msg("Choisis le biome de ton île (couleurs + Pokémon qui y apparaissent) :","aqua")}
+tellraw @s ["",""" + ','.join(
+    f'{{"text":" [{nom}]","color":"{c}","clickEvent":{{"action":"run_command","value":"/trigger sakuflemon.ile_biome set {i}"}}}}'
+    for i, (nom, _, c) in enumerate(BIOMES, 1)) + """]
+""")
+w('trigger/biome', f"""
+scoreboard players operation #b {SB} = @s sakuflemon.ile_biome
+scoreboard players set @s sakuflemon.ile_biome 0
+execute unless function {P('gestion/verifier')} run return 0
+function {P('trigger/biome_m')} with storage sakuflemon:iles q
+""")
+w('trigger/biome_m', f"""
+$execute unless entity @s[tag=sakuflemon.proprio.$(n)] run return run tellraw @s {err("Seul le propriétaire peut changer le biome.")}
+$scoreboard players set #n {SB} $(n)
+function {P('slots/lire')}
+""" + '\n'.join(f'execute if score #b {SB} matches {i} run data modify storage sakuflemon:iles s.b set value "{b}"' for i, (_, b, _) in enumerate(BIOMES, 1)) + f"""
+execute unless data storage sakuflemon:iles s.b run return 0
+function {P('biome/remplir_m')} with storage sakuflemon:iles s
+tellraw @s {msg("Biome changé ! Reconnecte-toi ou éloigne-toi pour voir les nouvelles couleurs.","green")}
+""")
+w('biome/remplir_m', '\n'.join(
+    f'$execute in {DIM} positioned $(x1) {ZY0} $(z1) run fillbiome ~{a} ~{b} ~{c} ~{d} ~{e} ~{f} $(b)'
+    for a, b, c, d, e, f in blocs32))
+
+# ---- bonus payes dans le menu (rembourses si conditions non remplies)
+def bonus(nom, prix, suite):
+    w(f'bonus/{nom}', f"""
+scoreboard players set #prix {SB} {prix}
+execute unless score @s sakuflemon.ile_ici matches 1.. run return run function {P('acheter/refus')} {{raison:"Place-toi sur ton île."}}
+execute store result storage sakuflemon:iles q.n int 1 run scoreboard players get @s sakuflemon.ile_ici
+scoreboard players operation @s sakuflemon.ile_gere = @s sakuflemon.ile_ici
+function {P(f'bonus/{nom}_m')} with storage sakuflemon:iles q
+""")
+    w(f'bonus/{nom}_m', f"""
+$execute unless entity @s[tag=sakuflemon.proprio.$(n)] run return run function {P('acheter/refus')} {{raison:"Seul le propriétaire peut acheter des bonus."}}
+""" + suite)
+
+# generateur de minerai : marqueur sous les pieds, un bloc apparait au-dessus quand la place est libre
+bonus('generateur', 20000, f"""
+$execute if score #gen$(n) {SB} matches 3.. run return run function {P('acheter/refus')} {{raison:"3 générateurs maximum par île."}}
+$scoreboard players add #gen$(n) {SB} 1
+summon minecraft:marker ~ ~-1 ~ {{Tags:["sakuflemon.generateur","sakuflemon.gen_neuf"]}}
+execute as @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] at @s align xyz positioned ~.5 ~ ~.5 run tp @s ~ ~ ~
+$scoreboard players set @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] sakuflemon.ile_slot $(n)
+tag @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] remove sakuflemon.gen_neuf
+setblock ~ ~-1 ~ minecraft:lodestone
+tellraw @s {msg("Générateur posé (magnétite sous toi) : un minerai apparaît dessus toutes les 30 s si la place est libre. Casser la magnétite ne l'arrête pas : demande à un admin.","green")}
+""")
+MINERAIS = [(40, 'minecraft:stone'), (15, 'minecraft:coal_ore'), (12, 'minecraft:iron_ore'), (10, 'minecraft:copper_ore'),
+            (7, 'minecraft:gold_ore'), (6, 'minecraft:redstone_ore'), (5, 'minecraft:lapis_ore'), (3, 'minecraft:emerald_ore'),
+            (2, 'minecraft:diamond_ore')]
+lignes, acc = [f'execute unless block ~ ~1 ~ minecraft:air run return 0',
+               f'execute store result score #alea {SB} run random value 1..100'], 0
+for poids, bloc in MINERAIS:
+    lignes.append(f'execute if score #alea {SB} matches {acc + 1}..{acc + poids} run setblock ~ ~1 ~ {bloc}')
+    acc += poids
+lignes.append('particle minecraft:happy_villager ~ ~1.5 ~ 0.3 0.3 0.3 0 6')
+w('bonus/generer_bloc', '\n'.join(lignes))
+bonus('soins', 8000, f"""
+give @s cobblemon:healing_machine 1
+tellraw @s {msg("Machine de soin reçue : pose-la sur ton île pour soigner tes Pokémon.","green")}
+""")
+
+# agrandir : ilot annexe (petite ile au hasard) dans un coin libre de la zone, 3 maximum
+ANNEXE_R = 23
+coins = [(-32, -32), (32, -32), (-32, 32), (32, 32)]
+blocs_annexe = [(ox, oy, oz, min(ox + 31, 2 * ANNEXE_R - 1), min(oy + 31, 39), min(oz + 31, 2 * ANNEXE_R - 1))
+                for ox in range(0, 2 * ANNEXE_R, 32) for oy in range(0, 40, 32) for oz in range(0, 2 * ANNEXE_R, 32)]
+bonus('annexe', 25000, f"""
+$execute if score #a$(n) {SB} matches 3.. run return run function {P('acheter/refus')} {{raison:"3 îlots annexes maximum par île."}}
+execute if score #en_cours {SB} matches 1 run return run function {P('acheter/refus')} {{raison:"Une île est en train de naître, réessaie dans quelques secondes."}}
+$scoreboard players set #n {SB} $(n)
+function {P('slots/lire')}
+scoreboard players set #en_cours {SB} 1
+scoreboard players operation #achat_prix {SB} = #prix {SB}
+scoreboard players set #coin {SB} 0
+tag @s add sakuflemon.ile_acheteur
+function {P('annexe/charger_m')} with storage sakuflemon:iles s
+tellraw @s {msg("Un îlot se détache des nuages… (quelques secondes)")}
+schedule function {P('annexe/essayer')} 40t
+""")
+w('annexe/charger_m', f'$execute in {DIM} run forceload add $(x1) $(z1) $(x2) $(z2)')
+w('annexe/essayer', f"""
+scoreboard players add #coin {SB} 1
+execute if score #coin {SB} matches 5.. run return run function {P('annexe/echec')}
+scoreboard players set #occupe {SB} 0
+""" + '\n'.join(f'execute if score #coin {SB} matches {i} run function {P("annexe/verifier_m")} {{dx:{dx - ANNEXE_R},dz:{dz - ANNEXE_R}}}'
+                for i, (dx, dz) in enumerate(coins, 1)) + f"""
+execute if score #occupe {SB} matches 1 run return run function {P('annexe/essayer')}
+""" + '\n'.join(f'execute if score #coin {SB} matches {i} run function {P("annexe/poser_m")} {{dx:{dx},dz:{dz}}}'
+                for i, (dx, dz) in enumerate(coins, 1)) + f"""
+function {P('annexe/fini')}
+""")
+w('annexe/verifier_m', f'data modify storage sakuflemon:iles av set from storage sakuflemon:iles s\n'
+  + f'$data modify storage sakuflemon:iles av.dx set value $(dx)\n$data modify storage sakuflemon:iles av.dz set value $(dz)\n'
+  + f'function {P("annexe/verifier_m2")} with storage sakuflemon:iles av')
+w('annexe/verifier_m2', '\n'.join(
+    f'$execute in {DIM} positioned $(cx) {TOP - 25} $(cz) positioned ~$(dx) ~ ~$(dz) unless blocks ~{a} ~{b} ~{c} ~{d} ~{e} ~{f} {REF[0]} {REF[1]} {REF[2]} all run scoreboard players set #occupe {SB} 1'
+    for a, b, c, d, e, f in blocs_annexe))
+w('annexe/poser_m', f"""
+execute store result score #v {SB} run random value 1..{len(variantes[1])}
+data modify storage sakuflemon:iles av set from storage sakuflemon:iles s
+$data modify storage sakuflemon:iles av.dx set value $(dx)
+$data modify storage sakuflemon:iles av.dz set value $(dz)
+""" + '\n'.join(f'execute if score #v {SB} matches {k} run data modify storage sakuflemon:iles av.f set value "{f}"'
+                for k, (f, *_r) in enumerate(variantes[1], 1)) + f"""
+function {P('annexe/poser_m2')} with storage sakuflemon:iles av
+""")
+w('annexe/poser_m2', f'$execute in {DIM} positioned $(cx) {TOP} $(cz) positioned ~$(dx) ~ ~$(dz) run place structure {NS}:$(f) ~ ~ ~')
+w('annexe/fini', f"""
+function {P('generer/nettoyer_m')} with storage sakuflemon:iles s
+data modify storage sakuflemon:iles s.b set value "minecraft:meadow"
+function {P('annexe/marquer_m')} with storage sakuflemon:iles s
+function {P('generer/liberer_m')} with storage sakuflemon:iles s
+execute as @a[tag=sakuflemon.ile_acheteur] run tellraw @s {msg("Ton îlot annexe est apparu dans un coin de ta zone !","green")}
+tag @a remove sakuflemon.ile_acheteur
+scoreboard players set #en_cours {SB} 0
+""")
+w('annexe/marquer_m', f'$scoreboard players add #a$(n) {SB} 1')
+w('annexe/echec', f"""
+scoreboard players operation #prix {SB} = #achat_prix {SB}
+execute as @a[tag=sakuflemon.ile_acheteur] run function {P('acheter/refus')} {{raison:"Aucun coin libre dans ta zone pour un îlot."}}
+tag @a remove sakuflemon.ile_acheteur
+function {P('generer/liberer_m')} with storage sakuflemon:iles s
+scoreboard players set #en_cours {SB} 0
+""")
+
+# ---- votes et classement (une voix par joueur et par semaine de jeu du serveur)
+SEMAINE = 7 * 24 * 3600 * 20
+w('trigger/voter', f"""
+execute if score @s sakuflemon.ile_voter matches ..-1 run scoreboard players set @s sakuflemon.ile_voter 0
+execute if score @s sakuflemon.ile_voter matches 0 run return run function {P('vote/classement')}
+""" + lire_trigger('voter') + f"""
+execute store result score #semaine {SB} run time query gametime
+scoreboard players set #div {SB} {SEMAINE}
+scoreboard players operation #semaine {SB} /= #div {SB}
+execute if score @s sakuflemon.ile_vote = #semaine {SB} run return run tellraw @s {err("Tu as déjà voté cette semaine.")}
+function {P('vote/voter_m')} with storage sakuflemon:iles q
+""")
+w('vote/voter_m', f"""
+$execute unless score #o$(n) {SB} matches 1 run return run tellraw @s {err("On ne peut voter que pour une île ouverte.")}
+$execute if entity @s[tag=sakuflemon.ile.$(n)] run return run tellraw @s {err("Pas de vote pour ta propre île !")}
+$scoreboard players add #votes$(n) {SB} 1
+scoreboard players operation @s sakuflemon.ile_vote = #semaine {SB}
+$tellraw @s {msg("Merci ! Ta voix va à l'île n°$(n).","light_purple")}
+""")
+# classement : les 3 meilleures iles (recherche du maximum 3 fois)
+w('vote/classement', f"""
+tellraw @s {msg("Classement des îles (votes de la semaine) :","gold")}
+scoreboard players set #exclu1 {SB} 0
+scoreboard players set #exclu2 {SB} 0
+scoreboard players set #rang {SB} 1
+function {P('vote/rang')}
+scoreboard players set #rang {SB} 2
+function {P('vote/rang')}
+scoreboard players set #rang {SB} 3
+function {P('vote/rang')}
+""")
+w('vote/rang', f"""
+scoreboard players set #max {SB} 0
+scoreboard players set #gagnant {SB} 0
+""" + '\n'.join(
+    f'execute unless score #exclu1 {SB} matches {n} unless score #exclu2 {SB} matches {n} if score #votes{n} {SB} > #max {SB} run scoreboard players set #gagnant {SB} {n}\n'
+    f'execute if score #gagnant {SB} matches {n} run scoreboard players operation #max {SB} = #votes{n} {SB}' for n in NS_) + f"""
+execute if score #gagnant {SB} matches 0 run return 0
+execute if score #rang {SB} matches 1 run scoreboard players operation #exclu1 {SB} = #gagnant {SB}
+execute if score #rang {SB} matches 2 run scoreboard players operation #exclu2 {SB} = #gagnant {SB}
+execute store result storage sakuflemon:iles cl.n int 1 run scoreboard players get #gagnant {SB}
+execute store result storage sakuflemon:iles cl.r int 1 run scoreboard players get #rang {SB}
+function {P('vote/ligne_m')} with storage sakuflemon:iles cl
+""")
+w('vote/ligne_m', f"""
+$tellraw @s ["",{{"text":" $(r). Île n°$(n) ","color":"yellow"}},{{"nbt":"noms.i$(n)","storage":"sakuflemon:iles","interpret":true,"color":"gold"}},{{"text":" — ","color":"gray"}},{{"score":{{"name":"#votes$(n)","objective":"{SB}"}},"color":"light_purple"}},{{"text":" ♥ ","color":"light_purple"}},{{"text":"[Visiter]","color":"aqua","clickEvent":{{"action":"run_command","value":"/trigger sakuflemon.ile_visiter set $(n)"}}}}]
+""")
+w('admin/cloturer_semaine', f"""
+# /function {P('admin/cloturer_semaine')} : annonce l'ile gagnante, donne une cle rare a ses membres en ligne, remet les votes a 0
+scoreboard players set #exclu1 {SB} 0
+scoreboard players set #exclu2 {SB} 0
+scoreboard players set #rang {SB} 1
+function {P('vote/rang_admin')}
+""" + '\n'.join(f'scoreboard players reset #votes{n} {SB}' for n in NS_))
+w('vote/rang_admin', f"""
+scoreboard players set #max {SB} 0
+scoreboard players set #gagnant {SB} 0
+""" + '\n'.join(
+    f'execute if score #votes{n} {SB} > #max {SB} run scoreboard players set #gagnant {SB} {n}\n'
+    f'execute if score #gagnant {SB} matches {n} run scoreboard players operation #max {SB} = #votes{n} {SB}' for n in NS_) + f"""
+execute if score #gagnant {SB} matches 0 run return run tellraw @s {err("Aucun vote cette semaine.")}
+execute store result storage sakuflemon:iles cl.n int 1 run scoreboard players get #gagnant {SB}
+function {P('vote/gagnant_m')} with storage sakuflemon:iles cl
+""")
+w('vote/gagnant_m', f"""
+$tellraw @a ["",{{"text":"✦ Île de la semaine : n°$(n) ","color":"gold","bold":true}},{{"nbt":"noms.i$(n)","storage":"sakuflemon:iles","interpret":true}},{{"text":" ! Ses membres reçoivent une clé rare.","color":"yellow"}}]
+$execute as @a[tag=sakuflemon.ile.$(n)] run crates key give @s cle_rare 1
+""")
 
 # ---------------------------------------------------------------- menus SkiesGUIs
 def carte(cle, icone, slots_icone, slots_zone, nom, lore, actions, req=None):
@@ -702,7 +1011,7 @@ def carte(cle, icone, slots_icone, slots_zone, nom, lore, actions, req=None):
     return {cle: dict(item=icone, slots=slots_icone, **base),
             cle + '_zone': dict(item='minecraft:structure_void', custom_model_data=7020, slots=slots_zone, **base)}
 def cmd(f, fermer=True):
-    a = {'run': {'type': 'COMMAND_CONSOLE', 'commands': [f'execute as %player% run function {NS}:{f}']}}
+    a = {'run': {'type': 'COMMAND_CONSOLE', 'commands': [f'execute as %player% at @s run function {NS}:{f}']}}
     return ({'fermer': {'type': 'CLOSE_GUI'}} | a) if fermer else a
 POS = [([0], [1, 2, 3, 9, 10, 11, 12]), ([5], [6, 7, 8, 14, 15, 16, 17]),
        ([18], [19, 20, 21, 27, 28, 29, 30]), ([23], [24, 25, 26, 32, 33, 34, 35])]
@@ -757,10 +1066,39 @@ g.update(carte('quitter', 'minecraft:feather', *POS[3], '<blue><b>Quitter cette 
                ["<gray>Tu n'en seras plus membre.", '<gray>(pas possible pour le propriétaire)'], cmd('gestion/quitter')))
 g.update(carte('retour', 'minecraft:arrow', [36], [37, 38], '<white><b>Retour', ['<gray>Retour aux îles.'],
                {'ouvrir': {'type': 'OPEN_GUI', 'id': 'iles'}}))
+g['bonus'] = {'item': 'minecraft:nether_star', 'slots': [41], 'name': '<light_purple><b>Bonus d\'île',
+              'lore': ['<gray>Îlot annexe, générateur de minerai,', '<gray>machine de soin, biome.'],
+              'click_actions': {'ouvrir': {'type': 'OPEN_GUI', 'id': 'iles_bonus'}}}
+g['nommer'] = {'item': 'minecraft:name_tag', 'slots': [43], 'name': '<gold><b>Nommer l\'île',
+               'lore': ['<gray>Renomme un objet à l\'enclume, tiens-le', '<gray>en main et clique : son nom devient', '<gray>celui de l\'île où tu te trouves.'],
+               'click_actions': cmd('nom/nommer')}
 g['membres'] = {'item': 'minecraft:player_head', 'slots': [42], 'name': '<yellow><b>Membres',
                 'lore': ["<gray>Qui fait partie de l'île où tu es."], 'click_actions': cmd('gestion/membres')}
 gestion = {'title': '<white><font:sakuflemon:gui></font>', 'size': 5, **SONS, 'items': g}
-for nom, obj in (('iles', gui), ('iles_gestion', gestion)):
+def bonus_carte(cle, icone, pos, titre, prix, lore, f):
+    fr = f'{prix:,}'.replace(',', ' ')
+    req = {'requirements': {'argent': {'type': 'CURRENCY', 'currency': '', 'amount': prix, 'comparison': '>='}},
+           'deny_actions': {'msg': {'type': 'MESSAGE', 'message': [f'<red>Il te faut {fr} CobbleDollars.']},
+                            'son': {'type': 'PLAYSOUND', 'sound': 'minecraft:block.note_block.bass'}}}
+    act = {'payer': {'type': 'CURRENCY_WITHDRAW', 'currency': '', 'amount': prix}} | cmd(f)
+    return carte(cle, icone, *POS[pos], titre, lore + ['', f'<gray>Prix : <gold>{fr} CobbleDollars', '<gray>(remboursé si impossible)', '<yellow>▶ Clic pour acheter'], act, req)
+bo = {}
+bo.update(bonus_carte('annexe', 'minecraft:moss_block', 0, '<aqua><b>Agrandir : îlot annexe', 25000,
+                      ['<gray>Ajoute une petite île dans un coin', '<gray>libre de ta zone (3 max).', '<gray>Sur ton île, en propriétaire.'], 'bonus/annexe'))
+bo.update(bonus_carte('generateur', 'minecraft:lodestone', 1, '<green><b>Générateur de minerai', 20000,
+                      ['<gray>Pose une magnétite sous tes pieds :', '<gray>un minerai apparaît dessus toutes', '<gray>les 30 s (pierre → diamant). 3 max.'], 'bonus/generateur'))
+bo.update(bonus_carte('soins', 'minecraft:red_bed', 2, '<gold><b>Machine de soin', 8000,
+                      ['<gray>Une machine de soin Cobblemon', '<gray>à poser sur ton île.'], 'bonus/soins'))
+bo.update(carte('biome', 'minecraft:cherry_sapling', *POS[3], '<blue><b>Biome de l\'île',
+                ['<gray>Prairie, cerisiers, neige, désert,', '<gray>jungle, forêt, savane, marais.', '<gray>Change les couleurs et les Pokémon.', '<green>Gratuit'], cmd('biome/menu')))
+bo.update(carte('retour', 'minecraft:arrow', [36], [37, 38], '<white><b>Retour', ['<gray>Retour à la gestion.'],
+                {'ouvrir': {'type': 'OPEN_GUI', 'id': 'iles_gestion'}}))
+bo['arrivee'] = {'item': 'minecraft:recovery_compass', 'slots': [41], 'name': '<aqua><b>Point d\'arrivée ici',
+                 'lore': ['<gray>Le TP « Mes îles » t\'amènera', '<gray>exactement à cet endroit.'], 'click_actions': cmd('arrivee_perso/definir')}
+bo['classement'] = {'item': 'minecraft:gold_ingot', 'slots': [43], 'name': '<gold><b>Classement des îles',
+                    'lore': ['<gray>Les 3 îles les plus votées', '<gray>de la semaine.'], 'click_actions': cmd('vote/classement')}
+bonus_gui = {'title': '<white><font:sakuflemon:gui>\uf801\ue10b\uf802</font>', 'size': 5, **SONS, 'items': bo}
+for nom, obj in (('iles', gui), ('iles_gestion', gestion), ('iles_bonus', bonus_gui)):
     with open(os.path.join(REPO, f'serveur/skiesguis/guis/{nom}.json'), 'w', encoding='utf-8') as f:
         json.dump(obj, f, ensure_ascii=False, indent=2)
 

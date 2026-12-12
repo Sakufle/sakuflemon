@@ -10,6 +10,8 @@ function sakuflemon_iles:generer/choisir_m with storage sakuflemon:iles p
 function sakuflemon_iles:generer/poser_m with storage sakuflemon:iles p.c
 function sakuflemon_iles:generer/arrivee_m with storage sakuflemon:iles p.c
 function sakuflemon_iles:generer/nettoyer_m with storage sakuflemon:iles s
+data modify storage sakuflemon:iles s.b set value "minecraft:meadow"
+function sakuflemon_iles:biome/remplir_m with storage sakuflemon:iles s
 data modify storage sakuflemon:iles s.etat set value 1
 function sakuflemon_iles:generer/marquer_m with storage sakuflemon:iles s
 function sakuflemon_iles:generer/donnees_m with storage sakuflemon:iles s

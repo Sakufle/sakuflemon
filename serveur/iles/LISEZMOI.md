@@ -22,3 +22,12 @@ Généré par `python3 serveur/iles/generer.py . plan.png [apercu.png]` ; fonds 
 `/function sakuflemon_iles:admin/panneau` : liste cliquable (TP, Membres, Supprimer, Libérer, Bloquer, Joueurs).
 Avec `{n:N}` : `admin/voir`, `admin/bloquer`, `admin/liberer`, `admin/supprimer` (efface la zone et retire tous les membres, même hors ligne).
 `/execute as <joueur> run function sakuflemon_iles:admin/retirer|ajouter|ceder {n:N}`.
+
+## Fonctions en plus (menu Gérer → Bonus, slot Nommer)
+- Agrandir : îlot annexe (petite île Lost Sky Islands) dans un coin libre de la zone (110×110), 3 max, 25 000.
+- Générateur de minerai (marqueur sous une magnétite, un bloc toutes les 30 s, 3 max), 20 000 ; machine de soin, 8 000.
+- Biome au choix (gratuit, fillbiome de la zone) ; biome prairie posé à la création (sinon the_void = pas de Pokémon).
+- Point d'arrivée perso, nom de l'île (objet renommé tenu en main), titre à l'arrivée.
+- Îles ouvertes : [Visiter] en spectateur (bloqué dans la zone), [Voter] 1 voix/semaine de jeu ; classement top 3 ;
+  admin : `/function sakuflemon_iles:admin/cloturer_semaine` (clé rare aux membres en ligne de l'île gagnante, votes remis à 0).
+- Les emplacements gardent leur numéro (ZONE_SLOTS = 96 pour la liste) ; zone constructible portée à 110.

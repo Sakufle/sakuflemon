@@ -107,9 +107,11 @@ def lire_structure(path):
         pr = c.get('Properties')
         noms.append(c['Name'] + ('[' + ','.join(f'{k}={v}' for k, v in pr.items()) + ']' if pr else ''))
     blocs = {}
+    global JIGSAW
+    JIGSAW = sum(1 for b in root['blocks'] if noms[b['state']].startswith('minecraft:jigsaw'))
     for b in root['blocks']:
         n = noms[b['state']]
-        if n in ('minecraft:air', 'minecraft:structure_void', 'minecraft:jigsaw'): continue
+        if n in ('minecraft:air', 'minecraft:structure_void') or n.startswith('minecraft:jigsaw'): continue
         blocs[tuple(b['pos'])] = n
     return blocs, tuple(root['size'])
 
@@ -122,5 +124,7 @@ if __name__ == '__main__':
         else: b, size = recadrer(lire(f))
         try: arr = point_arrivee(b, size)
         except Exception: arr = None
-        out[f] = {'taille': list(size), 'arrivee': list(arr) if arr else None, 'blocs': len(b)}
-    print(json.dumps(out, indent=1))
+        out[os.path.basename(f)] = {'taille': list(size), 'arrivee': list(arr) if arr else None,
+                                    'jigsaw': JIGSAW if f.endswith('.nbt') else 0,
+                                    'autres': sorted({x.split('[')[0] for x in b.values() if not x.startswith('minecraft:')})}
+    print(json.dumps(out, separators=(',', ':')).replace('},', '},\n'))

@@ -145,7 +145,9 @@ def slots():
 def w(rel, txt):
     p = os.path.join(DP, 'data', NS, 'function', rel + '.mcfunction')
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    with open(p, 'w', encoding='utf-8') as f: f.write(txt.strip() + '\n')
+    # une ligne macro ($) sans $(...) est refusee par Minecraft
+    txt = '\n'.join(l[1:] if l.startswith('$') and '$(' not in l else l for l in txt.strip().split('\n'))
+    with open(p, 'w', encoding='utf-8') as f: f.write(txt + '\n')
 def wj(rel, obj):
     p = os.path.join(DP, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8') as f: json.dump(obj, f, ensure_ascii=False, indent=2)

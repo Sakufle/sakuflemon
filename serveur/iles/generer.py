@@ -16,9 +16,9 @@ MARGE = 24
 REF = (20000, 250, 20000) # zone de vide de reference (forceload) pour la verification
 MAX_SLOTS = 64
 TIERS = [  # (id, nom, rayon, prix, arbres)
-    (1, 'petite', 9, 15000, 1),
-    (2, 'moyenne', 16, 60000, 3),
-    (3, 'grande', 26, 200000, 6),
+    (1, 'petite', 8, 15000, 1),
+    (2, 'moyenne', 15, 60000, 3),
+    (3, 'grande', 18, 200000, 6),
 ]
 VARIANTES = 3
 MAX_ILES = 5       # iles possedees par joueur
@@ -155,34 +155,71 @@ wj('pack.mcmeta', {'pack': {'pack_format': 48, 'description': 'Sakuflemon : iles
 wj('data/minecraft/tags/function/load.json', {'values': [f'{NS}:load']})
 wj('data/minecraft/tags/function/tick.json', {'values': [f'{NS}:tick']})
 
-# structures : iles de serveur/iles/iles.json (schematics) sinon iles generees
+# structures : iles de serveur/iles/iles.json, sinon iles generees
+# Chaque variante = fonctions poser/<f>, arrivee/<f> (detecte la rotation -> #rot) et aller/<f>, avec un point
+# d'ancrage (x,y,z) par emplacement.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import schem
 CONF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'iles.json')
 conf = json.load(open(CONF, encoding='utf-8')) if os.path.exists(CONF) else {}
-variantes = {}   # tid -> [(W, H, L, sx, sy, sz)] ; (sx,sy,sz) = bloc d'arrivee local
+LSI = 'lostskyislands'
+SB_ = 'sakuflemon.iles'
+variantes = {}   # tid -> [(f, type, W, L, dy_ancre)] ; type 'lsi' : ancre = centre de l'emplacement, sinon coin
 os.makedirs(os.path.join(DP, 'data', NS, 'structure'), exist_ok=True)
+def rotations(ax, az):   # position du bloc local (ax, az) pour les 4 rotations autour de l'ancre
+    return [(ax, az), (-az, ax), (-ax, -az), (az, -ax)]
 for tid, nom, r, prix, arbres in TIERS:
     variantes[tid] = []
     sources = conf.get(nom) or [None] * VARIANTES
     for v, src in enumerate(sources, 1):
-        ident = f'{NS}:{nom}_{v}'
-        if src is None:
-            size, blocs, ytop, rmax = ile(r, arbres, tid * 100 + v)
-            arr = (rmax, ytop, rmax)
-        elif 'template' in src:      # structure d'un autre datapack installe tel quel (ex. Lost Sky Islands)
-            ident, size, arr, blocs = src['template'], tuple(src['taille']), tuple(src['arrivee']), None
+        f = f'{nom}_{v}'
+        if src is not None and 'lsi' in src:
+            # ile Lost Sky Islands posee comme structure jigsaw (decors, coffres, ruines generes) ; rotation aleatoire
+            W, H, L = src['taille']; ax, ay, az = src['arrivee']
+            ys = TOP - ay
+            m = max(W, L)
+            assert m <= ZONE // 2 and ys >= ZY0 and ys + H + 1 <= ZY1, (f, src)
+            wj(f'data/{NS}/worldgen/template_pool/{f}.json', {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
+                'element_type': 'minecraft:single_pool_element', 'location': f'{LSI}:plain/island/{src["lsi"]}',
+                'processors': 'minecraft:empty', 'projection': 'rigid'}}]})
+            wj(f'data/{NS}/worldgen/structure/{f}.json', {'type': 'minecraft:jigsaw', 'biomes': 'minecraft:the_void',
+                'step': 'surface_structures', 'spawn_overrides': {}, 'terrain_adaptation': 'none',
+                'start_pool': f'{NS}:{f}', 'size': 3, 'start_height': {'absolute': ys}, 'max_distance_from_center': 80,
+                'use_expansion_hack': False})
+            w(f'poser/{f}', f'$execute in {DIM} positioned $(x) $(y) $(z) run place structure {NS}:{f} ~ ~ ~')
+            cands = [(dx, ay, dz) for dx, dz in rotations(ax, az)]
+            variantes[tid].append((f, 'lsi', W, L, ys))
         else:
-            blocs = schem.lire(os.path.join(os.path.dirname(CONF), src['fichier']))
-            retirer = src.get('retirer', [])
-            blocs = {k: b for k, b in blocs.items() if not any(b.startswith(x) for x in retirer)}
-            blocs, size = schem.recadrer(blocs)
-            arr = tuple(src['arrivee']) if 'arrivee' in src else schem.point_arrivee(blocs, size)
-        W, H, L = size
-        assert W <= ZONE and L <= ZONE and TOP - arr[1] >= ZY0 and TOP - arr[1] + H - 1 <= ZY1, (nom, v, size, arr)
-        if blocs is not None:
-            ecrire_structure(os.path.join(DP, 'data', NS, 'structure', f'{nom}_{v}.nbt'), size, blocs)
-        variantes[tid].append((W, H, L) + tuple(arr) + (ident,))
+            if src is None:
+                size, blocs, ytop, rmax = ile(r, arbres, tid * 100 + v)
+                arr = (rmax, ytop, rmax)
+            else:
+                blocs = schem.lire(os.path.join(os.path.dirname(CONF), src['fichier']))
+                retirer = src.get('retirer', [])
+                blocs = {k: b for k, b in blocs.items() if not any(b.startswith(x) for x in retirer)}
+                blocs, size = schem.recadrer(blocs)
+                arr = tuple(src['arrivee']) if 'arrivee' in src else schem.point_arrivee(blocs, size)
+            W, H, L = size
+            assert W <= ZONE and L <= ZONE and TOP - arr[1] >= ZY0 and TOP - arr[1] + H - 1 <= ZY1, (f, size, arr)
+            ecrire_structure(os.path.join(DP, 'data', NS, 'structure', f'{f}.nbt'), size, blocs)
+            w(f'poser/{f}', f'$execute in {DIM} positioned $(x) $(y) $(z) run place template {NS}:{f} ~ ~ ~')
+            cands = [(arr[0], arr[1], arr[2])]
+            variantes[tid].append((f, 'tpl', W, L, TOP - arr[1]))
+        # arrivee : premiere rotation dont la colonne d'arrivee contient un bloc (tolerance +-1 en hauteur)
+        lignes = [f'scoreboard players set #rot {SB_} 0']
+        for i, (dx, dy, dz) in enumerate(cands):
+            for e in (-1, 0, 1):
+                lignes.append(f'$execute in {DIM} positioned $(x) $(y) $(z) unless block ~{dx} ~{dy + e} ~{dz} minecraft:air run return run scoreboard players set #rot {SB_} {i}')
+        w(f'arrivee/{f}', '\n'.join(lignes))
+        w(f'aller/{f}', '\n'.join(
+            f'$execute if score #rot {SB_} matches {i} in {DIM} positioned $(x) $(y) $(z) run tp @s ~{dx + 0.5} ~{dy + 2} ~{dz + 0.5}'
+            for i, (dx, dy, dz) in enumerate(cands)))
+
+if any(isinstance(vs, list) and any('lsi' in (x or {}) for x in vs) for vs in conf.values()):
+    # Lost Sky Islands installe tel quel a cote : on coupe ses ponts vers d'autres iles et sa generation naturelle
+    for pool in ('plain/island_connector_small', 'plain/island_connector_medium_or_small'):
+        wj(f'data/{LSI}/worldgen/template_pool/{pool}.json', {'fallback': 'minecraft:empty', 'elements': []})
+    wj(f'data/{LSI}/tags/worldgen/biome/has_structure/sky_islands_plain.json', {'replace': True, 'values': []})
 
 S = slots()
 P = lambda n: f'{NS}:{n}'
@@ -194,9 +231,9 @@ for n, (cx, cz) in enumerate(S, 1):
          'tx': f'{cx}.5', 'tz': f'{cz}.5'}
     for tid, vs in variantes.items():
         e[f't{tid}'] = []
-        for W, H, L, sx, sy, sz, ident in vs:
-            x0, z0 = cx - W // 2, cz - L // 2
-            e[f't{tid}'].append({'x': x0, 'y': TOP - sy, 'z': z0, 'tx': f'{x0 + sx}.5', 'tz': f'{z0 + sz}.5', 'id': ident})
+        for f, typ, W, L, y in vs:
+            x0, z0 = (cx, cz) if typ == 'lsi' else (cx - W // 2, cz - L // 2)
+            e[f't{tid}'].append({'x': x0, 'y': y, 'z': z0, 'f': f})
     liste.append(e)
 NS_ = range(1, len(S) + 1)
 def snbt(o):
@@ -367,6 +404,8 @@ execute store result score #achat_v {SB} run data get storage sakuflemon:iles p.
 execute store result storage sakuflemon:iles p.t int 1 run scoreboard players get #achat_taille {SB}
 function {P('generer/choisir_m')} with storage sakuflemon:iles p
 function {P('generer/poser_m')} with storage sakuflemon:iles p.c
+function {P('generer/arrivee_m')} with storage sakuflemon:iles p.c
+function {P('generer/nettoyer_m')} with storage sakuflemon:iles s
 data modify storage sakuflemon:iles s.etat set value 1
 function {P('generer/marquer_m')} with storage sakuflemon:iles s
 function {P('generer/donnees_m')} with storage sakuflemon:iles s
@@ -376,10 +415,12 @@ scoreboard players set #en_cours {SB} 0
 ''')
 w('generer/choisir_m', '''$data modify storage sakuflemon:iles p.c set from storage sakuflemon:iles s.t$(t)[$(v)]
 $data modify storage sakuflemon:iles p.c.nom set value "$(nom)"''')
-w('generer/poser_m', f'$execute in {DIM} run place template $(id) $(x) $(y) $(z)')
+w('generer/poser_m', f'$function {NS}:poser/$(f) {{x:$(x),y:$(y),z:$(z)}}')
+w('generer/arrivee_m', f'$function {NS}:arrivee/$(f) {{x:$(x),y:$(y),z:$(z)}}')
 w('generer/donnees_m', f'''
 $scoreboard players operation #t$(n) {SB} = #achat_taille {SB}
 $scoreboard players operation #v$(n) {SB} = #achat_v {SB}
+$scoreboard players operation #r$(n) {SB} = #rot {SB}
 $scoreboard players set #m$(n) {SB} 0
 $scoreboard players set #o$(n) {SB} 0
 ''')
@@ -401,9 +442,11 @@ $scoreboard players set #n {SB} $(n)
 function {P('slots/lire')}
 $execute store result storage sakuflemon:iles a.t int 1 run scoreboard players get #t$(n) {SB}
 $execute store result storage sakuflemon:iles a.v int 1 run scoreboard players get #v$(n) {SB}
+$scoreboard players operation #rot {SB} = #r$(n) {SB}
 function {P('aller_m')} with storage sakuflemon:iles a
-function {P('aller_tp')} with storage sakuflemon:iles d
+function {P('aller_f')} with storage sakuflemon:iles d
 ''')
+w('aller_f', f'$function {NS}:aller/$(f) {{x:$(x),y:$(y),z:$(z)}}')
 w('aller_m', '$data modify storage sakuflemon:iles d set from storage sakuflemon:iles s.t$(t)[$(v)]')
 w('aller_tp', f'$execute in {DIM} run tp @s $(tx) {TOP+1} $(tz)')
 w('menu/mes_iles', f'''
@@ -638,6 +681,9 @@ function {P('generer/liberer_m')} with storage sakuflemon:iles s
 scoreboard players set #en_cours {SB} 0
 tellraw @a[tag=sakuflemon.builder] {{"text":"Île supprimée, emplacement libéré.","color":"yellow"}}
 ''')
+w('generer/nettoyer_m', '\n'.join(
+    f'$execute in {DIM} positioned $(x1) {ZY0} $(z1) run fill ~{a} ~{b} ~{c} ~{d} ~{e} ~{f} minecraft:air replace minecraft:jigsaw'
+    for a, b, c, d, e, f in blocs32))
 w('admin/effacer_m', '\n'.join(
     f'$execute in {DIM} positioned $(x1) {ZY0} $(z1) run fill ~{a} ~{b} ~{c} ~{d} ~{e} ~{f} minecraft:air'
     for a, b, c, d, e, f in blocs32))
@@ -672,7 +718,8 @@ for tid, nom, r, prix, _ in TIERS:
            'deny_actions': {'msg': {'type': 'MESSAGE', 'message': [f'<red>Il te faut {fr} CobbleDollars.']},
                             'son': {'type': 'PLAYSOUND', 'sound': 'minecraft:block.note_block.bass'}}}
     act = {'payer': {'type': 'CURRENCY_WITHDRAW', 'currency': '', 'amount': prix}} | cmd('acheter/' + nom)
-    lore = [f'<gray>Une île flottante de <white>~{2*r} blocs</white> de large', "<gray>autour d'Incarnam.",
+    lore = [f'<gray>Une île flottante de <white>~{2*r} blocs</white> de large', "<gray>autour d'Incarnam, choisie au hasard :",
+            '<white>' + {1: "îlot, bassin, colline ou filon", 2: "ferme, plantation, cascade ou ruine", 3: "grand bâtiment, sanctuaire ou cascade"}[tid],
             '<gray>Tu y es en <green>Survie</green> : construis librement', '<gray>dans toute sa zone (96×96).', '',
             f'<gray>Jusqu\'à {MAX_ILES} îles par joueur,', f'<gray>{MAX_MEMBRES} membres par île.',
             f'<gray>Prix : <gold>{fr} CobbleDollars', '<yellow>▶ Clic pour acheter']
@@ -747,4 +794,4 @@ if len(sys.argv) > 3:   # apercu isometrique des 3 tailles
     tot = Image.new('RGB', (sum(v.width for v in vues), max(v.height for v in vues)), (14, 22, 44)); x = 0
     for v in vues: tot.paste(v, (x, tot.height - v.height)); x += v.width
     tot.save(sys.argv[3])
-print(len(liste), 'emplacements ; variantes', {t: [v[:3] for v in vs] for t, vs in variantes.items()})
+print(len(liste), 'emplacements ; variantes', {t: len(vs) for t, vs in variantes.items()})

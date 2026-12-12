@@ -1,1 +1,1 @@
-$execute in sakuflemon:grand_incarnam run place template $(id) $(x) $(y) $(z)
+$function sakuflemon_iles:poser/$(f) {x:$(x),y:$(y),z:$(z)}

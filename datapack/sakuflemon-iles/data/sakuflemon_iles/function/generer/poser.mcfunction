@@ -1,11 +1,12 @@
-execute store result storage sakuflemon:iles p.v int 1 run random value 1..3
-execute if score #achat_taille sakuflemon.iles matches 1 run data modify storage sakuflemon:iles p.c set from storage sakuflemon:iles s.t1
-execute if score #achat_taille sakuflemon.iles matches 1 run data modify storage sakuflemon:iles p.c.nom set value "petite"
-execute if score #achat_taille sakuflemon.iles matches 2 run data modify storage sakuflemon:iles p.c set from storage sakuflemon:iles s.t2
-execute if score #achat_taille sakuflemon.iles matches 2 run data modify storage sakuflemon:iles p.c.nom set value "moyenne"
-execute if score #achat_taille sakuflemon.iles matches 3 run data modify storage sakuflemon:iles p.c set from storage sakuflemon:iles s.t3
-execute if score #achat_taille sakuflemon.iles matches 3 run data modify storage sakuflemon:iles p.c.nom set value "grande"
-data modify storage sakuflemon:iles p.c.v set from storage sakuflemon:iles p.v
+execute if score #achat_taille sakuflemon.iles matches 1 store result storage sakuflemon:iles p.v int 1 run random value 0..2
+execute if score #achat_taille sakuflemon.iles matches 1 run data modify storage sakuflemon:iles p.nom set value "petite"
+execute if score #achat_taille sakuflemon.iles matches 2 store result storage sakuflemon:iles p.v int 1 run random value 0..2
+execute if score #achat_taille sakuflemon.iles matches 2 run data modify storage sakuflemon:iles p.nom set value "moyenne"
+execute if score #achat_taille sakuflemon.iles matches 3 store result storage sakuflemon:iles p.v int 1 run random value 0..2
+execute if score #achat_taille sakuflemon.iles matches 3 run data modify storage sakuflemon:iles p.nom set value "grande"
+execute store result score #achat_v sakuflemon.iles run data get storage sakuflemon:iles p.v
+execute store result storage sakuflemon:iles p.t int 1 run scoreboard players get #achat_taille sakuflemon.iles
+function sakuflemon_iles:generer/choisir_m with storage sakuflemon:iles p
 function sakuflemon_iles:generer/poser_m with storage sakuflemon:iles p.c
 data modify storage sakuflemon:iles s.etat set value 1
 function sakuflemon_iles:generer/marquer_m with storage sakuflemon:iles s

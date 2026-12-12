@@ -155,14 +155,30 @@ wj('pack.mcmeta', {'pack': {'pack_format': 48, 'description': 'Sakuflemon : iles
 wj('data/minecraft/tags/function/load.json', {'values': [f'{NS}:load']})
 wj('data/minecraft/tags/function/tick.json', {'values': [f'{NS}:tick']})
 
-# structures
-dims = {}
+# structures : iles de serveur/iles/iles.json (schematics) sinon iles generees
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import schem
+CONF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'iles.json')
+conf = json.load(open(CONF, encoding='utf-8')) if os.path.exists(CONF) else {}
+variantes = {}   # tid -> [(W, H, L, sx, sy, sz)] ; (sx,sy,sz) = bloc d'arrivee local
 os.makedirs(os.path.join(DP, 'data', NS, 'structure'), exist_ok=True)
 for tid, nom, r, prix, arbres in TIERS:
-    for v in range(1, VARIANTES + 1):
-        size, blocs, ytop, rmax = ile(r, arbres, tid * 100 + v)
+    variantes[tid] = []
+    sources = conf.get(nom) or [None] * VARIANTES
+    for v, src in enumerate(sources, 1):
+        if src is None:
+            size, blocs, ytop, rmax = ile(r, arbres, tid * 100 + v)
+            arr = (rmax, ytop, rmax)
+        else:
+            blocs = schem.lire(os.path.join(os.path.dirname(CONF), src['fichier']))
+            retirer = src.get('retirer', [])
+            blocs = {k: b for k, b in blocs.items() if not any(b.startswith(x) for x in retirer)}
+            blocs, size = schem.recadrer(blocs)
+            arr = tuple(src['arrivee']) if 'arrivee' in src else schem.point_arrivee(blocs, size)
+        W, H, L = size
+        assert W <= ZONE and L <= ZONE and TOP - arr[1] >= ZY0 and TOP - arr[1] + H - 1 <= ZY1, (nom, v, size, arr)
         ecrire_structure(os.path.join(DP, 'data', NS, 'structure', f'{nom}_{v}.nbt'), size, blocs)
-    dims[tid] = (rmax, ytop)
+        variantes[tid].append((W, H, L) + tuple(arr))
 
 S = slots()
 P = lambda n: f'{NS}:{n}'
@@ -172,8 +188,11 @@ liste = []
 for n, (cx, cz) in enumerate(S, 1):
     e = {'n': n, 'x1': cx - ZONE // 2, 'z1': cz - ZONE // 2, 'x2': cx + ZONE // 2 - 1, 'z2': cz + ZONE // 2 - 1,
          'tx': f'{cx}.5', 'tz': f'{cz}.5'}
-    for tid, (rmax, ytop) in dims.items():
-        e[f't{tid}'] = {'x': cx - rmax, 'y': TOP - ytop, 'z': cz - rmax}
+    for tid, vs in variantes.items():
+        e[f't{tid}'] = []
+        for W, H, L, sx, sy, sz in vs:
+            x0, z0 = cx - W // 2, cz - L // 2
+            e[f't{tid}'].append({'x': x0, 'y': TOP - sy, 'z': z0, 'tx': f'{x0 + sx}.5', 'tz': f'{z0 + sz}.5'})
     liste.append(e)
 NS_ = range(1, len(S) + 1)
 def snbt(o):
@@ -336,12 +355,13 @@ tag @a remove sakuflemon.ile_acheteur
 scoreboard players set #en_cours {SB} 0
 ''')
 w('generer/poser', f'''
-execute store result storage sakuflemon:iles p.v int 1 run random value 1..{VARIANTES}
 ''' + '\n'.join(
-    f'execute if score #achat_taille {SB} matches {tid} run data modify storage sakuflemon:iles p.c set from storage sakuflemon:iles s.t{tid}\n'
-    f'execute if score #achat_taille {SB} matches {tid} run data modify storage sakuflemon:iles p.c.nom set value "{nom}"'
+    f'execute if score #achat_taille {SB} matches {tid} store result storage sakuflemon:iles p.v int 1 run random value 0..{len(variantes[tid]) - 1}\n'
+    f'execute if score #achat_taille {SB} matches {tid} run data modify storage sakuflemon:iles p.nom set value "{nom}"'
     for tid, nom, *_ in TIERS) + f'''
-data modify storage sakuflemon:iles p.c.v set from storage sakuflemon:iles p.v
+execute store result score #achat_v {SB} run data get storage sakuflemon:iles p.v
+execute store result storage sakuflemon:iles p.t int 1 run scoreboard players get #achat_taille {SB}
+function {P('generer/choisir_m')} with storage sakuflemon:iles p
 function {P('generer/poser_m')} with storage sakuflemon:iles p.c
 data modify storage sakuflemon:iles s.etat set value 1
 function {P('generer/marquer_m')} with storage sakuflemon:iles s
@@ -350,9 +370,13 @@ execute as @a[tag=sakuflemon.ile_acheteur] run function {P('generer/donner')} wi
 function {P('generer/liberer_m')} with storage sakuflemon:iles s
 scoreboard players set #en_cours {SB} 0
 ''')
-w('generer/poser_m', f'$execute in {DIM} run place template {NS}:$(nom)_$(v) $(x) $(y) $(z)')
+w('generer/choisir_m', '''$data modify storage sakuflemon:iles p.c set from storage sakuflemon:iles s.t$(t)[$(v)]
+$data modify storage sakuflemon:iles p.c.nom set value "$(nom)"
+$data modify storage sakuflemon:iles p.c.f set value "$(nom)_$(v)"''')
+w('generer/poser_m', f'$execute in {DIM} run place template {NS}:$(f) $(x) $(y) $(z)')
 w('generer/donnees_m', f'''
 $scoreboard players operation #t$(n) {SB} = #achat_taille {SB}
+$scoreboard players operation #v$(n) {SB} = #achat_v {SB}
 $scoreboard players set #m$(n) {SB} 0
 $scoreboard players set #o$(n) {SB} 0
 ''')
@@ -372,8 +396,12 @@ w('aller', f'''
 $execute unless entity @s[tag=sakuflemon.ile.$(n)] run return run tellraw @s {err("Tu n'es pas membre de l'île n°$(n).")}
 $scoreboard players set #n {SB} $(n)
 function {P('slots/lire')}
-function {P('aller_tp')} with storage sakuflemon:iles s
+$execute store result storage sakuflemon:iles a.t int 1 run scoreboard players get #t$(n) {SB}
+$execute store result storage sakuflemon:iles a.v int 1 run scoreboard players get #v$(n) {SB}
+function {P('aller_m')} with storage sakuflemon:iles a
+function {P('aller_tp')} with storage sakuflemon:iles d
 ''')
+w('aller_m', '$data modify storage sakuflemon:iles d set from storage sakuflemon:iles s.t$(t)[$(v)]')
 w('aller_tp', f'$execute in {DIM} run tp @s $(tx) {TOP+1} $(tz)')
 w('menu/mes_iles', f'''
 execute unless entity @s[tag=sakuflemon.a_une_ile] run return run tellraw @s {err("Tu n'as pas encore d'île. Achète-en une dans /iles !")}
@@ -716,4 +744,4 @@ if len(sys.argv) > 3:   # apercu isometrique des 3 tailles
     tot = Image.new('RGB', (sum(v.width for v in vues), max(v.height for v in vues)), (14, 22, 44)); x = 0
     for v in vues: tot.paste(v, (x, tot.height - v.height)); x += v.width
     tot.save(sys.argv[3])
-print(len(liste), 'emplacements ; tailles', {t: (2 * dims[t][0] + 1) for t in dims})
+print(len(liste), 'emplacements ; variantes', {t: [v[:3] for v in vs] for t, vs in variantes.items()})

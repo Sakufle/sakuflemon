@@ -8,6 +8,7 @@ scoreboard objectives add sakuflemon.ile_avant dummy
 scoreboard objectives add sakuflemon.ile_visite dummy
 scoreboard objectives add sakuflemon.ile_vote dummy
 scoreboard objectives add sakuflemon.ile_slot dummy
+scoreboard objectives add sakuflemon.ile_visites dummy
 scoreboard objectives add sakuflemon.ile_aller trigger
 scoreboard objectives add sakuflemon.ile_inviter trigger
 scoreboard objectives add sakuflemon.ile_accepter trigger
@@ -149,4 +150,70 @@ data modify storage sakuflemon:iles slots set value [{n:1,cx:224,cz:336,x1:169,z
 # zone de vide de reference pour verifier qu'un emplacement est libre
 execute in sakuflemon:grand_incarnam run forceload add 20000 20000 20031 20031
 scoreboard players set #en_cours sakuflemon.iles 0
+scoreboard players set #dg_en_cours sakuflemon.iles 0
 tag @a remove sakuflemon.ile_acheteur
+function sakuflemon_iles:abandon/jour
+execute if score #s1 sakuflemon.iles matches 1 unless score #vu1 sakuflemon.iles matches 0.. run scoreboard players operation #vu1 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s2 sakuflemon.iles matches 1 unless score #vu2 sakuflemon.iles matches 0.. run scoreboard players operation #vu2 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s3 sakuflemon.iles matches 1 unless score #vu3 sakuflemon.iles matches 0.. run scoreboard players operation #vu3 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s4 sakuflemon.iles matches 1 unless score #vu4 sakuflemon.iles matches 0.. run scoreboard players operation #vu4 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s5 sakuflemon.iles matches 1 unless score #vu5 sakuflemon.iles matches 0.. run scoreboard players operation #vu5 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s6 sakuflemon.iles matches 1 unless score #vu6 sakuflemon.iles matches 0.. run scoreboard players operation #vu6 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s7 sakuflemon.iles matches 1 unless score #vu7 sakuflemon.iles matches 0.. run scoreboard players operation #vu7 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s8 sakuflemon.iles matches 1 unless score #vu8 sakuflemon.iles matches 0.. run scoreboard players operation #vu8 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s9 sakuflemon.iles matches 1 unless score #vu9 sakuflemon.iles matches 0.. run scoreboard players operation #vu9 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s10 sakuflemon.iles matches 1 unless score #vu10 sakuflemon.iles matches 0.. run scoreboard players operation #vu10 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s11 sakuflemon.iles matches 1 unless score #vu11 sakuflemon.iles matches 0.. run scoreboard players operation #vu11 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s12 sakuflemon.iles matches 1 unless score #vu12 sakuflemon.iles matches 0.. run scoreboard players operation #vu12 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s13 sakuflemon.iles matches 1 unless score #vu13 sakuflemon.iles matches 0.. run scoreboard players operation #vu13 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s14 sakuflemon.iles matches 1 unless score #vu14 sakuflemon.iles matches 0.. run scoreboard players operation #vu14 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s15 sakuflemon.iles matches 1 unless score #vu15 sakuflemon.iles matches 0.. run scoreboard players operation #vu15 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s16 sakuflemon.iles matches 1 unless score #vu16 sakuflemon.iles matches 0.. run scoreboard players operation #vu16 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s17 sakuflemon.iles matches 1 unless score #vu17 sakuflemon.iles matches 0.. run scoreboard players operation #vu17 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s18 sakuflemon.iles matches 1 unless score #vu18 sakuflemon.iles matches 0.. run scoreboard players operation #vu18 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s19 sakuflemon.iles matches 1 unless score #vu19 sakuflemon.iles matches 0.. run scoreboard players operation #vu19 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s20 sakuflemon.iles matches 1 unless score #vu20 sakuflemon.iles matches 0.. run scoreboard players operation #vu20 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s21 sakuflemon.iles matches 1 unless score #vu21 sakuflemon.iles matches 0.. run scoreboard players operation #vu21 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s22 sakuflemon.iles matches 1 unless score #vu22 sakuflemon.iles matches 0.. run scoreboard players operation #vu22 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s23 sakuflemon.iles matches 1 unless score #vu23 sakuflemon.iles matches 0.. run scoreboard players operation #vu23 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s24 sakuflemon.iles matches 1 unless score #vu24 sakuflemon.iles matches 0.. run scoreboard players operation #vu24 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s25 sakuflemon.iles matches 1 unless score #vu25 sakuflemon.iles matches 0.. run scoreboard players operation #vu25 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s26 sakuflemon.iles matches 1 unless score #vu26 sakuflemon.iles matches 0.. run scoreboard players operation #vu26 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s27 sakuflemon.iles matches 1 unless score #vu27 sakuflemon.iles matches 0.. run scoreboard players operation #vu27 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s28 sakuflemon.iles matches 1 unless score #vu28 sakuflemon.iles matches 0.. run scoreboard players operation #vu28 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s29 sakuflemon.iles matches 1 unless score #vu29 sakuflemon.iles matches 0.. run scoreboard players operation #vu29 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s30 sakuflemon.iles matches 1 unless score #vu30 sakuflemon.iles matches 0.. run scoreboard players operation #vu30 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s31 sakuflemon.iles matches 1 unless score #vu31 sakuflemon.iles matches 0.. run scoreboard players operation #vu31 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s32 sakuflemon.iles matches 1 unless score #vu32 sakuflemon.iles matches 0.. run scoreboard players operation #vu32 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s33 sakuflemon.iles matches 1 unless score #vu33 sakuflemon.iles matches 0.. run scoreboard players operation #vu33 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s34 sakuflemon.iles matches 1 unless score #vu34 sakuflemon.iles matches 0.. run scoreboard players operation #vu34 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s35 sakuflemon.iles matches 1 unless score #vu35 sakuflemon.iles matches 0.. run scoreboard players operation #vu35 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s36 sakuflemon.iles matches 1 unless score #vu36 sakuflemon.iles matches 0.. run scoreboard players operation #vu36 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s37 sakuflemon.iles matches 1 unless score #vu37 sakuflemon.iles matches 0.. run scoreboard players operation #vu37 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s38 sakuflemon.iles matches 1 unless score #vu38 sakuflemon.iles matches 0.. run scoreboard players operation #vu38 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s39 sakuflemon.iles matches 1 unless score #vu39 sakuflemon.iles matches 0.. run scoreboard players operation #vu39 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s40 sakuflemon.iles matches 1 unless score #vu40 sakuflemon.iles matches 0.. run scoreboard players operation #vu40 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s41 sakuflemon.iles matches 1 unless score #vu41 sakuflemon.iles matches 0.. run scoreboard players operation #vu41 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s42 sakuflemon.iles matches 1 unless score #vu42 sakuflemon.iles matches 0.. run scoreboard players operation #vu42 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s43 sakuflemon.iles matches 1 unless score #vu43 sakuflemon.iles matches 0.. run scoreboard players operation #vu43 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s44 sakuflemon.iles matches 1 unless score #vu44 sakuflemon.iles matches 0.. run scoreboard players operation #vu44 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s45 sakuflemon.iles matches 1 unless score #vu45 sakuflemon.iles matches 0.. run scoreboard players operation #vu45 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s46 sakuflemon.iles matches 1 unless score #vu46 sakuflemon.iles matches 0.. run scoreboard players operation #vu46 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s47 sakuflemon.iles matches 1 unless score #vu47 sakuflemon.iles matches 0.. run scoreboard players operation #vu47 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s48 sakuflemon.iles matches 1 unless score #vu48 sakuflemon.iles matches 0.. run scoreboard players operation #vu48 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s49 sakuflemon.iles matches 1 unless score #vu49 sakuflemon.iles matches 0.. run scoreboard players operation #vu49 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s50 sakuflemon.iles matches 1 unless score #vu50 sakuflemon.iles matches 0.. run scoreboard players operation #vu50 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s51 sakuflemon.iles matches 1 unless score #vu51 sakuflemon.iles matches 0.. run scoreboard players operation #vu51 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s52 sakuflemon.iles matches 1 unless score #vu52 sakuflemon.iles matches 0.. run scoreboard players operation #vu52 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s53 sakuflemon.iles matches 1 unless score #vu53 sakuflemon.iles matches 0.. run scoreboard players operation #vu53 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s54 sakuflemon.iles matches 1 unless score #vu54 sakuflemon.iles matches 0.. run scoreboard players operation #vu54 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s55 sakuflemon.iles matches 1 unless score #vu55 sakuflemon.iles matches 0.. run scoreboard players operation #vu55 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s56 sakuflemon.iles matches 1 unless score #vu56 sakuflemon.iles matches 0.. run scoreboard players operation #vu56 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s57 sakuflemon.iles matches 1 unless score #vu57 sakuflemon.iles matches 0.. run scoreboard players operation #vu57 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s58 sakuflemon.iles matches 1 unless score #vu58 sakuflemon.iles matches 0.. run scoreboard players operation #vu58 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s59 sakuflemon.iles matches 1 unless score #vu59 sakuflemon.iles matches 0.. run scoreboard players operation #vu59 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s60 sakuflemon.iles matches 1 unless score #vu60 sakuflemon.iles matches 0.. run scoreboard players operation #vu60 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s61 sakuflemon.iles matches 1 unless score #vu61 sakuflemon.iles matches 0.. run scoreboard players operation #vu61 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s62 sakuflemon.iles matches 1 unless score #vu62 sakuflemon.iles matches 0.. run scoreboard players operation #vu62 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s63 sakuflemon.iles matches 1 unless score #vu63 sakuflemon.iles matches 0.. run scoreboard players operation #vu63 sakuflemon.iles = #jour sakuflemon.iles
+execute if score #s64 sakuflemon.iles matches 1 unless score #vu64 sakuflemon.iles matches 0.. run scoreboard players operation #vu64 sakuflemon.iles = #jour sakuflemon.iles

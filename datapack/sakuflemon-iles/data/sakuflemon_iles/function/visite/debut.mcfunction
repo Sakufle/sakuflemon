@@ -2,6 +2,8 @@ $execute unless score #o$(n) sakuflemon.iles matches 1 unless entity @s[tag=saku
 $execute unless score #s$(n) sakuflemon.iles matches 1 run return run tellraw @s {"text":"Cette île n'existe plus.","color":"red"}
 tag @s add sakuflemon.visiteur
 $scoreboard players set @s sakuflemon.ile_visite $(n)
+scoreboard players add @s sakuflemon.ile_visites 1
+execute if score @s sakuflemon.ile_visites matches 3.. run advancement grant @s only sakuflemon_iles:quetes/explorateur
 gamemode spectator @s
 $scoreboard players set #n sakuflemon.iles $(n)
 function sakuflemon_iles:slots/lire

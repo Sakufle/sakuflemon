@@ -7,4 +7,5 @@ execute as @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] at @s align xyz pos
 $scoreboard players set @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] sakuflemon.ile_slot $(n)
 tag @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] remove sakuflemon.gen_neuf
 setblock ~ ~-1 ~ minecraft:lodestone
+advancement grant @s only sakuflemon_iles:quetes/prospecteur
 tellraw @s ["",{"text":"✦ ","color":"aqua"},{"text":"Générateur posé (magnétite sous toi) : un minerai apparaît dessus toutes les 30 s si la place est libre. Casser la magnétite ne l'arrête pas : demande à un admin.","color":"green"}]

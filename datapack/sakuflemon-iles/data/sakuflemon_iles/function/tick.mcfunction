@@ -33,4 +33,9 @@ execute if score #gen sakuflemon.iles matches 600.. run scoreboard players set #
 # toutes les 5 s : retire les joueurs des iles supprimees par un admin
 scoreboard players add #horloge sakuflemon.iles 1
 execute if score #horloge sakuflemon.iles matches 100.. as @a[tag=sakuflemon.a_une_ile] run function sakuflemon_iles:joueur/verifier
+execute if score #horloge sakuflemon.iles matches 100.. run function sakuflemon_iles:abandon/jour
+execute if score #horloge sakuflemon.iles matches 100.. as @a[tag=sakuflemon.a_une_ile] run function sakuflemon_iles:abandon/vu
+# dirigeable : une chance sur deux toutes les 30 min
+scoreboard players add #ciel sakuflemon.iles 1
+execute if score #ciel sakuflemon.iles matches 36000.. run function sakuflemon_iles:dirigeable/peut_etre
 execute if score #horloge sakuflemon.iles matches 100.. run scoreboard players set #horloge sakuflemon.iles 0

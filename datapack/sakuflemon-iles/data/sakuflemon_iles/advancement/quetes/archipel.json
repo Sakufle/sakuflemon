@@ -1,0 +1,25 @@
+{
+  "parent": "sakuflemon_iles:quetes/proprietaire",
+  "display": {
+    "icon": {
+      "id": "minecraft:moss_block"
+    },
+    "title": {
+      "text": "Archipel"
+    },
+    "description": {
+      "text": "Agrandir son île avec un îlot annexe (récompense : clé rare)"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "sakuflemon_iles:quetes/recompense_cle_rare"
+  }
+}

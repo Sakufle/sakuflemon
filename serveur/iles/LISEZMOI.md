@@ -31,3 +31,8 @@ Avec `{n:N}` : `admin/voir`, `admin/bloquer`, `admin/liberer`, `admin/supprimer`
 - Îles ouvertes : [Visiter] en spectateur (bloqué dans la zone), [Voter] 1 voix/semaine de jeu ; classement top 3 ;
   admin : `/function sakuflemon_iles:admin/cloturer_semaine` (clé rare aux membres en ligne de l'île gagnante, votes remis à 0).
 - Les emplacements gardent leur numéro (ZONE_SLOTS = 96 pour la liste) ; zone constructible portée à 110.
+
+## Quêtes, dirigeable, abandons
+- Onglet de progrès « Îles célestes » (13 quêtes, récompense = clé de caisse via `crates key give @s …`).
+- Dirigeable : toutes les 30 min, 1 chance sur 2 ; le dirigeable Lost Sky Islands flotte 3 min au-dessus d'une île au hasard (y 190, hors zone constructible) et lâche un tonneau (`sakuflemon_iles:colis` = `sakuflemon:coffres/rare` + plumes). Admin : `/function sakuflemon_iles:dirigeable/lancer`.
+- Abandons : `/function sakuflemon_iles:admin/abandons` (jours = jours de fonctionnement du serveur, mesurés au gametime).

@@ -262,6 +262,7 @@ scoreboard objectives add sakuflemon.ile_avant dummy
 scoreboard objectives add sakuflemon.ile_visite dummy
 scoreboard objectives add sakuflemon.ile_vote dummy
 scoreboard objectives add sakuflemon.ile_slot dummy
+scoreboard objectives add sakuflemon.ile_visites dummy
 ''' + '\n'.join(f'scoreboard objectives add sakuflemon.ile_{t} trigger' for t in TRIGGERS) + '\n'
   + '\n'.join(f'scoreboard objectives add sakuflemon.ig_{n} dummy\n'
               f'execute unless score #g sakuflemon.ig_{n} matches -2147483648.. run scoreboard players set #g sakuflemon.ig_{n} 0' for n in NS_) + f'''
@@ -270,7 +271,10 @@ data modify storage sakuflemon:iles slots set value {snbt(liste)}
 # zone de vide de reference pour verifier qu'un emplacement est libre
 execute in {DIM} run forceload add {REF[0]} {REF[2]} {REF[0]+31} {REF[2]+31}
 scoreboard players set #en_cours {SB} 0
+scoreboard players set #dg_en_cours {SB} 0
 tag @a remove sakuflemon.ile_acheteur
+function {P('abandon/jour')}
+''' + '\n'.join(f'execute if score #s{n} {SB} matches 1 unless score #vu{n} {SB} matches 0.. run scoreboard players operation #vu{n} {SB} = #jour {SB}' for n in NS_) + '''
 ''')
 
 w('tick', f'''
@@ -295,6 +299,11 @@ execute if score #gen {SB} matches 600.. run scoreboard players set #gen {SB} 0
 # toutes les 5 s : retire les joueurs des iles supprimees par un admin
 scoreboard players add #horloge {SB} 1
 execute if score #horloge {SB} matches 100.. as @a[tag=sakuflemon.a_une_ile] run function {P('joueur/verifier')}
+execute if score #horloge {SB} matches 100.. run function {P('abandon/jour')}
+execute if score #horloge {SB} matches 100.. as @a[tag=sakuflemon.a_une_ile] run function {P('abandon/vu')}
+# dirigeable : une chance sur deux toutes les 30 min
+scoreboard players add #ciel {SB} 1
+execute if score #ciel {SB} matches 36000.. run function {P('dirigeable/peut_etre')}
 execute if score #horloge {SB} matches 100.. run scoreboard players set #horloge {SB} 0
 ''')
 w('joueur/nouvel_id', f'''
@@ -321,6 +330,8 @@ tag @s add sakuflemon.a_une_ile
 $scoreboard players operation @s sakuflemon.ig_$(n) = #g sakuflemon.ig_$(n)
 $scoreboard players add #m$(n) {SB} 1
 $tellraw @s {msg("Bienvenue sur l'île n°$(n) ! Tu peux y construire. /iles → Mes îles pour y aller.")}
+$execute if score #m$(n) {SB} matches 2.. as @a[tag=sakuflemon.proprio.$(n)] run advancement grant @s only {NS}:quetes/accueil
+$execute if score #m$(n) {SB} matches 3.. as @a[tag=sakuflemon.proprio.$(n)] run advancement grant @s only {NS}:quetes/tribu
 playsound minecraft:entity.player.levelup master @s
 ''')
 w('joueur/quitter', f'''
@@ -441,6 +452,7 @@ $scoreboard players operation #v$(n) {SB} = #achat_v {SB}
 $scoreboard players operation #r$(n) {SB} = #rot {SB}
 $scoreboard players set #m$(n) {SB} 0
 $scoreboard players set #o$(n) {SB} 0
+$scoreboard players operation #vu$(n) {SB} = #jour {SB}
 ''')
 w('generer/donner', f'''
 tag @s remove sakuflemon.ile_acheteur
@@ -451,6 +463,8 @@ $function {P('aller')} {{n:$(n)}}
 title @s title {{"text":"Ton île est née !","color":"aqua","bold":true}}
 title @s subtitle {{"text":"Tu peux construire dans toute sa zone","color":"gray"}}
 playsound minecraft:ui.toast.challenge_complete master @s
+advancement grant @s only {NS}:quetes/proprietaire
+execute if score #achat_taille {SB} matches 3 run advancement grant @s only {NS}:quetes/magnat
 ''')
 
 # ---- teleportation
@@ -625,7 +639,7 @@ tellraw @s {{"text":"══════ Îles d'Incarnam (admin) ═════
     for n in NS_) + f'''
 scoreboard players set #libres {SB} 0
 ''' + '\n'.join(f'execute unless score #s{n} {SB} matches 1.. run scoreboard players add #libres {SB} 1' for n in NS_) + f'''
-tellraw @s ["",{{"text":"Emplacements libres : ","color":"gray"}},{{"score":{{"name":"#libres","objective":"{SB}"}},"color":"white"}},{{"text":"/{len(S)}  ","color":"gray"}},{{"text":"[Bloquer un emplacement]","color":"gold","clickEvent":{{"action":"suggest_command","value":"/function {P("admin/bloquer")} {{n:}}"}}}},{{"text":" "}},{{"text":"[Joueurs]","color":"green","clickEvent":{{"action":"run_command","value":"/function {P("admin/joueurs")}"}}}},{{"text":" "}},{{"text":"[Clôturer la semaine de votes]","color":"light_purple","clickEvent":{{"action":"suggest_command","value":"/function {P("admin/cloturer_semaine")}"}}}}]
+tellraw @s ["",{{"text":"Emplacements libres : ","color":"gray"}},{{"score":{{"name":"#libres","objective":"{SB}"}},"color":"white"}},{{"text":"/{len(S)}  ","color":"gray"}},{{"text":"[Bloquer un emplacement]","color":"gold","clickEvent":{{"action":"suggest_command","value":"/function {P("admin/bloquer")} {{n:}}"}}}},{{"text":" "}},{{"text":"[Joueurs]","color":"green","clickEvent":{{"action":"run_command","value":"/function {P("admin/joueurs")}"}}}},{{"text":" "}},{{"text":"[Clôturer la semaine de votes]","color":"light_purple","clickEvent":{{"action":"suggest_command","value":"/function {P("admin/cloturer_semaine")}"}}}},{{"text":" "}},{{"text":"[Abandonnées]","color":"gold","clickEvent":{{"action":"run_command","value":"/function {P("admin/abandons")}"}}}},{{"text":" "}},{{"text":"[Dirigeable]","color":"aqua","clickEvent":{{"action":"suggest_command","value":"/function {P("dirigeable/lancer")}"}}}}]
 ''')
 w('admin/membres', f'''
 $tellraw @s ["",{{"text":"Île n°$(n) — membres en ligne : ","color":"aqua"}},{{"selector":"@a[tag=sakuflemon.ile.$(n)]","color":"white"}},{{"text":" | propriétaire : ","color":"gray"}},{{"selector":"@a[tag=sakuflemon.proprio.$(n)]","color":"gold"}}]
@@ -753,6 +767,7 @@ w('arrivee_perso/tp', f'$execute in {DIM} run tp @s $(x).5 $(y) $(z).5')
 proprio_ici('nom/nommer', f"""
 execute unless data entity @s SelectedItem.components."minecraft:custom_name" run return run tellraw @s {err("Tiens en main un objet renommé à l'enclume (son nom deviendra celui de l'île).")}
 $data modify storage sakuflemon:iles noms.i$(n) set from entity @s SelectedItem.components."minecraft:custom_name"
+advancement grant @s only {NS}:quetes/bapteme
 $tellraw @s ["",{{"text":"✦ Ton île s'appelle maintenant ","color":"aqua"}},{{"nbt":"noms.i$(n)","storage":"sakuflemon:iles","interpret":true,"color":"gold"}}]
 """)
 w('nom/annonce', f"""
@@ -771,6 +786,8 @@ $execute unless score #o$(n) {SB} matches 1 unless entity @s[tag=sakuflemon.buil
 $execute unless score #s$(n) {SB} matches 1 run return run tellraw @s {err("Cette île n'existe plus.")}
 tag @s add sakuflemon.visiteur
 $scoreboard players set @s sakuflemon.ile_visite $(n)
+scoreboard players add @s sakuflemon.ile_visites 1
+execute if score @s sakuflemon.ile_visites matches 3.. run advancement grant @s only {NS}:quetes/explorateur
 gamemode spectator @s
 $scoreboard players set #n {SB} $(n)
 function {P('slots/lire')}
@@ -826,6 +843,7 @@ function {P('slots/lire')}
 """ + '\n'.join(f'execute if score #b {SB} matches {i} run data modify storage sakuflemon:iles s.b set value "{b}"' for i, (_, b, _) in enumerate(BIOMES, 1)) + f"""
 execute unless data storage sakuflemon:iles s.b run return 0
 function {P('biome/remplir_m')} with storage sakuflemon:iles s
+advancement grant @s only {NS}:quetes/jardinier
 tellraw @s {msg("Biome changé ! Reconnecte-toi ou éloigne-toi pour voir les nouvelles couleurs.","green")}
 """)
 w('biome/remplir_m', '\n'.join(
@@ -854,6 +872,7 @@ execute as @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] at @s align xyz pos
 $scoreboard players set @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] sakuflemon.ile_slot $(n)
 tag @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] remove sakuflemon.gen_neuf
 setblock ~ ~-1 ~ minecraft:lodestone
+advancement grant @s only {NS}:quetes/prospecteur
 tellraw @s {msg("Générateur posé (magnétite sous toi) : un minerai apparaît dessus toutes les 30 s si la place est libre. Casser la magnétite ne l'arrête pas : demande à un admin.","green")}
 """)
 MINERAIS = [(40, 'minecraft:stone'), (15, 'minecraft:coal_ore'), (12, 'minecraft:iron_ore'), (10, 'minecraft:copper_ore'),
@@ -922,6 +941,7 @@ function {P('generer/nettoyer_m')} with storage sakuflemon:iles s
 data modify storage sakuflemon:iles s.b set value "minecraft:meadow"
 function {P('annexe/marquer_m')} with storage sakuflemon:iles s
 function {P('generer/liberer_m')} with storage sakuflemon:iles s
+execute as @a[tag=sakuflemon.ile_acheteur] run advancement grant @s only {NS}:quetes/archipel
 execute as @a[tag=sakuflemon.ile_acheteur] run tellraw @s {msg("Ton îlot annexe est apparu dans un coin de ta zone !","green")}
 tag @a remove sakuflemon.ile_acheteur
 scoreboard players set #en_cours {SB} 0
@@ -951,6 +971,8 @@ w('vote/voter_m', f"""
 $execute unless score #o$(n) {SB} matches 1 run return run tellraw @s {err("On ne peut voter que pour une île ouverte.")}
 $execute if entity @s[tag=sakuflemon.ile.$(n)] run return run tellraw @s {err("Pas de vote pour ta propre île !")}
 $scoreboard players add #votes$(n) {SB} 1
+advancement grant @s only {NS}:quetes/juge
+$execute if score #votes$(n) {SB} matches 10.. as @a[tag=sakuflemon.ile.$(n)] run advancement grant @s only {NS}:quetes/populaire
 scoreboard players operation @s sakuflemon.ile_vote = #semaine {SB}
 $tellraw @s {msg("Merci ! Ta voix va à l'île n°$(n).","light_purple")}
 """)
@@ -1002,6 +1024,140 @@ function {P('vote/gagnant_m')} with storage sakuflemon:iles cl
 w('vote/gagnant_m', f"""
 $tellraw @a ["",{{"text":"✦ Île de la semaine : n°$(n) ","color":"gold","bold":true}},{{"nbt":"noms.i$(n)","storage":"sakuflemon:iles","interpret":true}},{{"text":" ! Ses membres reçoivent une clé rare.","color":"yellow"}}]
 $execute as @a[tag=sakuflemon.ile.$(n)] run crates key give @s cle_rare 1
+""")
+
+
+# ================================================================ quetes d'ile (progres, onglet « Îles célestes »)
+QUETES = [  # id, titre, description, icone, parent, cle, defi
+    ('proprietaire', 'Un bout de ciel', 'Acheter sa première île', 'minecraft:oak_sapling', None, 'cle_commune', False),
+    ('bapteme', 'Baptême', 'Donner un nom à son île', 'minecraft:name_tag', 'proprietaire', 'cle_commune', False),
+    ('jardinier', 'Jardinier céleste', 'Changer le biome de son île', 'minecraft:cherry_sapling', 'proprietaire', 'cle_commune', False),
+    ('accueil', 'Porte ouverte', 'Accueillir un premier membre', 'minecraft:oak_door', 'proprietaire', 'cle_commune', False),
+    ('tribu', 'La tribu', 'Avoir 3 membres sur une île', 'minecraft:player_head', 'accueil', 'cle_rare', False),
+    ('prospecteur', 'Prospecteur', 'Poser un générateur de minerai', 'minecraft:lodestone', 'proprietaire', 'cle_commune', False),
+    ('archipel', 'Archipel', 'Agrandir son île avec un îlot annexe', 'minecraft:moss_block', 'proprietaire', 'cle_rare', False),
+    ('magnat', 'Magnat des nuages', 'Acheter une grande île', 'minecraft:gold_block', 'proprietaire', 'cle_rare', True),
+    ('explorateur', 'Touriste du ciel', 'Visiter 3 îles ouvertes', 'minecraft:spyglass', None, 'cle_commune', False),
+    ('juge', 'Juré', 'Voter pour une île', 'minecraft:pink_tulip', 'explorateur', 'cle_commune', False),
+    ('populaire', 'Île populaire', 'Recevoir 10 votes sur une de ses îles', 'minecraft:nether_star', 'proprietaire', 'cle_legendaire', True),
+]
+TRESOR = ('tresor', 'Cadeau du ciel', 'Ouvrir un tonneau lâché par le dirigeable', 'minecraft:barrel', None, 'cle_commune', False)
+wj(f'data/{NS}/advancement/quetes/racine.json', {
+    'display': {'icon': {'id': 'minecraft:feather'}, 'title': {'text': 'Îles célestes', 'color': 'aqua'},
+                'description': {'text': 'Quêtes des îles volantes d\'Incarnam'}, 'background': 'minecraft:block/light_blue_concrete',
+                'show_toast': False, 'announce_to_chat': False},
+    'criteria': {'tick': {'trigger': 'minecraft:tick'}}})
+for qid, titre, desc, icone, parent, cle, defi in QUETES:
+    wj(f'data/{NS}/advancement/quetes/{qid}.json', {
+        'parent': f'{NS}:quetes/{parent or "racine"}',
+        'display': {'icon': {'id': icone}, 'title': {'text': titre}, 'description': {'text': desc + f' (récompense : {cle.replace("cle_", "clé ")})'},
+                    'frame': 'challenge' if defi else 'task', 'show_toast': True, 'announce_to_chat': True},
+        'criteria': {'fait': {'trigger': 'minecraft:impossible'}},
+        'rewards': {'function': f'{NS}:quetes/recompense_{cle}'}})
+wj(f'data/{NS}/advancement/quetes/tresor.json', {
+    'parent': f'{NS}:quetes/racine',
+    'display': {'icon': {'id': 'minecraft:barrel'}, 'title': {'text': TRESOR[1]}, 'description': {'text': TRESOR[2] + ' (récompense : clé commune)'},
+                'frame': 'task', 'show_toast': True, 'announce_to_chat': True},
+    'criteria': {'fait': {'trigger': 'minecraft:player_generates_container_loot', 'conditions': {'loot_table': f'{NS}:colis'}}},
+    'rewards': {'function': f'{NS}:quetes/recompense_cle_commune'}})
+# colis du dirigeable : le butin des coffres rares du serveur (datapack sakuflemon-loot) + une petite surprise
+wj(f'data/{NS}/loot_table/colis.json', {'type': 'minecraft:chest', 'pools': [
+    {'rolls': 1, 'entries': [{'type': 'minecraft:loot_table', 'value': 'sakuflemon:coffres/rare'}]},
+    {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'minecraft:feather', 'functions': [{'function': 'minecraft:set_count', 'count': 3}]}]}]})
+for cle in {q[5] for q in QUETES} | {'cle_commune'}:
+    w(f'quetes/recompense_{cle}', f'crates key give @s {cle} 1\nplaysound minecraft:entity.player.levelup master @s')
+
+# ================================================================ dirigeable (coffre lache sur une ile au hasard)
+w('dirigeable/peut_etre', f"""
+scoreboard players set #ciel {SB} 0
+execute store result score #alea {SB} run random value 1..2
+execute if score #alea {SB} matches 1 run function {P('dirigeable/lancer')}
+""")
+w('dirigeable/lancer', f"""
+# /function {P('dirigeable/lancer')} : declenche le dirigeable tout de suite (admin)
+execute if score #dg_en_cours {SB} matches 1 run return 0
+scoreboard players set #essai {SB} 0
+function {P('dirigeable/choisir')}
+""")
+w('dirigeable/choisir', f"""
+scoreboard players add #essai {SB} 1
+execute if score #essai {SB} matches 30.. run return 0
+execute store result storage sakuflemon:iles dg.n int 1 run random value 1..{len(S)}
+function {P('dirigeable/choisir_m')} with storage sakuflemon:iles dg
+""")
+w('dirigeable/choisir_m', f"""
+$execute unless score #s$(n) {SB} matches 1 run return run function {P('dirigeable/choisir')}
+$scoreboard players set #n {SB} $(n)
+function {P('slots/lire')}
+data modify storage sakuflemon:iles dg.s set from storage sakuflemon:iles s
+scoreboard players set #dg_en_cours {SB} 1
+function {P('generer/forceload_m')} with storage sakuflemon:iles dg.s
+$tellraw @a ["",{{"text":"✦ Un dirigeable traverse le ciel d'Incarnam… il survole l'île n°$(n) ","color":"aqua"}},{{"nbt":"noms.i$(n)","storage":"sakuflemon:iles","interpret":true,"color":"gold"}}]
+schedule function {P('dirigeable/arriver')} 60t
+""")
+w('dirigeable/arriver', f"""
+function {P('dirigeable/poser_m')} with storage sakuflemon:iles dg.s
+# coffre au point d'arrivee de l'ile : un marqueur suit le meme TP qu'un joueur
+execute store result score #n {SB} run data get storage sakuflemon:iles dg.n
+execute store result storage sakuflemon:iles a.n int 1 run scoreboard players get #n {SB}
+function {P('dirigeable/marqueur_creer_m')} with storage sakuflemon:iles dg.s
+execute as @e[type=minecraft:marker,tag=sakuflemon.colis,limit=1] run function {P('dirigeable/marqueur_m')} with storage sakuflemon:iles a
+execute as @e[type=minecraft:marker,tag=sakuflemon.colis,limit=1] at @s run function {P('dirigeable/coffre')}
+kill @e[type=minecraft:marker,tag=sakuflemon.colis]
+schedule function {P('dirigeable/repartir')} 3600t
+""")
+w('dirigeable/marqueur_creer_m', f'$execute in {DIM} run summon minecraft:marker $(cx) 200 $(cz) {{Tags:["sakuflemon.colis"]}}')
+w('dirigeable/marqueur_m', f"""
+$scoreboard players set #n {SB} $(n)
+function {P('slots/lire')}
+$execute store result storage sakuflemon:iles a.t int 1 run scoreboard players get #t$(n) {SB}
+$execute store result storage sakuflemon:iles a.v int 1 run scoreboard players get #v$(n) {SB}
+$scoreboard players operation #rot {SB} = #r$(n) {SB}
+$execute if score #p$(n) {SB} matches 1 run return run function {P('arrivee_perso/aller')} {{n:$(n)}}
+function {P('aller_m')} with storage sakuflemon:iles a
+function {P('aller_f')} with storage sakuflemon:iles d
+""")
+w('dirigeable/coffre', f"""
+execute unless block ~ ~-1 ~ minecraft:air run tp @s ~ ~1 ~
+execute at @s if block ~ ~-1 ~ minecraft:air run setblock ~ ~-1 ~ minecraft:barrel[facing=up]{{LootTable:"sakuflemon_iles:colis"}}
+execute at @s unless block ~ ~-1 ~ minecraft:barrel run setblock ~ ~ ~ minecraft:barrel[facing=up]{{LootTable:"sakuflemon_iles:colis"}}
+particle minecraft:cloud ~ ~2 ~ 1 2 1 0.05 60
+playsound minecraft:entity.firework_rocket.large_blast master @a ~ ~ ~ 4
+""")
+# le dirigeable (Lost Sky Islands, pose tel quel) flotte AU-DESSUS de la zone constructible, puis repart
+DG_Y = ZY1 + 20
+DG = 'lostskyislands:common/aircraft/small_airship_1'
+w('dirigeable/poser_m', f'$execute in {DIM} run place template {DG} $(cx) {DG_Y} $(cz)')
+w('dirigeable/repartir', f"""
+function {P('dirigeable/effacer_m')} with storage sakuflemon:iles dg.s
+function {P('generer/liberer_m')} with storage sakuflemon:iles dg.s
+scoreboard players set #dg_en_cours {SB} 0
+""")
+w('dirigeable/effacer_m', '\n'.join(
+    f'$execute in {DIM} positioned $(cx) {DG_Y - 2} $(cz) run fill ~{a - 16} ~{b} ~{c - 16} ~{a - 16 + 31} ~{b + 31} ~{c - 16 + 31} minecraft:air'
+    for a in (0, 32) for b in (0,) for c in (0, 32)))
+
+# ================================================================ iles abandonnees (30 jours sans le proprietaire)
+JOUR = 24 * 3600 * 20
+w('abandon/jour', f"""
+execute store result score #jour {SB} run time query gametime
+scoreboard players set #div {SB} {JOUR}
+scoreboard players operation #jour {SB} /= #div {SB}
+""")
+w('abandon/vu', '\n'.join(f'execute if entity @s[tag=sakuflemon.proprio.{n}] run scoreboard players operation #vu{n} {SB} = #jour {SB}' for n in NS_))
+w('admin/abandons', f"""
+# /function {P('admin/abandons')} : iles dont le proprietaire n'est pas venu depuis 30 jours (de fonctionnement du serveur)
+function {P('abandon/jour')}
+tellraw @s {{"text":"Îles abandonnées (propriétaire absent depuis 30 jours ou plus) :","color":"gold"}}
+scoreboard players set #vu {SB} 0
+""" + '\n'.join(
+    f'scoreboard players operation #age {SB} = #jour {SB}\nscoreboard players operation #age {SB} -= #vu{n} {SB}\n'
+    f'execute if score #s{n} {SB} matches 1 if score #age {SB} matches 30.. store success score #vu {SB} run tellraw @s ["",{{"text":" n°{n} ","color":"yellow"}},{{"score":{{"name":"#age","objective":"{SB}"}},"color":"red"}},{{"text":" jours ","color":"gray"}},{{"text":"[TP]","color":"aqua","clickEvent":{{"action":"run_command","value":"/function {P("admin/voir")} {{n:{n}}}"}}}},{{"text":" [Supprimer]","color":"red","clickEvent":{{"action":"suggest_command","value":"/function {P("admin/supprimer")} {{n:{n}}}"}}}}]'
+    for n in NS_) + f"""
+execute if score #vu {SB} matches 0 run tellraw @s {{"text":" Aucune.","color":"gray"}}
+""")
+w('abandon/annonce_admins', f"""
+execute as @a[tag=sakuflemon.builder] run function {P('admin/abandons')}
 """)
 
 # ---------------------------------------------------------------- menus SkiesGUIs

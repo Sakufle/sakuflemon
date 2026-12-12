@@ -50,6 +50,8 @@ IMAGES = {
               (7,53):("GRANDE","200000"),(97,53):("MES ILES","Y ALLER")}, "MENU"),
     'iles_gestion': ('\ue10a', "GERER MON ILE", {(7,17):("INVITER","UN AMI"),(97,17):("OUVRIR","OU FERMER"),
               (7,53):("EXPULSER","UN MEMBRE"),(97,53):("QUITTER","CETTE ILE")}, "RETOUR"),
+    'iles_bonus': ('\ue10b', "BONUS D ILE", {(7,17):("AGRANDIR","25000"),(97,17):("MINERAI","20000"),
+              (7,53):("SOINS","8000"),(97,53):("BIOME","GRATUIT")}, "RETOUR"),
 }
 
 def build(src, titre, cards, pill):

@@ -4,17 +4,32 @@ scoreboard players enable @a sakuflemon.ile_inviter
 scoreboard players enable @a sakuflemon.ile_accepter
 scoreboard players enable @a sakuflemon.ile_expulser
 scoreboard players enable @a sakuflemon.ile_rejoindre
+scoreboard players enable @a sakuflemon.ile_visiter
+scoreboard players enable @a sakuflemon.ile_voter
+scoreboard players enable @a sakuflemon.ile_biome
 execute as @a[scores={sakuflemon.ile_aller=1..}] run function sakuflemon_iles:trigger/aller
 execute as @a[scores={sakuflemon.ile_inviter=1..}] run function sakuflemon_iles:trigger/inviter
 execute as @a[scores={sakuflemon.ile_accepter=1..}] run function sakuflemon_iles:trigger/accepter
 execute as @a[scores={sakuflemon.ile_expulser=1..}] run function sakuflemon_iles:trigger/expulser
 execute as @a[scores={sakuflemon.ile_rejoindre=1..}] run function sakuflemon_iles:trigger/rejoindre
+execute as @a[scores={sakuflemon.ile_visiter=1..}] run function sakuflemon_iles:trigger/visiter
+execute as @a[scores={sakuflemon.ile_voter=1..}] run function sakuflemon_iles:trigger/voter
+execute as @a[scores={sakuflemon.ile_biome=1..}] run function sakuflemon_iles:trigger/biome
 # zone de l'ile ou se trouve le joueur (s'il en est membre) -> Survie
 tag @a remove sakuflemon.sur_mon_ile
 scoreboard players set @a sakuflemon.ile_ici 0
 execute as @a[tag=sakuflemon.a_une_ile] at @s if dimension sakuflemon:grand_incarnam run function sakuflemon_iles:zone/tester
 tag @a[scores={sakuflemon.ile_ici=1..}] add sakuflemon.sur_mon_ile
 execute as @a[gamemode=adventure,tag=sakuflemon.sur_mon_ile] run gamemode survival @s
+# titre a l'arrivee sur une ile (nom choisi par le proprietaire)
+execute as @a[scores={sakuflemon.ile_ici=1..}] unless score @s sakuflemon.ile_ici = @s sakuflemon.ile_avant run function sakuflemon_iles:nom/annonce
+execute as @a run scoreboard players operation @s sakuflemon.ile_avant = @s sakuflemon.ile_ici
+# visiteurs (spectateur) : restent dans la zone de l'ile visitee
+execute as @a[tag=sakuflemon.visiteur] at @s run function sakuflemon_iles:visite/garder
+# generateurs de minerai : un bloc toutes les 30 s
+scoreboard players add #gen sakuflemon.iles 1
+execute if score #gen sakuflemon.iles matches 600.. as @e[type=minecraft:marker,tag=sakuflemon.generateur] at @s run function sakuflemon_iles:bonus/generer_bloc
+execute if score #gen sakuflemon.iles matches 600.. run scoreboard players set #gen sakuflemon.iles 0
 # toutes les 5 s : retire les joueurs des iles supprimees par un admin
 scoreboard players add #horloge sakuflemon.iles 1
 execute if score #horloge sakuflemon.iles matches 100.. as @a[tag=sakuflemon.a_une_ile] run function sakuflemon_iles:joueur/verifier

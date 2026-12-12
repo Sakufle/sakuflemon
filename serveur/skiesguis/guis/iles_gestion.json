@@ -31,7 +31,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:gestion/inviter"
+            "execute as %player% at @s run function sakuflemon_iles:gestion/inviter"
           ]
         }
       }
@@ -60,7 +60,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:gestion/inviter"
+            "execute as %player% at @s run function sakuflemon_iles:gestion/inviter"
           ]
         }
       }
@@ -82,7 +82,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:gestion/ouvrir"
+            "execute as %player% at @s run function sakuflemon_iles:gestion/ouvrir"
           ]
         }
       }
@@ -111,7 +111,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:gestion/ouvrir"
+            "execute as %player% at @s run function sakuflemon_iles:gestion/ouvrir"
           ]
         }
       }
@@ -132,7 +132,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:gestion/expulser"
+            "execute as %player% at @s run function sakuflemon_iles:gestion/expulser"
           ]
         }
       }
@@ -160,7 +160,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:gestion/expulser"
+            "execute as %player% at @s run function sakuflemon_iles:gestion/expulser"
           ]
         }
       }
@@ -182,7 +182,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:gestion/quitter"
+            "execute as %player% at @s run function sakuflemon_iles:gestion/quitter"
           ]
         }
       }
@@ -211,7 +211,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:gestion/quitter"
+            "execute as %player% at @s run function sakuflemon_iles:gestion/quitter"
           ]
         }
       }
@@ -250,6 +250,46 @@
         }
       }
     },
+    "bonus": {
+      "item": "minecraft:nether_star",
+      "slots": [
+        41
+      ],
+      "name": "<light_purple><b>Bonus d'île",
+      "lore": [
+        "<gray>Îlot annexe, générateur de minerai,",
+        "<gray>machine de soin, biome."
+      ],
+      "click_actions": {
+        "ouvrir": {
+          "type": "OPEN_GUI",
+          "id": "iles_bonus"
+        }
+      }
+    },
+    "nommer": {
+      "item": "minecraft:name_tag",
+      "slots": [
+        43
+      ],
+      "name": "<gold><b>Nommer l'île",
+      "lore": [
+        "<gray>Renomme un objet à l'enclume, tiens-le",
+        "<gray>en main et clique : son nom devient",
+        "<gray>celui de l'île où tu te trouves."
+      ],
+      "click_actions": {
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "run": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% at @s run function sakuflemon_iles:nom/nommer"
+          ]
+        }
+      }
+    },
     "membres": {
       "item": "minecraft:player_head",
       "slots": [
@@ -266,7 +306,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:gestion/membres"
+            "execute as %player% at @s run function sakuflemon_iles:gestion/membres"
           ]
         }
       }

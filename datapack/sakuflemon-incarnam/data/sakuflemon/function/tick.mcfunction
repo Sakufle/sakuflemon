@@ -5,7 +5,7 @@ execute as @e[type=player,tag=!sakuflemon.arrive] run function sakuflemon:hub/pr
 # Reapparition apres une mort sans lit : retour au hub
 execute as @e[type=player,scores={sakuflemon.morts=1..}] run function sakuflemon:hub/reapparition
 # Incarnam en mode Aventure (sauf tag sakuflemon.builder), Survie ailleurs
-execute as @a[gamemode=survival,tag=!sakuflemon.builder,tag=!sakuflemon.sur_mon_ile] at @s if dimension sakuflemon:grand_incarnam run gamemode adventure @s
+execute as @a[gamemode=survival,tag=!sakuflemon.builder] at @s if dimension sakuflemon:grand_incarnam run gamemode adventure @s
 execute as @a[gamemode=survival,tag=!sakuflemon.builder] at @s if dimension sakuflemon:petit_incarnam_a run gamemode adventure @s
 execute as @a[gamemode=survival,tag=!sakuflemon.builder] at @s if dimension sakuflemon:petit_incarnam_b run gamemode adventure @s
 execute as @a[gamemode=survival,tag=!sakuflemon.builder] at @s if dimension sakuflemon:petit_incarnam_c run gamemode adventure @s

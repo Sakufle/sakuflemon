@@ -4,7 +4,7 @@ Généré par `python3 serveur/iles/generer.py . plan.png [apercu.png]` ; fonds 
 
 ## Installation
 - **Lost Sky Islands 1.0.4** (morriswmz, Modrinth, `lost-sky-islands-1.21.1-1.0.4.zip`, sha256 905a8fa3f9935fc0698664ef9bf3ab1971a04c4125b4ca93b64e7e4d76e1eb21) → `world/datapacks/` **tel quel** (licence ARR : ne pas modifier le zip). Les îles achetées sont ses îles (`iles.json`), posées avec `/place structure` (décors, coffres, ruines inclus, rotation au hasard). `sakuflemon-iles` vide ses pools de ponts vers d'autres îles et coupe sa génération naturelle (tag de biomes vide) : il doit être chargé APRÈS lui (ordre alphabétique OK).
-- Datapack `downloads/sakuflemon-iles.zip` → `world/datapacks/` + mise à jour de `sakuflemon-incarnam.zip` (tag `sakuflemon.sur_mon_ile`).
+- Datapack `downloads/sakuflemon-iles.zip` → `world/datapacks/` + dans `sakuflemon-incarnam.zip` DU SERVEUR (plus récent que le dépôt), ligne grand_incarnam de tick.mcfunction : ajouter `tag=!sakuflemon.sur_mon_ile` (fait le 2026-12-12).
 - Menus `serveur/skiesguis/guis/iles.json` et `iles_gestion.json` → `config/skiesguis/guis/`, puis `/skiesguis reload`.
 - Fonds des menus = glyphes `` / `` dans `sakuflemon-interface.zip` (pack 1.2.8).
 - Bouton admin du menu visible avec la permission LuckPerms `sakuflemon.iles.admin`.

@@ -96,3 +96,31 @@ def point_arrivee(blocs, size):
         d = (x - cx) ** 2 + (z - cz) ** 2
         if best is None or d < best[0]: best = (d, x, y, z)
     return best[1:]
+
+def lire_structure(path):
+    """structure vanilla .nbt -> (blocs, size)"""
+    raw = open(path, 'rb').read()
+    root = lire_nbt(gzip.decompress(raw) if raw[:2] == b'\x1f\x8b' else raw)
+    pal = root['palette'] if 'palette' in root else root['palettes'][0]
+    noms = []
+    for c in pal:
+        pr = c.get('Properties')
+        noms.append(c['Name'] + ('[' + ','.join(f'{k}={v}' for k, v in pr.items()) + ']' if pr else ''))
+    blocs = {}
+    for b in root['blocks']:
+        n = noms[b['state']]
+        if n in ('minecraft:air', 'minecraft:structure_void', 'minecraft:jigsaw'): continue
+        blocs[tuple(b['pos'])] = n
+    return blocs, tuple(root['size'])
+
+if __name__ == '__main__':
+    # python schem.py <fichiers .nbt/.schem/.schematic> -> taille et point d'arrivee (JSON)
+    import sys
+    out = {}
+    for f in sys.argv[1:]:
+        if f.endswith('.nbt'): b, size = lire_structure(f)
+        else: b, size = recadrer(lire(f))
+        try: arr = point_arrivee(b, size)
+        except Exception: arr = None
+        out[f] = {'taille': list(size), 'arrivee': list(arr) if arr else None, 'blocs': len(b)}
+    print(json.dumps(out, indent=1))

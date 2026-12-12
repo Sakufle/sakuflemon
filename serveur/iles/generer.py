@@ -166,9 +166,12 @@ for tid, nom, r, prix, arbres in TIERS:
     variantes[tid] = []
     sources = conf.get(nom) or [None] * VARIANTES
     for v, src in enumerate(sources, 1):
+        ident = f'{NS}:{nom}_{v}'
         if src is None:
             size, blocs, ytop, rmax = ile(r, arbres, tid * 100 + v)
             arr = (rmax, ytop, rmax)
+        elif 'template' in src:      # structure d'un autre datapack installe tel quel (ex. Lost Sky Islands)
+            ident, size, arr, blocs = src['template'], tuple(src['taille']), tuple(src['arrivee']), None
         else:
             blocs = schem.lire(os.path.join(os.path.dirname(CONF), src['fichier']))
             retirer = src.get('retirer', [])
@@ -177,8 +180,9 @@ for tid, nom, r, prix, arbres in TIERS:
             arr = tuple(src['arrivee']) if 'arrivee' in src else schem.point_arrivee(blocs, size)
         W, H, L = size
         assert W <= ZONE and L <= ZONE and TOP - arr[1] >= ZY0 and TOP - arr[1] + H - 1 <= ZY1, (nom, v, size, arr)
-        ecrire_structure(os.path.join(DP, 'data', NS, 'structure', f'{nom}_{v}.nbt'), size, blocs)
-        variantes[tid].append((W, H, L) + tuple(arr))
+        if blocs is not None:
+            ecrire_structure(os.path.join(DP, 'data', NS, 'structure', f'{nom}_{v}.nbt'), size, blocs)
+        variantes[tid].append((W, H, L) + tuple(arr) + (ident,))
 
 S = slots()
 P = lambda n: f'{NS}:{n}'
@@ -190,9 +194,9 @@ for n, (cx, cz) in enumerate(S, 1):
          'tx': f'{cx}.5', 'tz': f'{cz}.5'}
     for tid, vs in variantes.items():
         e[f't{tid}'] = []
-        for W, H, L, sx, sy, sz in vs:
+        for W, H, L, sx, sy, sz, ident in vs:
             x0, z0 = cx - W // 2, cz - L // 2
-            e[f't{tid}'].append({'x': x0, 'y': TOP - sy, 'z': z0, 'tx': f'{x0 + sx}.5', 'tz': f'{z0 + sz}.5'})
+            e[f't{tid}'].append({'x': x0, 'y': TOP - sy, 'z': z0, 'tx': f'{x0 + sx}.5', 'tz': f'{z0 + sz}.5', 'id': ident})
     liste.append(e)
 NS_ = range(1, len(S) + 1)
 def snbt(o):
@@ -371,9 +375,8 @@ function {P('generer/liberer_m')} with storage sakuflemon:iles s
 scoreboard players set #en_cours {SB} 0
 ''')
 w('generer/choisir_m', '''$data modify storage sakuflemon:iles p.c set from storage sakuflemon:iles s.t$(t)[$(v)]
-$data modify storage sakuflemon:iles p.c.nom set value "$(nom)"
-$data modify storage sakuflemon:iles p.c.f set value "$(nom)_$(v)"''')
-w('generer/poser_m', f'$execute in {DIM} run place template {NS}:$(f) $(x) $(y) $(z)')
+$data modify storage sakuflemon:iles p.c.nom set value "$(nom)"''')
+w('generer/poser_m', f'$execute in {DIM} run place template $(id) $(x) $(y) $(z)')
 w('generer/donnees_m', f'''
 $scoreboard players operation #t$(n) {SB} = #achat_taille {SB}
 $scoreboard players operation #v$(n) {SB} = #achat_v {SB}

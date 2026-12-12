@@ -1,0 +1,1 @@
+$cobbledollars give @s $(prix)

@@ -1,0 +1,472 @@
+{
+  "title": "<white><font:sakuflemon:gui></font>",
+  "size": 5,
+  "alias_commands": [
+    "iles",
+    "ile"
+  ],
+  "open_actions": {
+    "son": {
+      "type": "PLAYSOUND",
+      "sound": "cobblemon:pc.on"
+    }
+  },
+  "close_actions": {
+    "son": {
+      "type": "PLAYSOUND",
+      "sound": "cobblemon:pc.off"
+    }
+  },
+  "items": {
+    "petite": {
+      "item": "minecraft:oak_sapling",
+      "slots": [
+        0
+      ],
+      "name": "<aqua><b>Petite île",
+      "lore": [
+        "<gray>Une île flottante de <white>~18 blocs</white> de large",
+        "<gray>autour d'Incarnam, rien qu'à toi.",
+        "<gray>Tu y es en <green>Survie</green> : construis librement",
+        "<gray>dans toute sa zone (96×96).",
+        "",
+        "<gray>Une seule île par joueur.",
+        "<gray>Prix : <gold>15 000 CobbleDollars",
+        "<yellow>▶ Clic pour acheter"
+      ],
+      "click_actions": {
+        "payer": {
+          "type": "CURRENCY_WITHDRAW",
+          "currency": "",
+          "amount": 15000
+        },
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "creer": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:acheter/petite"
+          ]
+        }
+      },
+      "click_requirements": {
+        "requirements": {
+          "argent": {
+            "type": "CURRENCY",
+            "currency": "",
+            "amount": 15000,
+            "comparison": ">="
+          }
+        },
+        "deny_actions": {
+          "msg": {
+            "type": "MESSAGE",
+            "message": [
+              "<red>Il te faut 15 000 CobbleDollars."
+            ]
+          },
+          "son": {
+            "type": "PLAYSOUND",
+            "sound": "minecraft:block.note_block.bass"
+          }
+        }
+      }
+    },
+    "petite_zone": {
+      "item": "minecraft:structure_void",
+      "custom_model_data": 7020,
+      "slots": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        12
+      ],
+      "name": "<aqua><b>Petite île",
+      "lore": [
+        "<gray>Une île flottante de <white>~18 blocs</white> de large",
+        "<gray>autour d'Incarnam, rien qu'à toi.",
+        "<gray>Tu y es en <green>Survie</green> : construis librement",
+        "<gray>dans toute sa zone (96×96).",
+        "",
+        "<gray>Une seule île par joueur.",
+        "<gray>Prix : <gold>15 000 CobbleDollars",
+        "<yellow>▶ Clic pour acheter"
+      ],
+      "click_actions": {
+        "payer": {
+          "type": "CURRENCY_WITHDRAW",
+          "currency": "",
+          "amount": 15000
+        },
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "creer": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:acheter/petite"
+          ]
+        }
+      },
+      "click_requirements": {
+        "requirements": {
+          "argent": {
+            "type": "CURRENCY",
+            "currency": "",
+            "amount": 15000,
+            "comparison": ">="
+          }
+        },
+        "deny_actions": {
+          "msg": {
+            "type": "MESSAGE",
+            "message": [
+              "<red>Il te faut 15 000 CobbleDollars."
+            ]
+          },
+          "son": {
+            "type": "PLAYSOUND",
+            "sound": "minecraft:block.note_block.bass"
+          }
+        }
+      }
+    },
+    "moyenne": {
+      "item": "minecraft:grass_block",
+      "slots": [
+        5
+      ],
+      "name": "<green><b>Moyenne île",
+      "lore": [
+        "<gray>Une île flottante de <white>~32 blocs</white> de large",
+        "<gray>autour d'Incarnam, rien qu'à toi.",
+        "<gray>Tu y es en <green>Survie</green> : construis librement",
+        "<gray>dans toute sa zone (96×96).",
+        "",
+        "<gray>Une seule île par joueur.",
+        "<gray>Prix : <gold>60 000 CobbleDollars",
+        "<yellow>▶ Clic pour acheter"
+      ],
+      "click_actions": {
+        "payer": {
+          "type": "CURRENCY_WITHDRAW",
+          "currency": "",
+          "amount": 60000
+        },
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "creer": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:acheter/moyenne"
+          ]
+        }
+      },
+      "click_requirements": {
+        "requirements": {
+          "argent": {
+            "type": "CURRENCY",
+            "currency": "",
+            "amount": 60000,
+            "comparison": ">="
+          }
+        },
+        "deny_actions": {
+          "msg": {
+            "type": "MESSAGE",
+            "message": [
+              "<red>Il te faut 60 000 CobbleDollars."
+            ]
+          },
+          "son": {
+            "type": "PLAYSOUND",
+            "sound": "minecraft:block.note_block.bass"
+          }
+        }
+      }
+    },
+    "moyenne_zone": {
+      "item": "minecraft:structure_void",
+      "custom_model_data": 7020,
+      "slots": [
+        6,
+        7,
+        8,
+        14,
+        15,
+        16,
+        17
+      ],
+      "name": "<green><b>Moyenne île",
+      "lore": [
+        "<gray>Une île flottante de <white>~32 blocs</white> de large",
+        "<gray>autour d'Incarnam, rien qu'à toi.",
+        "<gray>Tu y es en <green>Survie</green> : construis librement",
+        "<gray>dans toute sa zone (96×96).",
+        "",
+        "<gray>Une seule île par joueur.",
+        "<gray>Prix : <gold>60 000 CobbleDollars",
+        "<yellow>▶ Clic pour acheter"
+      ],
+      "click_actions": {
+        "payer": {
+          "type": "CURRENCY_WITHDRAW",
+          "currency": "",
+          "amount": 60000
+        },
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "creer": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:acheter/moyenne"
+          ]
+        }
+      },
+      "click_requirements": {
+        "requirements": {
+          "argent": {
+            "type": "CURRENCY",
+            "currency": "",
+            "amount": 60000,
+            "comparison": ">="
+          }
+        },
+        "deny_actions": {
+          "msg": {
+            "type": "MESSAGE",
+            "message": [
+              "<red>Il te faut 60 000 CobbleDollars."
+            ]
+          },
+          "son": {
+            "type": "PLAYSOUND",
+            "sound": "minecraft:block.note_block.bass"
+          }
+        }
+      }
+    },
+    "grande": {
+      "item": "minecraft:flowering_azalea",
+      "slots": [
+        18
+      ],
+      "name": "<gold><b>Grande île",
+      "lore": [
+        "<gray>Une île flottante de <white>~52 blocs</white> de large",
+        "<gray>autour d'Incarnam, rien qu'à toi.",
+        "<gray>Tu y es en <green>Survie</green> : construis librement",
+        "<gray>dans toute sa zone (96×96).",
+        "",
+        "<gray>Une seule île par joueur.",
+        "<gray>Prix : <gold>200 000 CobbleDollars",
+        "<yellow>▶ Clic pour acheter"
+      ],
+      "click_actions": {
+        "payer": {
+          "type": "CURRENCY_WITHDRAW",
+          "currency": "",
+          "amount": 200000
+        },
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "creer": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:acheter/grande"
+          ]
+        }
+      },
+      "click_requirements": {
+        "requirements": {
+          "argent": {
+            "type": "CURRENCY",
+            "currency": "",
+            "amount": 200000,
+            "comparison": ">="
+          }
+        },
+        "deny_actions": {
+          "msg": {
+            "type": "MESSAGE",
+            "message": [
+              "<red>Il te faut 200 000 CobbleDollars."
+            ]
+          },
+          "son": {
+            "type": "PLAYSOUND",
+            "sound": "minecraft:block.note_block.bass"
+          }
+        }
+      }
+    },
+    "grande_zone": {
+      "item": "minecraft:structure_void",
+      "custom_model_data": 7020,
+      "slots": [
+        19,
+        20,
+        21,
+        27,
+        28,
+        29,
+        30
+      ],
+      "name": "<gold><b>Grande île",
+      "lore": [
+        "<gray>Une île flottante de <white>~52 blocs</white> de large",
+        "<gray>autour d'Incarnam, rien qu'à toi.",
+        "<gray>Tu y es en <green>Survie</green> : construis librement",
+        "<gray>dans toute sa zone (96×96).",
+        "",
+        "<gray>Une seule île par joueur.",
+        "<gray>Prix : <gold>200 000 CobbleDollars",
+        "<yellow>▶ Clic pour acheter"
+      ],
+      "click_actions": {
+        "payer": {
+          "type": "CURRENCY_WITHDRAW",
+          "currency": "",
+          "amount": 200000
+        },
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "creer": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:acheter/grande"
+          ]
+        }
+      },
+      "click_requirements": {
+        "requirements": {
+          "argent": {
+            "type": "CURRENCY",
+            "currency": "",
+            "amount": 200000,
+            "comparison": ">="
+          }
+        },
+        "deny_actions": {
+          "msg": {
+            "type": "MESSAGE",
+            "message": [
+              "<red>Il te faut 200 000 CobbleDollars."
+            ]
+          },
+          "son": {
+            "type": "PLAYSOUND",
+            "sound": "minecraft:block.note_block.bass"
+          }
+        }
+      }
+    },
+    "mon_ile": {
+      "item": "minecraft:ender_pearl",
+      "slots": [
+        23
+      ],
+      "name": "<blue><b>Mon île",
+      "lore": [
+        "<gray>Te téléporte au centre de ton île."
+      ],
+      "click_actions": {
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "tp": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:aller"
+          ]
+        }
+      }
+    },
+    "mon_ile_zone": {
+      "item": "minecraft:structure_void",
+      "custom_model_data": 7020,
+      "slots": [
+        24,
+        25,
+        26,
+        32,
+        33,
+        34,
+        35
+      ],
+      "name": "<blue><b>Mon île",
+      "lore": [
+        "<gray>Te téléporte au centre de ton île."
+      ],
+      "click_actions": {
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "tp": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:aller"
+          ]
+        }
+      }
+    },
+    "menu": {
+      "item": "minecraft:compass",
+      "slots": [
+        36
+      ],
+      "name": "<white><b>Menu",
+      "lore": [
+        "<gray>Retour au menu principal."
+      ],
+      "click_actions": {
+        "ouvrir": {
+          "type": "OPEN_GUI",
+          "id": "menu"
+        }
+      }
+    },
+    "menu_zone": {
+      "item": "minecraft:structure_void",
+      "custom_model_data": 7020,
+      "slots": [
+        37,
+        38
+      ],
+      "name": "<white><b>Menu",
+      "lore": [
+        "<gray>Retour au menu principal."
+      ],
+      "click_actions": {
+        "ouvrir": {
+          "type": "OPEN_GUI",
+          "id": "menu"
+        }
+      }
+    },
+    "info": {
+      "item": "minecraft:book",
+      "slots": [
+        42
+      ],
+      "name": "<yellow><b>Comment ça marche ?",
+      "lore": [
+        "<gray>Chaque île apparaît sur un emplacement",
+        "<gray>libre autour d'Incarnam, sans jamais",
+        "<gray>toucher Skyloft ni une autre île.",
+        "",
+        "<gray>Sur ta zone : <green>Survie</green>.",
+        "<gray>Ailleurs à Incarnam : Aventure.",
+        "<gray>Si tu tombes, retour sur la place."
+      ]
+    }
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "title": "<white><font:sakuflemon:gui></font>",
+  "size": 5,
+  "open_actions": {
+    "son": {
+      "type": "PLAYSOUND",
+      "sound": "cobblemon:pc.on"
+    }
+  },
+  "close_actions": {
+    "son": {
+      "type": "PLAYSOUND",
+      "sound": "cobblemon:pc.off"
+    }
+  },
+  "items": {
+    "inviter": {
+      "item": "minecraft:paper",
+      "slots": [
+        0
+      ],
+      "name": "<aqua><b>Inviter un ami",
+      "lore": [
+        "<gray>Choisis un joueur en ligne dans le chat :",
+        "<gray>il reçoit un bouton [Accepter]."
+      ],
+      "click_actions": {
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "run": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:gestion/inviter"
+          ]
+        }
+      }
+    },
+    "inviter_zone": {
+      "item": "minecraft:structure_void",
+      "custom_model_data": 7020,
+      "slots": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        12
+      ],
+      "name": "<aqua><b>Inviter un ami",
+      "lore": [
+        "<gray>Choisis un joueur en ligne dans le chat :",
+        "<gray>il reçoit un bouton [Accepter]."
+      ],
+      "click_actions": {
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "run": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:gestion/inviter"
+          ]
+        }
+      }
+    },
+    "ouvrir": {
+      "item": "minecraft:oak_door",
+      "slots": [
+        5
+      ],
+      "name": "<green><b>Ouvrir / fermer",
+      "lore": [
+        "<gray>Ouverte : tout le monde peut la rejoindre",
+        "<gray>depuis /iles → Îles ouvertes."
+      ],
+      "click_actions": {
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "run": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:gestion/ouvrir"
+          ]
+        }
+      }
+    },
+    "ouvrir_zone": {
+      "item": "minecraft:structure_void",
+      "custom_model_data": 7020,
+      "slots": [
+        6,
+        7,
+        8,
+        14,
+        15,
+        16,
+        17
+      ],
+      "name": "<green><b>Ouvrir / fermer",
+      "lore": [
+        "<gray>Ouverte : tout le monde peut la rejoindre",
+        "<gray>depuis /iles → Îles ouvertes."
+      ],
+      "click_actions": {
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "run": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:gestion/ouvrir"
+          ]
+        }
+      }
+    },
+    "expulser": {
+      "item": "minecraft:iron_door",
+      "slots": [
+        18
+      ],
+      "name": "<gold><b>Expulser un membre",
+      "lore": [
+        "<gray>Choisis un membre en ligne dans le chat."
+      ],
+      "click_actions": {
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "run": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:gestion/expulser"
+          ]
+        }
+      }
+    },
+    "expulser_zone": {
+      "item": "minecraft:structure_void",
+      "custom_model_data": 7020,
+      "slots": [
+        19,
+        20,
+        21,
+        27,
+        28,
+        29,
+        30
+      ],
+      "name": "<gold><b>Expulser un membre",
+      "lore": [
+        "<gray>Choisis un membre en ligne dans le chat."
+      ],
+      "click_actions": {
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "run": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:gestion/expulser"
+          ]
+        }
+      }
+    },
+    "quitter": {
+      "item": "minecraft:feather",
+      "slots": [
+        23
+      ],
+      "name": "<blue><b>Quitter cette île",
+      "lore": [
+        "<gray>Tu n'en seras plus membre.",
+        "<gray>(pas possible pour le propriétaire)"
+      ],
+      "click_actions": {
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "run": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:gestion/quitter"
+          ]
+        }
+      }
+    },
+    "quitter_zone": {
+      "item": "minecraft:structure_void",
+      "custom_model_data": 7020,
+      "slots": [
+        24,
+        25,
+        26,
+        32,
+        33,
+        34,
+        35
+      ],
+      "name": "<blue><b>Quitter cette île",
+      "lore": [
+        "<gray>Tu n'en seras plus membre.",
+        "<gray>(pas possible pour le propriétaire)"
+      ],
+      "click_actions": {
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "run": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:gestion/quitter"
+          ]
+        }
+      }
+    },
+    "retour": {
+      "item": "minecraft:arrow",
+      "slots": [
+        36
+      ],
+      "name": "<white><b>Retour",
+      "lore": [
+        "<gray>Retour aux îles."
+      ],
+      "click_actions": {
+        "ouvrir": {
+          "type": "OPEN_GUI",
+          "id": "iles"
+        }
+      }
+    },
+    "retour_zone": {
+      "item": "minecraft:structure_void",
+      "custom_model_data": 7020,
+      "slots": [
+        37,
+        38
+      ],
+      "name": "<white><b>Retour",
+      "lore": [
+        "<gray>Retour aux îles."
+      ],
+      "click_actions": {
+        "ouvrir": {
+          "type": "OPEN_GUI",
+          "id": "iles"
+        }
+      }
+    },
+    "membres": {
+      "item": "minecraft:player_head",
+      "slots": [
+        42
+      ],
+      "name": "<yellow><b>Membres",
+      "lore": [
+        "<gray>Qui fait partie de l'île où tu es."
+      ],
+      "click_actions": {
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "run": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% run function sakuflemon_iles:gestion/membres"
+          ]
+        }
+      }
+    }
+  }
+}

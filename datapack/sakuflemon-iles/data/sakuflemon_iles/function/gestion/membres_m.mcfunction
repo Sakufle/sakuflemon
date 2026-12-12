@@ -1,0 +1,1 @@
+$tellraw @s ["",{"text":"✦ Île n°$(n) : ","color":"aqua"},{"score":{"name":"#m$(n)","objective":"sakuflemon.iles"},"color":"white"},{"text":"/8 membres. En ligne : ","color":"gray"},{"selector":"@a[tag=sakuflemon.ile.$(n)]","color":"white"}]

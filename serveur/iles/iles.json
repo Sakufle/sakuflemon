@@ -1,0 +1,438 @@
+{
+ "petite": [
+  {
+   "lsi": "small_1",
+   "taille": [
+    16,
+    15,
+    16
+   ],
+   "arrivee": [
+    8,
+    11,
+    8
+   ]
+  },
+  {
+   "lsi": "small_2",
+   "taille": [
+    16,
+    16,
+    16
+   ],
+   "arrivee": [
+    8,
+    9,
+    8
+   ]
+  },
+  {
+   "lsi": "small_3",
+   "taille": [
+    16,
+    13,
+    16
+   ],
+   "arrivee": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "lsi": "small_4",
+   "taille": [
+    16,
+    16,
+    16
+   ],
+   "arrivee": [
+    8,
+    8,
+    9
+   ]
+  },
+  {
+   "lsi": "small_5",
+   "taille": [
+    16,
+    16,
+    16
+   ],
+   "arrivee": [
+    9,
+    9,
+    8
+   ]
+  },
+  {
+   "lsi": "small_6",
+   "taille": [
+    16,
+    18,
+    16
+   ],
+   "arrivee": [
+    8,
+    10,
+    8
+   ]
+  },
+  {
+   "lsi": "small_pool_1",
+   "taille": [
+    16,
+    15,
+    16
+   ],
+   "arrivee": [
+    9,
+    10,
+    7
+   ]
+  },
+  {
+   "lsi": "small_pool_2",
+   "taille": [
+    16,
+    17,
+    16
+   ],
+   "arrivee": [
+    10,
+    10,
+    8
+   ]
+  },
+  {
+   "lsi": "small_hill_1",
+   "taille": [
+    16,
+    23,
+    16
+   ],
+   "arrivee": [
+    8,
+    12,
+    9
+   ]
+  },
+  {
+   "lsi": "small_hill_2",
+   "taille": [
+    16,
+    18,
+    16
+   ],
+   "arrivee": [
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "lsi": "small_ore_1",
+   "taille": [
+    14,
+    13,
+    15
+   ],
+   "arrivee": [
+    7,
+    11,
+    7
+   ]
+  },
+  {
+   "lsi": "small_pool_waterfall_1",
+   "taille": [
+    20,
+    28,
+    22
+   ],
+   "arrivee": [
+    10,
+    21,
+    7
+   ]
+  }
+ ],
+ "moyenne": [
+  {
+   "lsi": "medium_pool_1",
+   "taille": [
+    26,
+    18,
+    29
+   ],
+   "arrivee": [
+    15,
+    12,
+    17
+   ]
+  },
+  {
+   "lsi": "medium_pool_2",
+   "taille": [
+    30,
+    26,
+    30
+   ],
+   "arrivee": [
+    20,
+    16,
+    12
+   ]
+  },
+  {
+   "lsi": "medium_pool_waterfall_1",
+   "taille": [
+    32,
+    22,
+    26
+   ],
+   "arrivee": [
+    15,
+    17,
+    13
+   ]
+  },
+  {
+   "lsi": "medium_pool_waterfall_2",
+   "taille": [
+    29,
+    23,
+    34
+   ],
+   "arrivee": [
+    14,
+    14,
+    17
+   ]
+  },
+  {
+   "lsi": "medium_pool_waterfall_4",
+   "taille": [
+    28,
+    26,
+    34
+   ],
+   "arrivee": [
+    17,
+    16,
+    15
+   ]
+  },
+  {
+   "lsi": "medium_hill_1",
+   "taille": [
+    22,
+    27,
+    33
+   ],
+   "arrivee": [
+    11,
+    20,
+    16
+   ]
+  },
+  {
+   "lsi": "medium_hill_2",
+   "taille": [
+    24,
+    27,
+    34
+   ],
+   "arrivee": [
+    11,
+    21,
+    17
+   ]
+  },
+  {
+   "lsi": "medium_farmland_1",
+   "taille": [
+    28,
+    25,
+    35
+   ],
+   "arrivee": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "lsi": "medium_farmland_2",
+   "taille": [
+    27,
+    27,
+    32
+   ],
+   "arrivee": [
+    13,
+    19,
+    16
+   ]
+  },
+  {
+   "lsi": "medium_farmland_3",
+   "taille": [
+    27,
+    27,
+    31
+   ],
+   "arrivee": [
+    12,
+    16,
+    15
+   ]
+  },
+  {
+   "lsi": "medium_plantation_1",
+   "taille": [
+    24,
+    29,
+    33
+   ],
+   "arrivee": [
+    13,
+    19,
+    17
+   ]
+  },
+  {
+   "lsi": "medium_shrine_ruin_1",
+   "taille": [
+    28,
+    21,
+    27
+   ],
+   "arrivee": [
+    14,
+    12,
+    13
+   ]
+  }
+ ],
+ "grande": [
+  {
+   "lsi": "medium_pool_3",
+   "taille": [
+    33,
+    27,
+    33
+   ],
+   "arrivee": [
+    16,
+    14,
+    16
+   ]
+  },
+  {
+   "lsi": "medium_pool_waterfall_3",
+   "taille": [
+    35,
+    26,
+    32
+   ],
+   "arrivee": [
+    17,
+    16,
+    16
+   ]
+  },
+  {
+   "lsi": "medium_hill_3",
+   "taille": [
+    36,
+    31,
+    34
+   ],
+   "arrivee": [
+    18,
+    23,
+    17
+   ]
+  },
+  {
+   "lsi": "medium_shrine_ruin_2",
+   "taille": [
+    33,
+    29,
+    33
+   ],
+   "arrivee": [
+    16,
+    18,
+    17
+   ]
+  },
+  {
+   "lsi": "medium_large_building_1",
+   "taille": [
+    34,
+    25,
+    29
+   ],
+   "arrivee": [
+    17,
+    15,
+    14
+   ]
+  },
+  {
+   "lsi": "medium_large_building_2",
+   "taille": [
+    37,
+    24,
+    30
+   ],
+   "arrivee": [
+    18,
+    13,
+    15
+   ]
+  },
+  {
+   "lsi": "medium_large_building_3",
+   "taille": [
+    36,
+    27,
+    27
+   ],
+   "arrivee": [
+    18,
+    16,
+    13
+   ]
+  },
+  {
+   "lsi": "medium_large_building_waterfall_1",
+   "taille": [
+    37,
+    28,
+    28
+   ],
+   "arrivee": [
+    18,
+    17,
+    14
+   ]
+  },
+  {
+   "lsi": "large_large_building_waterfall_1",
+   "taille": [
+    41,
+    29,
+    32
+   ],
+   "arrivee": [
+    20,
+    19,
+    16
+   ]
+  }
+ ],
+ "_source": "Lost Sky Islands 1.0.4 par morriswmz (Modrinth, datapack lost-sky-islands-1.21.1-1.0.4.zip, sha256 905a8fa3...eb21) install\u00e9 tel quel ; tailles/arriv\u00e9es mesur\u00e9es avec schem.py"
+}

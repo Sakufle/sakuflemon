@@ -1,0 +1,25 @@
+{
+  "parent": "sakuflemon_iles:quetes/explorateur",
+  "display": {
+    "icon": {
+      "id": "minecraft:pink_tulip"
+    },
+    "title": {
+      "text": "Juré"
+    },
+    "description": {
+      "text": "Voter pour une île (récompense : clé commune)"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "sakuflemon_iles:quetes/recompense_cle_commune"
+  }
+}

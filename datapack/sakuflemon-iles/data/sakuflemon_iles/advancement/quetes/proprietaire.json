@@ -1,0 +1,25 @@
+{
+  "parent": "sakuflemon_iles:quetes/racine",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_sapling"
+    },
+    "title": {
+      "text": "Un bout de ciel"
+    },
+    "description": {
+      "text": "Acheter sa première île (récompense : clé commune)"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "sakuflemon_iles:quetes/recompense_cle_commune"
+  }
+}

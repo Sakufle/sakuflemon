@@ -1,0 +1,25 @@
+{
+  "parent": "sakuflemon_iles:quetes/accueil",
+  "display": {
+    "icon": {
+      "id": "minecraft:player_head"
+    },
+    "title": {
+      "text": "La tribu"
+    },
+    "description": {
+      "text": "Avoir 3 membres sur une île (récompense : clé rare)"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "sakuflemon_iles:quetes/recompense_cle_rare"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "sakuflemon_iles:quetes/proprietaire",
+  "display": {
+    "icon": {
+      "id": "minecraft:lodestone"
+    },
+    "title": {
+      "text": "Prospecteur"
+    },
+    "description": {
+      "text": "Poser un générateur de minerai (récompense : clé commune)"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "sakuflemon_iles:quetes/recompense_cle_commune"
+  }
+}

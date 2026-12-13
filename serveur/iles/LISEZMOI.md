@@ -22,3 +22,17 @@ Généré par `python3 serveur/iles/generer.py . plan.png [apercu.png]` ; fonds 
 `/function sakuflemon_iles:admin/panneau` : liste cliquable (TP, Membres, Supprimer, Libérer, Bloquer, Joueurs).
 Avec `{n:N}` : `admin/voir`, `admin/bloquer`, `admin/liberer`, `admin/supprimer` (efface la zone et retire tous les membres, même hors ligne).
 `/execute as <joueur> run function sakuflemon_iles:admin/retirer|ajouter|ceder {n:N}`.
+
+## Fonctions en plus (menu Gérer → Bonus, slot Nommer)
+- Agrandir : îlot annexe (petite île Lost Sky Islands) dans un coin libre de la zone (110×110), 3 max, 25 000.
+- Générateur de minerai (marqueur sous une magnétite, un bloc toutes les 30 s, 3 max), 20 000 ; machine de soin, 8 000.
+- Biome au choix (gratuit, fillbiome de la zone) ; biome prairie posé à la création (sinon the_void = pas de Pokémon).
+- Point d'arrivée perso, nom de l'île (objet renommé tenu en main), titre à l'arrivée.
+- Îles ouvertes : [Visiter] en spectateur (bloqué dans la zone), [Voter] 1 voix/semaine de jeu ; classement top 3 ;
+  admin : `/function sakuflemon_iles:admin/cloturer_semaine` (clé rare aux membres en ligne de l'île gagnante, votes remis à 0).
+- Les emplacements gardent leur numéro (ZONE_SLOTS = 96 pour la liste) ; zone constructible portée à 110.
+
+## Quêtes, dirigeable, abandons
+- Onglet de progrès « Îles célestes » (13 quêtes, récompense = clé de caisse via `crates key give @s …`).
+- Dirigeable : toutes les 30 min, 1 chance sur 2 ; le dirigeable Lost Sky Islands flotte 3 min au-dessus d'une île au hasard (y 190, hors zone constructible) et lâche un tonneau (`sakuflemon_iles:colis` = `sakuflemon:coffres/rare` + plumes). Admin : `/function sakuflemon_iles:dirigeable/lancer`.
+- Abandons : `/function sakuflemon_iles:admin/abandons` (jours = jours de fonctionnement du serveur, mesurés au gametime).

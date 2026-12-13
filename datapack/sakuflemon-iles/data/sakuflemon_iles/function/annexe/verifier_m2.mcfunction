@@ -1,0 +1,8 @@
+$execute in sakuflemon:grand_incarnam positioned $(cx) 85 $(cz) positioned ~$(dx) ~ ~$(dz) unless blocks ~0 ~0 ~0 ~31 ~31 ~31 20000 250 20000 all run scoreboard players set #occupe sakuflemon.iles 1
+$execute in sakuflemon:grand_incarnam positioned $(cx) 85 $(cz) positioned ~$(dx) ~ ~$(dz) unless blocks ~0 ~0 ~32 ~31 ~31 ~45 20000 250 20000 all run scoreboard players set #occupe sakuflemon.iles 1
+$execute in sakuflemon:grand_incarnam positioned $(cx) 85 $(cz) positioned ~$(dx) ~ ~$(dz) unless blocks ~0 ~32 ~0 ~31 ~39 ~31 20000 250 20000 all run scoreboard players set #occupe sakuflemon.iles 1
+$execute in sakuflemon:grand_incarnam positioned $(cx) 85 $(cz) positioned ~$(dx) ~ ~$(dz) unless blocks ~0 ~32 ~32 ~31 ~39 ~45 20000 250 20000 all run scoreboard players set #occupe sakuflemon.iles 1
+$execute in sakuflemon:grand_incarnam positioned $(cx) 85 $(cz) positioned ~$(dx) ~ ~$(dz) unless blocks ~32 ~0 ~0 ~45 ~31 ~31 20000 250 20000 all run scoreboard players set #occupe sakuflemon.iles 1
+$execute in sakuflemon:grand_incarnam positioned $(cx) 85 $(cz) positioned ~$(dx) ~ ~$(dz) unless blocks ~32 ~0 ~32 ~45 ~31 ~45 20000 250 20000 all run scoreboard players set #occupe sakuflemon.iles 1
+$execute in sakuflemon:grand_incarnam positioned $(cx) 85 $(cz) positioned ~$(dx) ~ ~$(dz) unless blocks ~32 ~32 ~0 ~45 ~39 ~31 20000 250 20000 all run scoreboard players set #occupe sakuflemon.iles 1
+$execute in sakuflemon:grand_incarnam positioned $(cx) 85 $(cz) positioned ~$(dx) ~ ~$(dz) unless blocks ~32 ~32 ~32 ~45 ~39 ~45 20000 250 20000 all run scoreboard players set #occupe sakuflemon.iles 1

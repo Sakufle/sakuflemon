@@ -48,7 +48,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:acheter/petite"
+            "execute as %player% at @s run function sakuflemon_iles:acheter/petite"
           ]
         }
       },
@@ -112,7 +112,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:acheter/petite"
+            "execute as %player% at @s run function sakuflemon_iles:acheter/petite"
           ]
         }
       },
@@ -169,7 +169,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:acheter/moyenne"
+            "execute as %player% at @s run function sakuflemon_iles:acheter/moyenne"
           ]
         }
       },
@@ -233,7 +233,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:acheter/moyenne"
+            "execute as %player% at @s run function sakuflemon_iles:acheter/moyenne"
           ]
         }
       },
@@ -290,7 +290,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:acheter/grande"
+            "execute as %player% at @s run function sakuflemon_iles:acheter/grande"
           ]
         }
       },
@@ -354,7 +354,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:acheter/grande"
+            "execute as %player% at @s run function sakuflemon_iles:acheter/grande"
           ]
         }
       },
@@ -398,7 +398,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:menu/mes_iles"
+            "execute as %player% at @s run function sakuflemon_iles:menu/mes_iles"
           ]
         }
       }
@@ -427,7 +427,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:menu/mes_iles"
+            "execute as %player% at @s run function sakuflemon_iles:menu/mes_iles"
           ]
         }
       }
@@ -483,7 +483,7 @@
         "run": {
           "type": "COMMAND_CONSOLE",
           "commands": [
-            "execute as %player% run function sakuflemon_iles:menu/ouvertes"
+            "execute as %player% at @s run function sakuflemon_iles:menu/ouvertes"
           ]
         }
       }

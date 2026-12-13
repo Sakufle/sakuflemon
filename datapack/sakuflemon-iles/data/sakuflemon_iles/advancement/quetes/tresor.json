@@ -1,0 +1,28 @@
+{
+  "parent": "sakuflemon_iles:quetes/racine",
+  "display": {
+    "icon": {
+      "id": "minecraft:barrel"
+    },
+    "title": {
+      "text": "Cadeau du ciel"
+    },
+    "description": {
+      "text": "Ouvrir un tonneau lâché par le dirigeable (récompense : clé commune)"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "fait": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "sakuflemon_iles:colis"
+      }
+    }
+  },
+  "rewards": {
+    "function": "sakuflemon_iles:quetes/recompense_cle_commune"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "text": "Îles célestes",
+      "color": "aqua"
+    },
+    "description": {
+      "text": "Quêtes des îles volantes d'Incarnam"
+    },
+    "background": "minecraft:block/light_blue_concrete",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

@@ -759,3 +759,8 @@ metafile = true
 file = "mods/amecs.pw.toml"
 hash = "460cf6adcc5bef52eaae42b039f8156dc51545cf21c997e833bfce1ca9edeeb2"
 metafile = true
+
+[[files]]
+file = "mods/flashback.pw.toml"
+hash = "c337d7c488d58a47c391324d50bac84705516434e01c7e29b542699b87cee211"
+metafile = true

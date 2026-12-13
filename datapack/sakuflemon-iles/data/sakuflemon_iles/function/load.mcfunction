@@ -9,6 +9,10 @@ scoreboard objectives add sakuflemon.ile_visite dummy
 scoreboard objectives add sakuflemon.ile_vote dummy
 scoreboard objectives add sakuflemon.ile_slot dummy
 scoreboard objectives add sakuflemon.ile_visites dummy
+scoreboard objectives add sakuflemon.ile_ptaille dummy
+scoreboard objectives add sakuflemon.ile_pprix dummy
+scoreboard objectives add sakuflemon.ile_pslot dummy
+scoreboard objectives add sakuflemon.ile_pocc dummy
 scoreboard objectives add sakuflemon.ile_aller trigger
 scoreboard objectives add sakuflemon.ile_inviter trigger
 scoreboard objectives add sakuflemon.ile_accepter trigger
@@ -17,6 +21,7 @@ scoreboard objectives add sakuflemon.ile_rejoindre trigger
 scoreboard objectives add sakuflemon.ile_visiter trigger
 scoreboard objectives add sakuflemon.ile_voter trigger
 scoreboard objectives add sakuflemon.ile_biome trigger
+scoreboard objectives add sakuflemon.ile_placer trigger
 scoreboard objectives add sakuflemon.ig_1 dummy
 execute unless score #g sakuflemon.ig_1 matches -2147483648.. run scoreboard players set #g sakuflemon.ig_1 0
 scoreboard objectives add sakuflemon.ig_2 dummy

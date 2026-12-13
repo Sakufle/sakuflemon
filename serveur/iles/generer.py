@@ -246,7 +246,7 @@ def snbt(o):
     return str(o)
 def msg(t, c='gray'): return '["",{"text":"✦ ","color":"aqua"},{"text":"' + t + '","color":"' + c + '"}]'
 def err(t): return '{"text":"' + t + '","color":"red"}'
-TRIGGERS = ['aller', 'inviter', 'accepter', 'expulser', 'rejoindre', 'visiter', 'voter', 'biome']
+TRIGGERS = ['aller', 'inviter', 'accepter', 'expulser', 'rejoindre', 'visiter', 'voter', 'biome', 'placer']
 
 # Donnees par joueur : tags sakuflemon.ile.N (membre, proprietaire compris) et sakuflemon.proprio.N,
 # score sakuflemon.ile_nb (iles possedees), sakuflemon.ile_ici (ile ou il se trouve), sakuflemon.ig_N (version de l'ile N).
@@ -263,6 +263,10 @@ scoreboard objectives add sakuflemon.ile_visite dummy
 scoreboard objectives add sakuflemon.ile_vote dummy
 scoreboard objectives add sakuflemon.ile_slot dummy
 scoreboard objectives add sakuflemon.ile_visites dummy
+scoreboard objectives add sakuflemon.ile_ptaille dummy
+scoreboard objectives add sakuflemon.ile_pprix dummy
+scoreboard objectives add sakuflemon.ile_pslot dummy
+scoreboard objectives add sakuflemon.ile_pocc dummy
 ''' + '\n'.join(f'scoreboard objectives add sakuflemon.ile_{t} trigger' for t in TRIGGERS) + '\n'
   + '\n'.join(f'scoreboard objectives add sakuflemon.ig_{n} dummy\n'
               f'execute unless score #g sakuflemon.ig_{n} matches -2147483648.. run scoreboard players set #g sakuflemon.ig_{n} 0' for n in NS_) + f'''
@@ -277,6 +281,18 @@ function {P('abandon/jour')}
 ''' + '\n'.join(f'execute if score #s{n} {SB} matches 1 unless score #vu{n} {SB} matches 0.. run scoreboard players operation #vu{n} {SB} = #jour {SB}' for n in NS_) + '''
 ''')
 
+# ================================================================ vol sur son ile (mod Essential Commands)
+# appele depuis tick SANS 'as' : source = serveur (niveau 2), pas la permission LuckPerms du joueur
+# macro : la commande du mod n'est lue qu'a l'execution (si le mod manque, le reste du datapack charge quand meme)
+w('vol/fly_m', '$fly @a[tag=$(cible),limit=1] $(etat)')
+w('vol/donner', '''function sakuflemon_iles:vol/fly_m {cible:"sakuflemon.vol_cible",etat:"true"}
+tag @a[tag=sakuflemon.vol_cible] add sakuflemon.vol
+tag @a remove sakuflemon.vol_cible''')
+w('vol/retirer', '''function sakuflemon_iles:vol/fly_m {cible:"sakuflemon.vol_fin",etat:"false"}
+effect give @a[tag=sakuflemon.vol_fin] minecraft:slow_falling 10 0 true
+tag @a[tag=sakuflemon.vol_fin] remove sakuflemon.vol
+tag @a remove sakuflemon.vol_fin''')
+
 w('tick', f'''
 execute as @a unless score @s sakuflemon.id matches 1.. run function {P('joueur/nouvel_id')}
 ''' + '\n'.join(f'scoreboard players enable @a sakuflemon.ile_{t}' for t in TRIGGERS) + '\n'
@@ -287,6 +303,14 @@ scoreboard players set @a sakuflemon.ile_ici 0
 execute as @a[tag=sakuflemon.a_une_ile] at @s if dimension {DIM} run function {P('zone/tester')}
 tag @a[scores={{sakuflemon.ile_ici=1..}}] add sakuflemon.sur_mon_ile
 execute as @a[gamemode=adventure,tag=sakuflemon.sur_mon_ile] run gamemode survival @s
+# mode placement d'une ile achetee : vol (Essential Commands /fly), annule hors d'Incarnam
+execute as @a[tag=sakuflemon.placement] at @s unless dimension {DIM} run function {P('placement/annuler')} {{raison:"Placement annulé (tu as quitté Incarnam)."}}
+execute as @a[tag=sakuflemon.placement] at @s run function {P('placement/afficher')}
+execute if score #horloge {SB} matches 50 run tag @a[tag=sakuflemon.placement] remove sakuflemon.vol
+tag @a[tag=sakuflemon.placement,tag=!sakuflemon.vol,limit=1] add sakuflemon.vol_cible
+execute if entity @a[tag=sakuflemon.vol_cible] run function {P('vol/donner')}
+tag @a[tag=sakuflemon.vol,tag=!sakuflemon.placement,limit=1] add sakuflemon.vol_fin
+execute if entity @a[tag=sakuflemon.vol_fin] run function {P('vol/retirer')}
 # titre a l'arrivee sur une ile (nom choisi par le proprietaire)
 execute as @a[scores={{sakuflemon.ile_ici=1..}}] unless score @s sakuflemon.ile_ici = @s sakuflemon.ile_avant run function {P('nom/annonce')}
 execute as @a run scoreboard players operation @s sakuflemon.ile_avant = @s sakuflemon.ile_ici
@@ -361,9 +385,55 @@ function {P('acheter/commun')}
 ''')
 w('acheter/commun', f'''
 execute if score @s sakuflemon.ile_nb matches {MAX_ILES}.. run return run function {P('acheter/refus')} {{raison:"Tu possèdes déjà {MAX_ILES} îles, c'est le maximum."}}
-execute if score #en_cours {SB} matches 1 run return run function {P('acheter/refus')} {{raison:"Une autre île est en train de naître, réessaie dans quelques secondes."}}
+execute if entity @s[tag=sakuflemon.placement] run return run function {P('acheter/refus')} {{raison:"Tu es déjà en train de placer une île."}}
 function {P('slots/choisir')}
 execute if score #choix {SB} matches 0 run return run function {P('acheter/refus')} {{raison:"Plus aucun emplacement libre autour d'Incarnam, préviens un admin."}}
+# mode placement : le joueur vole jusqu'a l'emplacement libre de son choix puis clique [Poser ici]
+scoreboard players operation @s sakuflemon.ile_ptaille = #taille {SB}
+scoreboard players operation @s sakuflemon.ile_pprix = #prix {SB}
+tag @s add sakuflemon.placement
+scoreboard players operation #n {SB} = #choix {SB}
+function {P('slots/lire')}
+function {P('placement/tp_m')} with storage sakuflemon:iles s
+playsound minecraft:block.beacon.activate master @s
+tellraw @s {msg("Mode placement : le vol est activé. Survole l'emplacement libre de ton choix autour d'Incarnam (colonne de lumière = centre de l'île), puis :","aqua")}
+tellraw @s ["",{{"text":"   [✔ Poser ici]","color":"green","bold":true,"clickEvent":{{"action":"run_command","value":"/trigger sakuflemon.ile_placer set 1"}},"hoverEvent":{{"action":"show_text","contents":"Créer l'île sur l'emplacement survolé"}}}},{{"text":"   [✖ Annuler]","color":"red","clickEvent":{{"action":"run_command","value":"/trigger sakuflemon.ile_placer set 2"}},"hoverEvent":{{"action":"show_text","contents":"Annuler et être remboursé"}}}}]
+''')
+w('placement/tp_m', f'$execute in {DIM} run tp @s $(cx) {TOP + 15} $(cz)')
+# emplacement survole (cellule de {CELL}) + libre/occupe, colonne de particules au centre
+w('placement/slot', f'scoreboard players set @s sakuflemon.ile_pslot 0\nscoreboard players set @s sakuflemon.ile_pocc 0\n' + '\n'.join(
+    f'execute if entity @s[x={cx - CELL // 2},y=-64,z={cz - CELL // 2},dx={CELL - 1},dy=400,dz={CELL - 1}] run scoreboard players set @s sakuflemon.ile_pslot {n}\n'
+    f'execute if score @s sakuflemon.ile_pslot matches {n} if score #s{n} {SB} matches 1.. run scoreboard players set @s sakuflemon.ile_pocc 1\n'
+    f'execute if score @s sakuflemon.ile_pslot matches {n} run particle minecraft:end_rod {cx} {TOP} {cz} 0 6 0 0 15 force @s'
+    for n, (cx, cz) in zip(NS_, S)))
+w('placement/afficher', f'''
+function {P('placement/slot')}
+execute if score @s sakuflemon.ile_pslot matches 0 run return run title @s actionbar {{"text":"✈ Survole un emplacement autour d'Incarnam","color":"yellow"}}
+execute if score @s sakuflemon.ile_pocc matches 1 run return run title @s actionbar ["",{{"text":"✖ Emplacement n°","color":"red"}},{{"score":{{"name":"@s","objective":"sakuflemon.ile_pslot"}},"color":"red"}},{{"text":" déjà pris","color":"red"}}]
+title @s actionbar ["",{{"text":"✔ Emplacement n°","color":"green"}},{{"score":{{"name":"@s","objective":"sakuflemon.ile_pslot"}},"color":"green"}},{{"text":" libre : clique [Poser ici] dans le chat","color":"green"}}]
+''')
+w('trigger/placer', f'''
+scoreboard players operation #pv {SB} = @s sakuflemon.ile_placer
+scoreboard players set @s sakuflemon.ile_placer 0
+execute unless entity @s[tag=sakuflemon.placement] run return run tellraw @s {err("Tu n'es pas en train de placer une île.")}
+execute if score #pv {SB} matches 2 run return run function {P('placement/annuler')} {{raison:"Placement annulé."}}
+function {P('placement/slot')}
+execute if score @s sakuflemon.ile_pslot matches 0 run return run tellraw @s {err("Survole d'abord un emplacement autour d'Incarnam.")}
+execute if score @s sakuflemon.ile_pocc matches 1 run return run tellraw @s {err("Cet emplacement est déjà pris, choisis-en un autre.")}
+execute if score #en_cours {SB} matches 1 run return run tellraw @s {err("Une autre île est en train de naître, réessaie dans quelques secondes.")}
+scoreboard players operation #taille {SB} = @s sakuflemon.ile_ptaille
+scoreboard players operation #prix {SB} = @s sakuflemon.ile_pprix
+scoreboard players operation #choix {SB} = @s sakuflemon.ile_pslot
+tag @s remove sakuflemon.placement
+function {P('acheter/lancer')}
+''')
+w('placement/annuler', f'''
+tag @s remove sakuflemon.placement
+execute store result storage sakuflemon:iles r.prix int 1 run scoreboard players get @s sakuflemon.ile_pprix
+function {P('acheter/rembourser_m')} with storage sakuflemon:iles r
+$tellraw @s {err("$(raison) Tu as été remboursé.")}
+''')
+w('acheter/lancer', f'''
 scoreboard players set #en_cours {SB} 1
 scoreboard players operation #achat_taille {SB} = #taille {SB}
 scoreboard players operation #achat_prix {SB} = #prix {SB}
@@ -1060,10 +1130,29 @@ wj(f'data/{NS}/advancement/quetes/tresor.json', {
                 'frame': 'task', 'show_toast': True, 'announce_to_chat': True},
     'criteria': {'fait': {'trigger': 'minecraft:player_generates_container_loot', 'conditions': {'loot_table': f'{NS}:colis'}}},
     'rewards': {'function': f'{NS}:quetes/recompense_cle_commune'}})
-# colis du dirigeable : le butin des coffres rares du serveur (datapack sakuflemon-loot) + une petite surprise
+# colis du dirigeable : gros butin Cobblemon (IDs verifies dans sakuflemon-loot)
+def _it(nom, mini=1, maxi=1, poids=1):
+    e = {'type': 'minecraft:item', 'name': f'cobblemon:{nom}', 'weight': poids}
+    if maxi > 1:
+        e['functions'] = [{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': mini, 'max': maxi}}]
+    return e
 wj(f'data/{NS}/loot_table/colis.json', {'type': 'minecraft:chest', 'pools': [
-    {'rolls': 1, 'entries': [{'type': 'minecraft:loot_table', 'value': 'sakuflemon:coffres/rare'}]},
-    {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'minecraft:feather', 'functions': [{'function': 'minecraft:set_count', 'count': 3}]}]}]})
+    # toujours : des balls
+    {'rolls': 1, 'entries': [_it('ultra_ball', 4, 8, 3), _it('quick_ball', 3, 6, 2), _it('dusk_ball', 3, 6, 2), _it('timer_ball', 3, 6, 1), _it('luxury_ball', 2, 4, 1)]},
+    # toujours : bonbons / XP
+    {'rolls': 1, 'entries': [_it('rare_candy', 2, 4, 3), _it('exp_candy_l', 2, 4, 3), _it('exp_candy_xl', 1, 2, 1)]},
+    # toujours : soins
+    {'rolls': 1, 'entries': [_it('max_potion', 2, 4, 2), _it('full_restore', 1, 3, 2), _it('max_revive', 1, 2, 1), _it('max_elixir', 1, 2, 1)]},
+    # 2 objets du coffre rare du serveur (pierres, menthes, vitamines, fossiles, objets tenus...)
+    {'rolls': 2, 'entries': [{'type': 'minecraft:loot_table', 'value': 'sakuflemon:coffres/rare'}]},
+    # 2 vitamines / PP
+    {'rolls': 2, 'entries': [_it(v, 1, 2) for v in ('hp_up', 'protein', 'iron', 'calcium', 'zinc', 'carbos', 'pp_up')]},
+    # 40 % : objet de combat haut niveau
+    {'rolls': 1, 'entries': [_it(o) for o in ('choice_band', 'choice_scarf', 'choice_specs', 'life_orb', 'focus_sash', 'assault_vest', 'leftovers', 'eviolite', 'weakness_policy', 'ability_capsule')],
+     'conditions': [{'condition': 'minecraft:random_chance', 'chance': 0.4}]},
+    # 25 % : un objet du coffre legendaire (peut contenir une Master Ball)
+    {'rolls': 1, 'entries': [{'type': 'minecraft:loot_table', 'value': 'sakuflemon:coffres/legendaire'}],
+     'conditions': [{'condition': 'minecraft:random_chance', 'chance': 0.25}]}]})
 for cle in {q[5] for q in QUETES} | {'cle_commune'}:
     w(f'quetes/recompense_{cle}', f'crates key give @s {cle} 1\nplaysound minecraft:entity.player.levelup master @s')
 

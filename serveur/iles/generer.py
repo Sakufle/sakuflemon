@@ -262,6 +262,8 @@ scoreboard objectives add sakuflemon.ile_avant dummy
 scoreboard objectives add sakuflemon.ile_visite dummy
 scoreboard objectives add sakuflemon.ile_vote dummy
 scoreboard objectives add sakuflemon.ile_slot dummy
+scoreboard objectives add sakuflemon.gen_niv dummy
+scoreboard objectives add sakuflemon.gen_t dummy
 scoreboard objectives add sakuflemon.ile_visites dummy
 scoreboard objectives add sakuflemon.ile_ptaille dummy
 scoreboard objectives add sakuflemon.ile_pprix dummy
@@ -316,10 +318,11 @@ execute as @a[scores={{sakuflemon.ile_ici=1..}}] unless score @s sakuflemon.ile_
 execute as @a run scoreboard players operation @s sakuflemon.ile_avant = @s sakuflemon.ile_ici
 # visiteurs (spectateur) : restent dans la zone de l'ile visitee
 execute as @a[tag=sakuflemon.visiteur] at @s run function {P('visite/garder')}
-# generateurs de minerai : un bloc toutes les 30 s
+# generateurs (minerai / arbre) : horloge de 5 s, intervalle selon le niveau du generateur
 scoreboard players add #gen {SB} 1
-execute if score #gen {SB} matches 600.. as @e[type=minecraft:marker,tag=sakuflemon.generateur] at @s run function {P('bonus/generer_bloc')}
-execute if score #gen {SB} matches 600.. run scoreboard players set #gen {SB} 0
+execute if score #gen {SB} matches 100.. as @e[type=minecraft:marker,tag=sakuflemon.generateur] at @s run function {P('bonus/gen_tic')}
+execute if score #gen {SB} matches 100.. as @e[type=minecraft:marker,tag=sakuflemon.gen_arbre] at @s run function {P('bonus/arbre_tic')}
+execute if score #gen {SB} matches 100.. run scoreboard players set #gen {SB} 0
 # toutes les 5 s : retire les joueurs des iles supprimees par un admin
 scoreboard players add #horloge {SB} 1
 execute if score #horloge {SB} matches 100.. as @a[tag=sakuflemon.a_une_ile] run function {P('joueur/verifier')}
@@ -800,6 +803,8 @@ $scoreboard players reset #t$(n) {SB}
 $scoreboard players reset #p$(n) {SB}
 $scoreboard players reset #a$(n) {SB}
 $scoreboard players reset #gen$(n) {SB}
+$scoreboard players reset #arb$(n) {SB}
+$execute as @e[type=minecraft:marker,tag=sakuflemon.gen_arbre] if score @s sakuflemon.ile_slot matches $(n) run kill @s
 $scoreboard players reset #votes$(n) {SB}
 $data remove storage sakuflemon:iles noms.i$(n)
 $execute as @e[type=minecraft:marker,tag=sakuflemon.generateur] if score @s sakuflemon.ile_slot matches $(n) run kill @s
@@ -940,21 +945,77 @@ $scoreboard players add #gen$(n) {SB} 1
 summon minecraft:marker ~ ~-1 ~ {{Tags:["sakuflemon.generateur","sakuflemon.gen_neuf"]}}
 execute as @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] at @s align xyz positioned ~.5 ~ ~.5 run tp @s ~ ~ ~
 $scoreboard players set @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] sakuflemon.ile_slot $(n)
+scoreboard players set @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] sakuflemon.gen_niv 1
 tag @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] remove sakuflemon.gen_neuf
 setblock ~ ~-1 ~ minecraft:lodestone
 advancement grant @s only {NS}:quetes/prospecteur
-tellraw @s {msg("Générateur posé (magnétite sous toi) : un minerai apparaît dessus toutes les 30 s si la place est libre. Casser la magnétite ne l'arrête pas : demande à un admin.","green")}
+tellraw @s {msg("Générateur posé (magnétite sous toi, niveau 1) : un minerai apparaît dessus toutes les 30 s si la place est libre. Améliore-le dans Bonus d'île. Casser la magnétite ne l'arrête pas : demande à un admin.","green")}
 """)
-MINERAIS = [(40, 'minecraft:stone'), (15, 'minecraft:coal_ore'), (12, 'minecraft:iron_ore'), (10, 'minecraft:copper_ore'),
-            (7, 'minecraft:gold_ore'), (6, 'minecraft:redstone_ore'), (5, 'minecraft:lapis_ore'), (3, 'minecraft:emerald_ore'),
-            (2, 'minecraft:diamond_ore')]
-lignes, acc = [f'execute unless block ~ ~1 ~ minecraft:air run return 0',
-               f'execute store result score #alea {SB} run random value 1..100'], 0
-for poids, bloc in MINERAIS:
-    lignes.append(f'execute if score #alea {SB} matches {acc + 1}..{acc + poids} run setblock ~ ~1 ~ {bloc}')
-    acc += poids
+# niveau -> (intervalle en pas de 5 s, table de minerais) ; 'evo' = minerai de pierre d'evolution Cobblemon
+GEN_PAS = {1: 6, 2: 4, 3: 3, 4: 2, 5: 1}           # 30 s, 20 s, 15 s, 10 s, 5 s
+ARBRE_PAS = {1: 12, 2: 9, 3: 6, 4: 4, 5: 3}        # 60 s, 45 s, 30 s, 20 s, 15 s
+MINERAIS = {
+    1: [(40, 'stone'), (15, 'coal_ore'), (12, 'iron_ore'), (10, 'copper_ore'), (7, 'gold_ore'), (6, 'redstone_ore'), (5, 'lapis_ore'), (3, 'emerald_ore'), (2, 'diamond_ore')],
+    2: [(30, 'stone'), (15, 'coal_ore'), (15, 'iron_ore'), (10, 'copper_ore'), (9, 'gold_ore'), (7, 'redstone_ore'), (6, 'lapis_ore'), (4, 'emerald_ore'), (4, 'diamond_ore')],
+    3: [(20, 'stone'), (14, 'coal_ore'), (16, 'iron_ore'), (9, 'copper_ore'), (11, 'gold_ore'), (8, 'redstone_ore'), (7, 'lapis_ore'), (5, 'emerald_ore'), (6, 'diamond_ore'), (4, 'evo')],
+    4: [(10, 'stone'), (12, 'coal_ore'), (16, 'iron_ore'), (8, 'copper_ore'), (12, 'gold_ore'), (8, 'redstone_ore'), (8, 'lapis_ore'), (7, 'emerald_ore'), (9, 'diamond_ore'), (8, 'evo'), (2, 'ancient_debris')],
+    5: [(5, 'stone'), (10, 'coal_ore'), (14, 'iron_ore'), (6, 'copper_ore'), (12, 'gold_ore'), (8, 'redstone_ore'), (8, 'lapis_ore'), (9, 'emerald_ore'), (12, 'diamond_ore'), (12, 'evo'), (4, 'ancient_debris')]}
+EVO = ['fire', 'water', 'thunder', 'leaf', 'ice', 'moon', 'sun', 'dawn', 'dusk', 'shiny']
+ARBRES = ['oak', 'birch', 'spruce', 'cherry', 'acacia', 'fancy_oak', 'jungle_tree_no_vine', 'dark_oak']
+def tic(nom, pas, suite):
+    return '\n'.join([f'scoreboard players add @s sakuflemon.gen_t 1',
+                      'execute unless score @s sakuflemon.gen_niv matches 1.. run scoreboard players set @s sakuflemon.gen_niv 1'] +
+                     [f'execute if score @s sakuflemon.gen_niv matches {n} if score @s sakuflemon.gen_t matches ..{p - 1} run return 0' for n, p in pas.items()] +
+                     ['scoreboard players set @s sakuflemon.gen_t 0', f'function {P(suite)}'])
+w('bonus/gen_tic', tic('minerai', GEN_PAS, 'bonus/generer_bloc'))
+lignes = ['execute unless block ~ ~1 ~ minecraft:air run return 0']
+for n, table in MINERAIS.items():
+    tot = sum(pd for pd, _ in table)
+    lignes.append(f'execute if score @s sakuflemon.gen_niv matches {n} store result score #alea {SB} run random value 1..{tot}')
+    acc = 0
+    for pd, b in table:
+        cmdb = f'function {P("bonus/evo")}' if b == 'evo' else f'setblock ~ ~1 ~ minecraft:{b}'
+        lignes.append(f'execute if score @s sakuflemon.gen_niv matches {n} if score #alea {SB} matches {acc + 1}..{acc + pd} run {cmdb}')
+        acc += pd
 lignes.append('particle minecraft:happy_villager ~ ~1.5 ~ 0.3 0.3 0.3 0 6')
 w('bonus/generer_bloc', '\n'.join(lignes))
+# minerai de pierre d'evolution Cobblemon (macro : id verifie seulement a l'execution)
+w('bonus/evo', f'execute store result score #e {SB} run random value 1..{len(EVO)}\n' + '\n'.join(
+    f'execute if score #e {SB} matches {k} run function {P("bonus/poser_m")} {{b:"cobblemon:{e}_stone_ore"}}' for k, e in enumerate(EVO, 1)))
+w('bonus/poser_m', '$setblock ~ ~1 ~ $(b)')
+# generateur d'arbre : terre racinee sous les pieds, un arbre pousse dessus quand la place est libre
+bonus('arbre', 20000, f"""
+$execute if score #arb$(n) {SB} matches 3.. run return run function {P('acheter/refus')} {{raison:"3 générateurs d'arbres maximum par île."}}
+$scoreboard players add #arb$(n) {SB} 1
+summon minecraft:marker ~ ~-1 ~ {{Tags:["sakuflemon.gen_arbre","sakuflemon.gen_neuf"]}}
+execute as @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] at @s align xyz positioned ~.5 ~ ~.5 run tp @s ~ ~ ~
+$scoreboard players set @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] sakuflemon.ile_slot $(n)
+scoreboard players set @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] sakuflemon.gen_niv 1
+tag @e[type=minecraft:marker,tag=sakuflemon.gen_neuf] remove sakuflemon.gen_neuf
+setblock ~ ~-1 ~ minecraft:rooted_dirt
+tellraw @s {msg("Générateur d'arbre posé (terre racinée sous toi, niveau 1) : un arbre pousse dessus toutes les 60 s quand la place est libre. Laisse de l'espace autour !","green")}
+""")
+w('bonus/arbre_tic', tic('arbre', ARBRE_PAS, 'bonus/pousser'))
+w('bonus/pousser', '\n'.join(
+    ['execute unless block ~ ~1 ~ minecraft:air run return 0', 'execute unless block ~ ~2 ~ minecraft:air run return 0',
+     'setblock ~ ~ ~ minecraft:grass_block', f'execute store result score #alea {SB} run random value 1..{len(ARBRES)}'] +
+    [f'execute if score #alea {SB} matches {k} positioned ~ ~1 ~ run place feature minecraft:{a}' for k, a in enumerate(ARBRES, 1)] +
+    ['setblock ~ ~ ~ minecraft:rooted_dirt', 'particle minecraft:happy_villager ~ ~1.5 ~ 0.5 0.5 0.5 0 10']))
+# amelioration : sur un generateur (minerai ou arbre) de son ile, niveau +1 (max 5)
+bonus('ameliorer', 25000, f"""
+tag @e[type=minecraft:marker,tag=sakuflemon.gen_cible] remove sakuflemon.gen_cible
+$execute as @e[type=minecraft:marker,distance=..2.5,sort=nearest,limit=1,scores={{sakuflemon.ile_slot=$(n)}}] if entity @s[tag=sakuflemon.generateur] run tag @s add sakuflemon.gen_cible
+$execute as @e[type=minecraft:marker,distance=..2.5,sort=nearest,limit=1,scores={{sakuflemon.ile_slot=$(n)}}] if entity @s[tag=sakuflemon.gen_arbre] run tag @s add sakuflemon.gen_cible
+execute unless entity @e[type=minecraft:marker,tag=sakuflemon.gen_cible] run return run function {P('acheter/refus')} {{raison:"Monte sur le générateur (magnétite ou terre racinée) à améliorer."}}
+execute as @e[type=minecraft:marker,tag=sakuflemon.gen_cible] unless score @s sakuflemon.gen_niv matches 1.. run scoreboard players set @s sakuflemon.gen_niv 1
+execute if entity @e[type=minecraft:marker,tag=sakuflemon.gen_cible,scores={{sakuflemon.gen_niv=5..}}] run tag @e[type=minecraft:marker,tag=sakuflemon.gen_cible] remove sakuflemon.gen_cible
+execute unless entity @e[type=minecraft:marker,tag=sakuflemon.gen_cible] run return run function {P('acheter/refus')} {{raison:"Ce générateur est déjà au niveau maximum (5)."}}
+scoreboard players add @e[type=minecraft:marker,tag=sakuflemon.gen_cible] sakuflemon.gen_niv 1
+tellraw @s ["",{{"text":"✦ ","color":"aqua"}},{{"text":"Générateur amélioré au niveau ","color":"green"}},{{"score":{{"name":"@e[type=minecraft:marker,tag=sakuflemon.gen_cible,limit=1]","objective":"sakuflemon.gen_niv"}},"color":"gold","bold":true}},{{"text":" / 5 : plus rapide","color":"green"}},{{"text":" et minerais plus rares (pierres d'évolution dès le niveau 3).","color":"green"}}]
+execute at @e[type=minecraft:marker,tag=sakuflemon.gen_cible] run particle minecraft:totem_of_undying ~ ~1.5 ~ 0.4 0.6 0.4 0.2 40
+playsound minecraft:block.anvil.use master @s
+tag @e[type=minecraft:marker,tag=sakuflemon.gen_cible] remove sakuflemon.gen_cible
+""")
 bonus('soins', 8000, f"""
 give @s cobblemon:healing_machine 1
 tellraw @s {msg("Machine de soin reçue : pose-la sur ton île pour soigner tes Pokémon.","green")}
@@ -1342,6 +1403,14 @@ bo['arrivee'] = {'item': 'minecraft:recovery_compass', 'slots': [41], 'name': '<
                  'lore': ['<gray>Le TP « Mes îles » t\'amènera', '<gray>exactement à cet endroit.'], 'click_actions': cmd('arrivee_perso/definir')}
 bo['classement'] = {'item': 'minecraft:gold_ingot', 'slots': [43], 'name': '<gold><b>Classement des îles',
                     'lore': ['<gray>Les 3 îles les plus votées', '<gray>de la semaine.'], 'click_actions': cmd('vote/classement')}
+def bonus_item(cle, icone, slot, titre, prix, lore, f):
+    c = bonus_carte(cle, icone, 0, titre, prix, lore, f)[cle]
+    c['slots'] = [slot]
+    return {cle: c}
+bo.update(bonus_item('arbre', 'minecraft:oak_sapling', 39, "<dark_green><b>Générateur d'arbre", 20000,
+                     ['<gray>Pose une terre racinée sous tes pieds :', '<gray>un arbre au hasard y pousse toutes', '<gray>les 60 s si la place est libre. 3 max.'], 'bonus/arbre'))
+bo.update(bonus_item('ameliorer', 'minecraft:experience_bottle', 40, '<gold><b>Améliorer un générateur', 25000,
+                     ['<gray>Monte sur un générateur (minerai', "<gray>ou arbre) : niveau +1, max 5.", '<gray>Minerai : 30 s → 5 s, minerais rares,', "<gray>pierres d'évolution dès le niv. 3.", '<gray>Arbre : 60 s → 15 s.'], 'bonus/ameliorer'))
 bonus_gui = {'title': '<white><font:sakuflemon:gui>\uf801\ue10b\uf802</font>', 'size': 5, **SONS, 'items': bo}
 for nom, obj in (('iles', gui), ('iles_gestion', gestion), ('iles_bonus', bonus_gui)):
     with open(os.path.join(REPO, f'serveur/skiesguis/guis/{nom}.json'), 'w', encoding='utf-8') as f:

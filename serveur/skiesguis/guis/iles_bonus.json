@@ -489,6 +489,116 @@
           ]
         }
       }
+    },
+    "arbre": {
+      "item": "minecraft:oak_sapling",
+      "slots": [
+        39
+      ],
+      "name": "<dark_green><b>Générateur d'arbre",
+      "lore": [
+        "<gray>Pose une terre racinée sous tes pieds :",
+        "<gray>un arbre au hasard y pousse toutes",
+        "<gray>les 60 s si la place est libre. 3 max.",
+        "",
+        "<gray>Prix : <gold>20 000 CobbleDollars",
+        "<gray>(remboursé si impossible)",
+        "<yellow>▶ Clic pour acheter"
+      ],
+      "click_actions": {
+        "payer": {
+          "type": "CURRENCY_WITHDRAW",
+          "currency": "",
+          "amount": 20000
+        },
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "run": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% at @s run function sakuflemon_iles:bonus/arbre"
+          ]
+        }
+      },
+      "click_requirements": {
+        "requirements": {
+          "argent": {
+            "type": "CURRENCY",
+            "currency": "",
+            "amount": 20000,
+            "comparison": ">="
+          }
+        },
+        "deny_actions": {
+          "msg": {
+            "type": "MESSAGE",
+            "message": [
+              "<red>Il te faut 20 000 CobbleDollars."
+            ]
+          },
+          "son": {
+            "type": "PLAYSOUND",
+            "sound": "minecraft:block.note_block.bass"
+          }
+        }
+      }
+    },
+    "ameliorer": {
+      "item": "minecraft:experience_bottle",
+      "slots": [
+        40
+      ],
+      "name": "<gold><b>Améliorer un générateur",
+      "lore": [
+        "<gray>Monte sur un générateur (minerai",
+        "<gray>ou arbre) : niveau +1, max 5.",
+        "<gray>Minerai : 30 s → 5 s, minerais rares,",
+        "<gray>pierres d'évolution dès le niv. 3.",
+        "<gray>Arbre : 60 s → 15 s.",
+        "",
+        "<gray>Prix : <gold>25 000 CobbleDollars",
+        "<gray>(remboursé si impossible)",
+        "<yellow>▶ Clic pour acheter"
+      ],
+      "click_actions": {
+        "payer": {
+          "type": "CURRENCY_WITHDRAW",
+          "currency": "",
+          "amount": 25000
+        },
+        "fermer": {
+          "type": "CLOSE_GUI"
+        },
+        "run": {
+          "type": "COMMAND_CONSOLE",
+          "commands": [
+            "execute as %player% at @s run function sakuflemon_iles:bonus/ameliorer"
+          ]
+        }
+      },
+      "click_requirements": {
+        "requirements": {
+          "argent": {
+            "type": "CURRENCY",
+            "currency": "",
+            "amount": 25000,
+            "comparison": ">="
+          }
+        },
+        "deny_actions": {
+          "msg": {
+            "type": "MESSAGE",
+            "message": [
+              "<red>Il te faut 25 000 CobbleDollars."
+            ]
+          },
+          "son": {
+            "type": "PLAYSOUND",
+            "sound": "minecraft:block.note_block.bass"
+          }
+        }
+      }
     }
   }
 }

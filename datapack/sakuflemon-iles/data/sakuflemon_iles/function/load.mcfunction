@@ -8,6 +8,8 @@ scoreboard objectives add sakuflemon.ile_avant dummy
 scoreboard objectives add sakuflemon.ile_visite dummy
 scoreboard objectives add sakuflemon.ile_vote dummy
 scoreboard objectives add sakuflemon.ile_slot dummy
+scoreboard objectives add sakuflemon.gen_niv dummy
+scoreboard objectives add sakuflemon.gen_t dummy
 scoreboard objectives add sakuflemon.ile_visites dummy
 scoreboard objectives add sakuflemon.ile_ptaille dummy
 scoreboard objectives add sakuflemon.ile_pprix dummy

@@ -36,10 +36,11 @@ execute as @a[scores={sakuflemon.ile_ici=1..}] unless score @s sakuflemon.ile_ic
 execute as @a run scoreboard players operation @s sakuflemon.ile_avant = @s sakuflemon.ile_ici
 # visiteurs (spectateur) : restent dans la zone de l'ile visitee
 execute as @a[tag=sakuflemon.visiteur] at @s run function sakuflemon_iles:visite/garder
-# generateurs de minerai : un bloc toutes les 30 s
+# generateurs (minerai / arbre) : horloge de 5 s, intervalle selon le niveau du generateur
 scoreboard players add #gen sakuflemon.iles 1
-execute if score #gen sakuflemon.iles matches 600.. as @e[type=minecraft:marker,tag=sakuflemon.generateur] at @s run function sakuflemon_iles:bonus/generer_bloc
-execute if score #gen sakuflemon.iles matches 600.. run scoreboard players set #gen sakuflemon.iles 0
+execute if score #gen sakuflemon.iles matches 100.. as @e[type=minecraft:marker,tag=sakuflemon.generateur] at @s run function sakuflemon_iles:bonus/gen_tic
+execute if score #gen sakuflemon.iles matches 100.. as @e[type=minecraft:marker,tag=sakuflemon.gen_arbre] at @s run function sakuflemon_iles:bonus/arbre_tic
+execute if score #gen sakuflemon.iles matches 100.. run scoreboard players set #gen sakuflemon.iles 0
 # toutes les 5 s : retire les joueurs des iles supprimees par un admin
 scoreboard players add #horloge sakuflemon.iles 1
 execute if score #horloge sakuflemon.iles matches 100.. as @a[tag=sakuflemon.a_une_ile] run function sakuflemon_iles:joueur/verifier

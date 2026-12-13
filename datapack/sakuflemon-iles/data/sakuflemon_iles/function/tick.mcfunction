@@ -21,6 +21,11 @@ scoreboard players set @a sakuflemon.ile_ici 0
 execute as @a[tag=sakuflemon.a_une_ile] at @s if dimension sakuflemon:grand_incarnam run function sakuflemon_iles:zone/tester
 tag @a[scores={sakuflemon.ile_ici=1..}] add sakuflemon.sur_mon_ile
 execute as @a[gamemode=adventure,tag=sakuflemon.sur_mon_ile] run gamemode survival @s
+# vol (Essential Commands /fly) sur sa propre ile, retire en sortant (+ chute lente)
+tag @a[tag=sakuflemon.sur_mon_ile,tag=!sakuflemon.vol,gamemode=survival,limit=1] add sakuflemon.vol_cible
+execute if entity @a[tag=sakuflemon.vol_cible] run function sakuflemon_iles:vol/donner
+tag @a[tag=sakuflemon.vol,tag=!sakuflemon.sur_mon_ile,limit=1] add sakuflemon.vol_fin
+execute if entity @a[tag=sakuflemon.vol_fin] run function sakuflemon_iles:vol/retirer
 # titre a l'arrivee sur une ile (nom choisi par le proprietaire)
 execute as @a[scores={sakuflemon.ile_ici=1..}] unless score @s sakuflemon.ile_ici = @s sakuflemon.ile_avant run function sakuflemon_iles:nom/annonce
 execute as @a run scoreboard players operation @s sakuflemon.ile_avant = @s sakuflemon.ile_ici

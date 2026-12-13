@@ -277,6 +277,20 @@ function {P('abandon/jour')}
 ''' + '\n'.join(f'execute if score #s{n} {SB} matches 1 unless score #vu{n} {SB} matches 0.. run scoreboard players operation #vu{n} {SB} = #jour {SB}' for n in NS_) + '''
 ''')
 
+# ================================================================ vol sur son ile (mod Essential Commands)
+# appele depuis tick SANS 'as' : source = serveur (niveau 2), pas la permission LuckPerms du joueur
+# macro : la commande du mod n'est lue qu'a l'execution (si le mod manque, le reste du datapack charge quand meme)
+w('vol/fly_m', '$fly @a[tag=$(cible),limit=1] $(etat)')
+w('vol/donner', '''function sakuflemon_iles:vol/fly_m {cible:"sakuflemon.vol_cible",etat:"true"}
+title @a[tag=sakuflemon.vol_cible] actionbar {"text":"✈ Vol activé sur ton île (double saut)","color":"aqua"}
+tag @a[tag=sakuflemon.vol_cible] add sakuflemon.vol
+tag @a remove sakuflemon.vol_cible''')
+w('vol/retirer', '''function sakuflemon_iles:vol/fly_m {cible:"sakuflemon.vol_fin",etat:"false"}
+effect give @a[tag=sakuflemon.vol_fin] minecraft:slow_falling 15 0 true
+title @a[tag=sakuflemon.vol_fin] actionbar {"text":"Vol désactivé hors de ton île","color":"gray"}
+tag @a[tag=sakuflemon.vol_fin] remove sakuflemon.vol
+tag @a remove sakuflemon.vol_fin''')
+
 w('tick', f'''
 execute as @a unless score @s sakuflemon.id matches 1.. run function {P('joueur/nouvel_id')}
 ''' + '\n'.join(f'scoreboard players enable @a sakuflemon.ile_{t}' for t in TRIGGERS) + '\n'
@@ -287,6 +301,11 @@ scoreboard players set @a sakuflemon.ile_ici 0
 execute as @a[tag=sakuflemon.a_une_ile] at @s if dimension {DIM} run function {P('zone/tester')}
 tag @a[scores={{sakuflemon.ile_ici=1..}}] add sakuflemon.sur_mon_ile
 execute as @a[gamemode=adventure,tag=sakuflemon.sur_mon_ile] run gamemode survival @s
+# vol (Essential Commands /fly) sur sa propre ile, retire en sortant (+ chute lente)
+tag @a[tag=sakuflemon.sur_mon_ile,tag=!sakuflemon.vol,gamemode=survival,limit=1] add sakuflemon.vol_cible
+execute if entity @a[tag=sakuflemon.vol_cible] run function {P('vol/donner')}
+tag @a[tag=sakuflemon.vol,tag=!sakuflemon.sur_mon_ile,limit=1] add sakuflemon.vol_fin
+execute if entity @a[tag=sakuflemon.vol_fin] run function {P('vol/retirer')}
 # titre a l'arrivee sur une ile (nom choisi par le proprietaire)
 execute as @a[scores={{sakuflemon.ile_ici=1..}}] unless score @s sakuflemon.ile_ici = @s sakuflemon.ile_avant run function {P('nom/annonce')}
 execute as @a run scoreboard players operation @s sakuflemon.ile_avant = @s sakuflemon.ile_ici

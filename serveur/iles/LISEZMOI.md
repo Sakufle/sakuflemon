@@ -36,3 +36,4 @@ Avec `{n:N}` : `admin/voir`, `admin/bloquer`, `admin/liberer`, `admin/supprimer`
 - Onglet de progrès « Îles célestes » (13 quêtes, récompense = clé de caisse via `crates key give @s …`).
 - Dirigeable : toutes les 30 min, 1 chance sur 2 ; le dirigeable Lost Sky Islands flotte 3 min au-dessus d'une île au hasard (y 190, hors zone constructible) et lâche un tonneau (`sakuflemon_iles:colis` = `sakuflemon:coffres/rare` + plumes). Admin : `/function sakuflemon_iles:dirigeable/lancer`.
 - Abandons : `/function sakuflemon_iles:admin/abandons` (jours = jours de fonctionnement du serveur, mesurés au gametime).
+- Vol : sur sa propre île (tag sakuflemon.sur_mon_ile) le datapack lance `fly <joueur> true` d'Essential Commands (macro vol/fly_m, source serveur), puis `false` + chute lente 15 s en sortant.

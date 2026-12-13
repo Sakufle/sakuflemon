@@ -1,12 +1,12 @@
 name = "Sakuflemon"
 author = "Lucas"
-version = "1.2.11"
+version = "1.2.12"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "2ffde449644c642df670d9bfd1065075ad504137ea3854016e321b198f214376"
+hash = "990cd30bbabe3cb68bb3b9278315ce22446bbe089dae33da79157b340f866cfb"
 
 [versions]
 fabric = "0.20.1"

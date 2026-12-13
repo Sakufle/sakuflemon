@@ -1060,10 +1060,29 @@ wj(f'data/{NS}/advancement/quetes/tresor.json', {
                 'frame': 'task', 'show_toast': True, 'announce_to_chat': True},
     'criteria': {'fait': {'trigger': 'minecraft:player_generates_container_loot', 'conditions': {'loot_table': f'{NS}:colis'}}},
     'rewards': {'function': f'{NS}:quetes/recompense_cle_commune'}})
-# colis du dirigeable : le butin des coffres rares du serveur (datapack sakuflemon-loot) + une petite surprise
+# colis du dirigeable : gros butin Cobblemon (IDs verifies dans sakuflemon-loot)
+def _it(nom, mini=1, maxi=1, poids=1):
+    e = {'type': 'minecraft:item', 'name': f'cobblemon:{nom}', 'weight': poids}
+    if maxi > 1:
+        e['functions'] = [{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': mini, 'max': maxi}}]
+    return e
 wj(f'data/{NS}/loot_table/colis.json', {'type': 'minecraft:chest', 'pools': [
-    {'rolls': 1, 'entries': [{'type': 'minecraft:loot_table', 'value': 'sakuflemon:coffres/rare'}]},
-    {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'minecraft:feather', 'functions': [{'function': 'minecraft:set_count', 'count': 3}]}]}]})
+    # toujours : des balls
+    {'rolls': 1, 'entries': [_it('ultra_ball', 4, 8, 3), _it('quick_ball', 3, 6, 2), _it('dusk_ball', 3, 6, 2), _it('timer_ball', 3, 6, 1), _it('luxury_ball', 2, 4, 1)]},
+    # toujours : bonbons / XP
+    {'rolls': 1, 'entries': [_it('rare_candy', 2, 4, 3), _it('exp_candy_l', 2, 4, 3), _it('exp_candy_xl', 1, 2, 1)]},
+    # toujours : soins
+    {'rolls': 1, 'entries': [_it('max_potion', 2, 4, 2), _it('full_restore', 1, 3, 2), _it('max_revive', 1, 2, 1), _it('max_elixir', 1, 2, 1)]},
+    # 2 objets du coffre rare du serveur (pierres, menthes, vitamines, fossiles, objets tenus...)
+    {'rolls': 2, 'entries': [{'type': 'minecraft:loot_table', 'value': 'sakuflemon:coffres/rare'}]},
+    # 2 vitamines / PP
+    {'rolls': 2, 'entries': [_it(v, 1, 2) for v in ('hp_up', 'protein', 'iron', 'calcium', 'zinc', 'carbos', 'pp_up')]},
+    # 40 % : objet de combat haut niveau
+    {'rolls': 1, 'entries': [_it(o) for o in ('choice_band', 'choice_scarf', 'choice_specs', 'life_orb', 'focus_sash', 'assault_vest', 'leftovers', 'eviolite', 'weakness_policy', 'ability_capsule')],
+     'conditions': [{'condition': 'minecraft:random_chance', 'chance': 0.4}]},
+    # 25 % : un objet du coffre legendaire (peut contenir une Master Ball)
+    {'rolls': 1, 'entries': [{'type': 'minecraft:loot_table', 'value': 'sakuflemon:coffres/legendaire'}],
+     'conditions': [{'condition': 'minecraft:random_chance', 'chance': 0.25}]}]})
 for cle in {q[5] for q in QUETES} | {'cle_commune'}:
     w(f'quetes/recompense_{cle}', f'crates key give @s {cle} 1\nplaysound minecraft:entity.player.levelup master @s')
 
